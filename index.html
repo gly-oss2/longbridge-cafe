@@ -316,12 +316,12 @@ const I18N = {
     d11a:'新飲品「冰朱古力」＝冷飲杯＋朱古力醬＋鮮奶＋冰塊。', d11b:'夏天必備！開店！',
     vipTag:'⚡ VIP 趕時間', vipTitle:'⚡ VIP 客人', vipDesc:'VIP 客人很趕時間，耐性只有一半，但小費雙倍！',
     twoTitle:'🥤🥤 一人點兩杯', twoDesc:'有些客人會一次點兩杯，要兩杯都交齊才會付款。', twoCups:'兩杯合共 {n}',
-    f_oneMore:'還差一杯！', f_artBad:'拉花不像，客人走了！', artAngry:'這不是我要的圖案……', f_staff:'助手沖濃縮', f_vip:'VIP 小費 ×2',
+    f_oneMore:'還差一杯！', f_artBad:'拉花不像，客人走了！', artAngry:'這不是我要的圖案……', f_staff:'助手沖濃縮', f_prep:'🧑‍🍳 助手加{x}', f_vip:'VIP 小費 ×2',
     artRetry:'相似度只有 {s}%，正式營業時客人會生氣離開，再畫一次！',
     up_steamer:'自動打奶器', upd_steamer:'打奶、手沖快 40%，完美範圍更闊',
     up_dripper:'快速濾杯', upd_dripper:'手沖滴濾時間由 5 秒減至 2 秒',
     up_deco:'音樂及綠化', upd_deco:'客人耐性消耗慢 20%，做錯扣分減半',
-    up_barista:'咖啡師助手', upd_barista1:'Lv1：放杯後自動加濃縮、熱水、冰塊、朱古力醬', upd_barista2:'Lv2：做好的飲品自動送給客人（拉花客人除外）', upd_barista3:'Lv3：手腳更快，可同時沖兩杯濃縮', maxLv:'已滿級',
+    up_barista:'咖啡師助手', upd_barista1:'Lv1：自動加濃縮、熱水、冰塊、朱古力醬（只加一定用得着的材料）', upd_barista2:'Lv2：做好的飲品自動送給客人（拉花客人除外）', upd_barista3:'Lv3：手腳更快，可同時沖兩杯濃縮', maxLv:'已滿級',
     dripping:'滴濾中…', brewing:'沖煮中…', t_dripBusy:'手沖滴濾中，請稍候…', hDrip:'手沖正在滴濾，等一等，或者先做另一杯。', f_auto:'助手出餐',
     up_slot3:'第三個工作位', upd_slot3:'可以同時做三杯',
     up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%',
@@ -387,12 +387,12 @@ const I18N = {
     d11a:"New drink: Iced Chocolate = iced cup + chocolate + milk + ice.", d11b:"A summer favourite! Let's open!",
     vipTag:'⚡ VIP in a hurry', vipTitle:'⚡ VIP customers', vipDesc:'VIPs are in a hurry: half the patience, but double tips!',
     twoTitle:'🥤🥤 Two-drink orders', twoDesc:'Some customers order two drinks and only pay once both are served.', twoCups:'2 drinks · {n}',
-    f_oneMore:'One more to go!', f_artBad:'Wrong pattern: customer left!', artAngry:"That's not the pattern I asked for…", f_staff:'Assistant brewing', f_vip:'VIP tip ×2',
+    f_oneMore:'One more to go!', f_artBad:'Wrong pattern: customer left!', artAngry:"That's not the pattern I asked for…", f_staff:'Assistant brewing', f_prep:'🧑‍🍳 Assistant: +{x}', f_vip:'VIP tip ×2',
     artRetry:'Only {s}% match. In a real shift the customer would leave angry. Try again!',
     up_steamer:'Auto steamer', upd_steamer:'Milk & pour-over 40% faster, wider perfect zone',
     up_dripper:'Fast dripper', upd_dripper:'Pour-over drip time 5s → 2s',
     up_deco:'Music & plants', upd_deco:'Patience drains 20% slower, mistakes cost half',
-    up_barista:'Assistant', upd_barista1:'Lv1: adds espresso, water, ice and chocolate to new cups', upd_barista2:'Lv2: serves finished drinks for you (not latte-art orders)', upd_barista3:'Lv3: works faster and brews two espressos at once', maxLv:'Max level',
+    up_barista:'Assistant', upd_barista1:'Lv1: adds espresso, water, ice and chocolate (only what the order surely needs)', upd_barista2:'Lv2: serves finished drinks for you (not latte-art orders)', upd_barista3:'Lv3: works faster and brews two espressos at once', maxLv:'Max level',
     dripping:'Dripping…', brewing:'Brewing…', t_dripBusy:'Pour-over still dripping…', hDrip:'The pour-over is dripping. Wait, or start another drink.', f_auto:'Assistant served',
     up_slot3:'Third slot', upd_slot3:'Make three drinks at once',
     up_sign:'New sign & decor', upd_sign:'All drink prices +15%',
@@ -941,13 +941,15 @@ function startMachine(cup){
   renderSlots();
 }
 // the assistant brews espresso for a new cup when the order it is most likely for needs one
-function targetDrink(cup){
-  const demands = [];
-  G.custs.filter(c => c.state === 'wait' || c.state === 'arrive').sort((a,b) => a.pat - b.pat)
-    .forEach(c => c.drinks.forEach((k,n) => { if(!c.done[n]) demands.push(k); }));
-  const fits = (cp, k) => { const d = DRINKS[k]; return cp.type === d.cup && cp.items.every(i => d.items.includes(i)); };
-  for(const o of G.slots){ if(!o || o === cup) continue; const n = demands.findIndex(k => fits(o, k)); if(n >= 0) demands.splice(n, 1); }
-  return demands.find(k => fits(cup, k));
+// ingredients the assistant can safely add: only those that EVERY waiting order this cup could still become needs,
+// so it never turns your cup into a different drink than the one you are making
+function safePrep(cup){
+  const kinds = new Set();
+  G.custs.filter(c => c.state === 'wait' || c.state === 'arrive')
+    .forEach(c => c.drinks.forEach((k,n) => { const d = DRINKS[k]; if(!c.done[n] && cup.type === d.cup && cup.items.every(i => d.items.includes(i))) kinds.add(k); }));
+  if(!kinds.size) return [];
+  const lists = [...kinds].map(k => DRINKS[k].items);
+  return lists[0].filter(it => ['espresso','water','ice','choc'].includes(it) && !cup.items.includes(it) && lists.every(l => l.includes(it)));
 }
 const exact = (cup, k) => { const d = DRINKS[k]; return cup.type === d.cup && cup.items.length === d.items.length && d.items.every(i => cup.items.includes(i)); };
 // Lv1 preps tap ingredients and espresso, Lv2 also serves finished drinks, Lv3 is faster with two espresso groups
@@ -970,14 +972,14 @@ function assistant(dt){
   for(let k=0;k<n;k++){
     const cup = G.slots[(G.sel + k) % n];
     if(!cup || cup.age < (lv >= 3 ? .3 : .6) || dripping(cup) || (G.po.holding && G.po.cup === cup)) continue;
-    const tk = targetDrink(cup); if(!tk) continue;
-    for(const it of DRINKS[tk].items){
-      if(cup.items.includes(it) || !['espresso','water','ice','choc'].includes(it) || cup.items.length >= 3) continue;
+    const sx = (parseInt($('#slot'+((G.sel + k) % n)).style.left) || 380) + 10;
+    for(const it of safePrep(cup)){
+      if(cup.items.length >= 3) break;
       if(it === 'espresso'){
         if(brewingFor(cup) || !machineFree()) continue;
-        startMachine(cup); floatText(t('f_staff'), 250, 800); tone(560,.06,'triangle',.06); G.asstCD = gap; return;
-      }
-      cup.items.push(it); renderSlots(); tone(720,.05,'triangle',.05); G.asstCD = gap; return;
+        startMachine(cup);
+      } else { cup.items.push(it); renderSlots(); }
+      floatText(t('f_prep',{x:iname(it)}), Math.min(sx, 520), 650); tone(640,.06,'triangle',.06); G.asstCD = gap; return;
     }
   }
 }
