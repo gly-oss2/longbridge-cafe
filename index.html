@@ -319,6 +319,7 @@ const I18N = {
     f_oneMore:'還差一杯！', f_artBad:'拉花不像，客人走了！', artAngry:'這不是我要的圖案……', f_staff:'助手沖濃縮', f_vip:'VIP 小費 ×2',
     artRetry:'相似度只有 {s}%，正式營業時客人會生氣離開，再畫一次！',
     up_steamer:'自動打奶器', upd_steamer:'打奶、手沖快 40%，完美範圍更闊',
+    up_dripper:'快速濾杯', upd_dripper:'手沖滴濾時間由 5 秒減至 2 秒',
     up_deco:'音樂及綠化', upd_deco:'客人耐性消耗慢 20%，做錯扣分減半',
     up_barista:'咖啡師助手', upd_barista1:'Lv1：放杯後自動加濃縮、熱水、冰塊、朱古力醬', upd_barista2:'Lv2：做好的飲品自動送給客人（拉花客人除外）', upd_barista3:'Lv3：手腳更快，可同時沖兩杯濃縮', maxLv:'已滿級',
     dripping:'滴濾中…', brewing:'沖煮中…', t_dripBusy:'手沖滴濾中，請稍候…', hDrip:'手沖正在滴濾，等一等，或者先做另一杯。', f_auto:'助手出餐',
@@ -389,6 +390,7 @@ const I18N = {
     f_oneMore:'One more to go!', f_artBad:'Wrong pattern: customer left!', artAngry:"That's not the pattern I asked for…", f_staff:'Assistant brewing', f_vip:'VIP tip ×2',
     artRetry:'Only {s}% match. In a real shift the customer would leave angry. Try again!',
     up_steamer:'Auto steamer', upd_steamer:'Milk & pour-over 40% faster, wider perfect zone',
+    up_dripper:'Fast dripper', upd_dripper:'Pour-over drip time 5s → 2s',
     up_deco:'Music & plants', upd_deco:'Patience drains 20% slower, mistakes cost half',
     up_barista:'Assistant', upd_barista1:'Lv1: adds espresso, water, ice and chocolate to new cups', upd_barista2:'Lv2: serves finished drinks for you (not latte-art orders)', upd_barista3:'Lv3: works faster and brews two espressos at once', maxLv:'Max level',
     dripping:'Dripping…', brewing:'Brewing…', t_dripBusy:'Pour-over still dripping…', hDrip:'The pour-over is dripping. Wait, or start another drink.', f_auto:'Assistant served',
@@ -478,13 +480,13 @@ const cname = k => t('cup_'+k);
 const UNLOCK = { ice:2, pour:4, choc:5 };
 const ART_DAY = 3;
 const ART_BY_DAY = d => d >= 5 ? ['heart','tulip','leaf'] : d >= 4 ? ['heart','tulip'] : ['heart'];
-const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, deco:520, barista:900, slot3:1100, sign:950 };
+const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, dripper:450, deco:520, barista:900, slot3:1100, sign:950 };
 const REQ = { slot3:'slot2' };
 const STAFF = { barista:true };
 const BARISTA_COST = [900, 1200, 1500];
 const asstLv = () => +save.up.barista || 0;
 const ESP_TIME = () => save.up.machine ? 2 : 4;
-const DRIP_TIME = () => save.up.steamer ? 3.5 : 5;
+const DRIP_TIME = () => save.up.dripper ? 2 : 5;
 const VIP_DAY = 6, TWO_DAY = 8, ART_FAIL = 50, COMPLAIN_DAY = 4;
 const milkOK = () => save.up.steamer ? [58, 86] : [62, 82];
 const poOK = () => save.up.steamer ? [66, 90] : [70, 86];
