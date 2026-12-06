@@ -272,7 +272,7 @@ const I18N = {
   zh: {
     who:'橋叔', sub:'和橋叔一起沖一杯好咖啡！', signSub:'每日新鮮沖煮',
     day:'第 {n} 天', time:'時間', wallet:'錢包', today:'今天', skip:'跳過教學 ⏭', recipeBtn:'📋 食譜',
-    closing:'15:00 打烊', tutClock:'教學', practice:'練習', empty:'空位', slot:'工作位 {n}', locked:'第 {n} 天解鎖',
+    closing:'18:00 打烊', tutClock:'教學', practice:'練習', empty:'空位', slot:'工作位 {n}', locked:'第 {n} 天解鎖',
     it_espresso:'濃縮', it_water:'熱水', it_milk:'鮮奶', it_ice:'冰塊', it_pourover:'手沖', it_choc:'朱古力',
     cup_hot:'熱飲杯', cup_iced:'冷飲杯',
     dr_americano:'熱美式', dr_latte:'拿鐵', dr_iced:'冰美式', dr_pourover:'手沖咖啡', dr_mocha:'摩卡', dr_icedlatte:'冰拿鐵', dr_hotchoc:'熱朱古力', dr_icedchoc:'冰朱古力',
@@ -338,7 +338,7 @@ const I18N = {
   en: {
     who:'Leo', sub:'Brew a great cup with Leo!', signSub:'Freshly brewed every day',
     day:'Day {n}', time:'Time', wallet:'Wallet', today:'Today', skip:'Skip ⏭', recipeBtn:'📋 Recipes',
-    closing:'15:00 Closing', tutClock:'Tutorial', practice:'Practice', empty:'Empty', slot:'Slot {n}', locked:'Unlocks day {n}',
+    closing:'18:00 Closing', tutClock:'Tutorial', practice:'Practice', empty:'Empty', slot:'Slot {n}', locked:'Unlocks day {n}',
     it_espresso:'Espresso', it_water:'Water', it_milk:'Milk', it_ice:'Ice', it_pourover:'Pour-over', it_choc:'Chocolate',
     cup_hot:'Hot cup', cup_iced:'Iced cup',
     dr_americano:'Americano', dr_latte:'Latte', dr_iced:'Iced Americano', dr_pourover:'Pour-over', dr_mocha:'Mocha', dr_icedlatte:'Iced Latte', dr_hotchoc:'Hot Chocolate', dr_icedchoc:'Iced Chocolate',
@@ -472,7 +472,7 @@ const STAFF = { barista:true };
 const VIP_DAY = 6, TWO_DAY = 8, ART_FAIL = 50;
 const milkOK = () => save.up.steamer ? [58, 86] : [62, 82];
 const poOK = () => save.up.steamer ? [66, 90] : [70, 86];
-const DAY_LEN = 84;   // 08:00 → 15:00
+const DAY_LEN = 84;   // 84 real seconds = 08:00 → 18:00 on the shop clock
 const SPOTS = [124, 360, 596];
 
 const SAVE_KEY = 'lbcafe-save-v1';
@@ -700,7 +700,7 @@ function floatText(txt, x, y, bad=false){
 function updateHUD(){
   if(!G) return;
   $('#hDay').textContent = t('day', {n:save.day});
-  const mins = Math.min(420, Math.floor(G.t/DAY_LEN*420));
+  const mins = Math.min(600, Math.floor(G.t/DAY_LEN*600));
   const hh = 8 + Math.floor(mins/60), mm = mins%60;
   $('#hClock').textContent = G.tut ? t('tutClock') : G.t >= DAY_LEN ? t('closing') : `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
   $('#hRev').textContent = G.revenue;
