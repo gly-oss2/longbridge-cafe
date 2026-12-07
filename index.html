@@ -166,6 +166,12 @@ button{font-family:inherit;cursor:pointer}
 .item .thumb{height:70px;display:flex;align-items:center;justify-content:center;font-size:60px}
 .item .thumb img{max-height:70px}
 .item.on{border-color:var(--navy);box-shadow:0 0 0 3px var(--teal) inset}
+.item.trying{border-color:#e0a92c;box-shadow:0 0 0 3px #ffd34d inset}
+.item .btns{display:flex;gap:6px;margin-top:auto}
+.item .btns button{flex:1;margin-top:0;padding:10px 2px;font-size:16px;white-space:nowrap}
+.item button.try{background:#fff1c9;color:#8a5a00}
+.ward .pv{position:relative}
+#tryTag{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#ffd34d;color:#5a3a00;font-weight:900;font-size:17px;border-radius:10px;padding:2px 10px;white-space:nowrap;display:none}
 .starBal{font-size:24px;font-weight:900;color:#b9821a}
 .recipes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;text-align:left}
 .rec{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;flex-wrap:wrap}
@@ -400,7 +406,7 @@ const I18N = {
     up_machine:'快速咖啡機', upd_machine:'沖濃縮快一倍', up_slot2:'第二個工作位', upd_slot2:'可以同時做兩杯',
     up_sofa:'舒適沙發', upd_sofa:'客人耐性 +30%', up_cookie:'橋叔曲奇', upd_cookie:'客人小費 +50%',
     cont:'繼續 · 第 {n} 天', start:'開店 ☕', tut:'🎓 教學', upg:'🛒 升級', reset:'重新開始',
-    bestLine:'可用星星 ★ {s}　錢包 ${w}', ward:'👕 衣櫃', wardTitle:'橋叔的衣櫃', wardStars:'可用星星：★ {n}', wardHint:'過關取得星星，用星星換新造型（換購後會扣除星星）。', wardDone:'完成', wearOn:'穿上', wearing:'穿着中', accOn:'戴上', accOff:'除下', o_navy:'經典深藍', o_black:'黑色型格', o_white:'白色夏日', a_glasses:'太陽眼鏡', a_bow:'紅色煲呔', od_navy:'船長制服配米色圍裙', od_black:'黑色制服配咖啡色圍裙', od_white:'白色制服配薄荷綠圍裙', ad_glasses:'型格墨鏡，所有動作都會戴', ad_bow:'領口加一個紅色煲呔', hintLine:'用手指點擊即可遊玩，請直向持握手機。',
+    bestLine:'可用星星 ★ {s}　錢包 ${w}', ward:'👕 衣櫃', wardTitle:'橋叔的衣櫃', wardStars:'可用星星：★ {n}', wardHint:'先按「試穿」看看效果，滿意才用星星換購（換購後會扣除星星）。', wardDone:'完成', tryOn:'👀 試穿', tryOff:'取消試穿', buy:'換購', tryTag:'試穿中', wearOn:'穿上', wearing:'穿着中', accOn:'戴上', accOff:'除下', o_navy:'經典深藍', o_black:'黑色型格', o_white:'白色夏日', a_glasses:'太陽眼鏡', a_bow:'紅色煲呔', od_navy:'船長制服配米色圍裙', od_black:'黑色制服配咖啡色圍裙', od_white:'白色制服配薄荷綠圍裙', ad_glasses:'型格墨鏡，所有動作都會戴', ad_bow:'領口加一個紅色煲呔', hintLine:'用手指點擊即可遊玩，請直向持握手機。',
     layLand:'🖥 打橫', layPort:'📱 打直', restartDay:'重新開始今天', restartQ:'重新開始今天？', restartT:'今天已賺到的錢不會保留，客人和時間都會重新開始。', resetQ:'重新開始？', resetT:'所有進度和錢包將會清零。', yes:'確定', no:'取消', sound:'聲音',
   },
   en: {
@@ -480,13 +486,13 @@ const I18N = {
     up_machine:'Fast machine', upd_machine:'Espresso twice as fast', up_slot2:'Second slot', upd_slot2:'Make two drinks at once',
     up_sofa:'Comfy sofa', upd_sofa:'Customer patience +30%', up_cookie:"Leo's cookies", upd_cookie:'Tips +50%',
     cont:'Continue · Day {n}', start:'Start ☕', tut:'🎓 Tutorial', upg:'🛒 Upgrades', reset:'Restart',
-    bestLine:'Stars ★ {s}   Wallet ${w}', ward:'👕 Wardrobe', wardTitle:"Leo's Wardrobe", wardStars:'Stars to spend: ★ {n}', wardHint:'Earn stars by passing days, then trade them for new looks (stars are used up).', wardDone:'Done', wearOn:'Wear', wearing:'Wearing', accOn:'Put on', accOff:'Take off', o_navy:'Classic Navy', o_black:'Black Edition', o_white:'Summer White', a_glasses:'Sunglasses', a_bow:'Red Bow Tie', od_navy:'Captain uniform, beige apron', od_black:'Black uniform, brown apron', od_white:'White uniform, mint apron', ad_glasses:'Cool shades in every pose', ad_bow:'A red bow tie at the collar', hintLine:'Tap to play. Best in portrait mode.',
+    bestLine:'Stars ★ {s}   Wallet ${w}', ward:'👕 Wardrobe', wardTitle:"Leo's Wardrobe", wardStars:'Stars to spend: ★ {n}', wardHint:'Try a look on first, then buy it with stars if you like it (stars are used up).', wardDone:'Done', tryOn:'👀 Try on', tryOff:'Take off', buy:'Buy', tryTag:'Trying on', wearOn:'Wear', wearing:'Wearing', accOn:'Put on', accOff:'Take off', o_navy:'Classic Navy', o_black:'Black Edition', o_white:'Summer White', a_glasses:'Sunglasses', a_bow:'Red Bow Tie', od_navy:'Captain uniform, beige apron', od_black:'Black uniform, brown apron', od_white:'White uniform, mint apron', ad_glasses:'Cool shades in every pose', ad_bow:'A red bow tie at the collar', hintLine:'Tap to play. Best in portrait mode.',
     layLand:'🖥 Landscape', layPort:'📱 Portrait', restartDay:'Restart today', restartQ:'Restart today?', restartT:"Today's earnings so far won't be kept. Customers and the clock start over.", resetQ:'Restart?', resetT:'All progress and money will be reset.', yes:'Confirm', no:'Cancel', sound:'Sound',
   },
 };
 // Traditional → Simplified characters used in the zh table
-const T2S_T = '購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
-const T2S_S = '购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
+const T2S_T = '滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
+const T2S_S = '满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
 const T2S = {}; for(let i=0;i<T2S_T.length;i++) T2S[T2S_T[i]] = T2S_S[i];
 const toHans = s => typeof s === 'string' ? s.replace(/朱古力/g, '巧克力').replace(/[㐀-鿿]/g, c => T2S[c] || c) : s.map(toHans);
 
@@ -840,31 +846,35 @@ let LOOK = {};
 const kiuImg = name => LOOK[name] || `img/${wardrobe().outfit === 'navy' ? '' : wardrobe().outfit + '/'}${name}.webp`;
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 // compose outfit image + accessories onto a canvas (once per look change)
-async function buildLook(){
-  const w = wardrobe(), accs = Object.keys(ACCS).filter(k => w.acc[k]);
-  LOOK = {};
-  if(!accs.length){ refreshKiu(); return; }
+const outfitSrc = (outfit, name) => `img/${outfit === 'navy' ? '' : outfit + '/'}${name}.webp`;
+async function composePose(name, outfit, accs){
+  if(!accs.length) return outfitSrc(outfit, name);
   const svgs = {};
   for(const k of accs) svgs[k] = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ACC_SVG[k]));
+  const base = await loadImg(outfitSrc(outfit, name)), A = ANCHOR[name];
+  const cv = document.createElement('canvas'); cv.width = base.width; cv.height = base.height;
+  const g = cv.getContext('2d'); g.drawImage(base, 0, 0);
+  const [x1,y1,x2,y2] = A.e, ang = Math.atan2(y2-y1, x2-x1), d = Math.hypot(x2-x1, y2-y1);
+  const put = (img, cx, cy, wpx) => { const hpx = wpx * img.height / img.width; g.save(); g.translate(cx, cy); g.rotate(ang); g.drawImage(img, -wpx/2, -hpx/2, wpx, hpx); g.restore(); };
+  if(svgs.bow) put(svgs.bow, A.n[0], A.n[1], d * 1.35);
+  if(svgs.glasses) put(svgs.glasses, (x1+x2)/2, (y1+y2)/2 + d*.04, d * 2.5);
+  return cv.toDataURL('image/png');
+}
+let lookGen = 0;
+async function buildLook(){
+  const w = wardrobe(), accs = Object.keys(ACCS).filter(k => w.acc[k]), gen = ++lookGen;
+  LOOK = {};
+  if(!accs.length){ refreshKiu(); return; }
   const out = {};
-  for(const name of POSES){
-    const base = await loadImg(kiuImg(name)), A = ANCHOR[name];
-    const cv = document.createElement('canvas'); cv.width = base.width; cv.height = base.height;
-    const g = cv.getContext('2d'); g.drawImage(base, 0, 0);
-    const [x1,y1,x2,y2] = A.e, ang = Math.atan2(y2-y1, x2-x1), d = Math.hypot(x2-x1, y2-y1);
-    const put = (img, cx, cy, wpx) => { const hpx = wpx * img.height / img.width; g.save(); g.translate(cx, cy); g.rotate(ang); g.drawImage(img, -wpx/2, -hpx/2, wpx, hpx); g.restore(); };
-    if(svgs.bow) put(svgs.bow, A.n[0], A.n[1], d * 1.35);
-    if(svgs.glasses) put(svgs.glasses, (x1+x2)/2, (y1+y2)/2 + d*.04, d * 2.5);
-    out[name] = cv.toDataURL('image/png');
-  }
-  if(wardrobe().outfit !== w.outfit) return;   // changed again meanwhile
+  for(const name of POSES) out[name] = await composePose(name, w.outfit, accs);
+  if(gen !== lookGen) return;   // changed again meanwhile
   LOOK = out; refreshKiu();
 }
 function refreshKiu(){
   kiu.src = kiuImg('hold-cup');
   const big = $('#title img.big'); if(big) big.src = kiuImg('serve-tray');
   document.querySelectorAll('img[data-face]').forEach(i => i.src = kiuImg('face'));
-  const pv = $('#wardPv'); if(pv) pv.src = kiuImg('hold-cup');
+  showTry();
 }
 function pose(name, ms=900){
   kiu.src = kiuImg(name);
@@ -1618,23 +1628,44 @@ function endDay(){
   $('#cShop').onclick = () => shop(dayIntro);
   $('#cHome').onclick = () => { hideCard(); quitToTitle(); };
 }
-function wardrobeCard(back){
+// try-on state: only changes the wardrobe preview until something is bought / worn
+let TRY = null;
+const tryAccs = () => Object.keys(ACCS).filter(k => TRY.acc[k]);
+async function showTry(){
+  const pv = $('#wardPv'); if(!pv || !TRY) return;
+  const gen = ++showTry.gen, src = await composePose('hold-cup', TRY.outfit, tryAccs());
+  if(gen === showTry.gen && $('#wardPv')) $('#wardPv').src = src;
+  const w = wardrobe(), same = TRY.outfit === w.outfit && Object.keys(ACCS).every(k => !!TRY.acc[k] === !!w.acc[k]);
+  const tag = $('#tryTag'); if(tag) tag.style.display = same ? 'none' : 'block';
+}
+showTry.gen = 0;
+function wardrobeCard(back, fresh){
   const w = wardrobe(), have = starsAvail();
+  if(fresh || !TRY) TRY = { outfit:w.outfit, acc:{ ...w.acc } };
   const outfitItems = Object.keys(OUTFITS).map(k => {
-    const own = w.own.includes(k), on = w.outfit === k, cost = OUTFITS[k];
-    const btn = on ? `<button disabled>${t('wearing')}</button>` : own ? `<button data-o="${k}">${t('wearOn')}</button>` : `<button data-o="${k}" ${have < cost ? 'disabled' : ''}>★ ${cost}</button>`;
-    return `<div class="item ${own?'owned':''} ${on?'on':''}"><div class="thumb"><img src="img/${k==='navy'?'':k+'/'}face.webp" alt=""></div><h4>${t('o_'+k)}</h4><span>${t('od_'+k)}</span>${btn}</div>`; }).join('');
+    const own = w.own.includes(k), on = w.outfit === k, cost = OUTFITS[k], trying = TRY.outfit === k && !on;
+    const btn = on ? `<button disabled>${t('wearing')}</button>`
+      : own ? `<button data-o="${k}">${t('wearOn')}</button>`
+      : `<div class="btns"><button class="try" data-to="${k}">${trying ? t('tryOff') : t('tryOn')}</button><button data-o="${k}" ${have < cost ? 'disabled' : ''}>★ ${cost} ${t('buy')}</button></div>`;
+    return `<div class="item ${own?'owned':''} ${on?'on':''} ${trying?'trying':''}"><div class="thumb"><img src="${outfitSrc(k,'face')}" alt=""></div><h4>${t('o_'+k)}</h4><span>${t('od_'+k)}</span>${btn}</div>`; }).join('');
   const accItems = Object.keys(ACCS).map(k => {
-    const own = w.own.includes(k), on = !!w.acc[k], cost = ACCS[k];
-    const btn = own ? `<button data-a="${k}">${on ? t('accOff') : t('accOn')}</button>` : `<button data-a="${k}" ${have < cost ? 'disabled' : ''}>★ ${cost}</button>`;
-    return `<div class="item ${own?'owned':''} ${on?'on':''}"><div class="thumb">${ACC_SVG[k].replace('<svg ', '<svg style="width:90px;height:auto" ')}</div><h4>${t('a_'+k)}</h4><span>${t('ad_'+k)}</span>${btn}</div>`; }).join('');
+    const own = w.own.includes(k), on = !!w.acc[k], cost = ACCS[k], trying = !own && !!TRY.acc[k];
+    const btn = own ? `<button data-a="${k}">${on ? t('accOff') : t('accOn')}</button>`
+      : `<div class="btns"><button class="try" data-ta="${k}">${trying ? t('tryOff') : t('tryOn')}</button><button data-a="${k}" ${have < cost ? 'disabled' : ''}>★ ${cost} ${t('buy')}</button></div>`;
+    return `<div class="item ${own?'owned':''} ${on?'on':''} ${trying?'trying':''}"><div class="thumb">${ACC_SVG[k].replace('<svg ', '<svg style="width:90px;height:auto" ')}</div><h4>${t('a_'+k)}</h4><span>${t('ad_'+k)}</span>${btn}</div>`; }).join('');
   showCard(`<h2>${t('wardTitle')}</h2><div class="starBal">${t('wardStars',{n:have})}</div><p style="margin:4px 0 12px">${t('wardHint')}</p>
-    <div class="ward"><div class="pv"><img id="wardPv" src="${kiuImg('hold-cup')}" alt=""></div><div class="shopgrid">${outfitItems}${accItems}</div></div>
+    <div class="ward"><div class="pv"><div id="tryTag">${t('tryTag')}</div><img id="wardPv" src="${kiuImg('hold-cup')}" alt=""></div><div class="shopgrid">${outfitItems}${accItems}</div></div>
     <button class="btn" id="cBack">${t('wardDone')}</button>`, true);
+  showTry();
   const buy = (k, cost) => { if(w.own.includes(k)) return true; if(starsAvail() < cost) return false; save.starsSpent = (save.starsSpent||0) + cost; w.own.push(k); sfx.coin(); return true; };
-  card.querySelectorAll('button[data-o]').forEach(b => b.onclick = () => { const k = b.dataset.o; if(!buy(k, OUTFITS[k])) return; w.outfit = k; persist(); sfx.tap(); LOOK = {}; refreshKiu(); buildLook(); wardrobeCard(back); });
-  card.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => { const k = b.dataset.a; const had = w.own.includes(k); if(!buy(k, ACCS[k])) return; w.acc[k] = had ? !w.acc[k] : true; persist(); sfx.tap(); buildLook(); wardrobeCard(back); });
-  $('#cBack').onclick = back;
+  const wearChanged = () => { persist(); LOOK = {}; refreshKiu(); buildLook(); wardrobeCard(back); };
+  // try-on: preview only
+  card.querySelectorAll('button[data-to]').forEach(b => b.onclick = () => { const k = b.dataset.to; TRY.outfit = TRY.outfit === k ? w.outfit : k; sfx.tap(); wardrobeCard(back); });
+  card.querySelectorAll('button[data-ta]').forEach(b => b.onclick = () => { const k = b.dataset.ta; TRY.acc[k] = !TRY.acc[k]; sfx.tap(); wardrobeCard(back); });
+  // wear / buy
+  card.querySelectorAll('button[data-o]').forEach(b => b.onclick = () => { const k = b.dataset.o; if(!buy(k, OUTFITS[k])) return; w.outfit = k; TRY.outfit = k; sfx.tap(); wearChanged(); });
+  card.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => { const k = b.dataset.a; const had = w.own.includes(k); if(!buy(k, ACCS[k])) return; w.acc[k] = had ? !w.acc[k] : true; TRY.acc[k] = w.acc[k]; sfx.tap(); wearChanged(); });
+  $('#cBack').onclick = () => { TRY = null; back(); };
 }
 function shop(back){
   const items = Object.keys(UPGRADES).map(k=>{
@@ -1689,7 +1720,7 @@ function renderTitle(){
     runTut('basic', () => { save.tutorial = true; persist(); quitToTitle(); });
   };
   if(cont){
-    $('#tWard').onclick = () => { sfx.tap(); wardrobeCard(() => { hideCard(); renderTitle(); }); };
+    $('#tWard').onclick = () => { sfx.tap(); wardrobeCard(() => { hideCard(); renderTitle(); }, true); };
     $('#tShop').onclick = () => { $('#title').style.display = 'none'; G = freshState(); renderLocks(); renderSlots(); updateHUD(); shop(dayIntro); };
     $('#tNew').onclick = () => {
       showCard(`<h2>${t('resetQ')}</h2><p>${t('resetT')}</p><button class="btn" id="cYes">${t('yes')}</button><button class="btn sec" id="cNo">${t('no')}</button>`);
