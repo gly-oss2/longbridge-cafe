@@ -137,6 +137,7 @@ button{font-family:inherit;cursor:pointer}
 #toast{position:absolute;left:50%;top:116px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 22px;border-radius:24px;font-weight:800;font-size:23px;z-index:45;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1}
 .overlay{position:absolute;inset:0;z-index:60;background:rgba(20,16,10,.55);display:none;align-items:center;justify-content:center}
+#ov{z-index:75}
 .overlay.show{display:flex}
 .card{background:var(--cream);border:4px solid var(--navy);border-radius:28px;padding:28px;width:640px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25);position:relative}
 .card h2{margin:0 0 10px;font-size:42px;color:var(--navy)}
@@ -155,6 +156,17 @@ button{font-family:inherit;cursor:pointer}
 .item button{margin-top:auto;border:0;border-radius:12px;padding:10px;font-weight:900;font-size:21px;background:var(--teal);color:var(--navy-d)}
 .item button:disabled{background:#ddd;color:#888}
 .item.owned{border-color:var(--teal)}
+.ward{display:flex;gap:16px;align-items:flex-start;text-align:left}
+.ward .pv{flex:0 0 170px;height:430px;display:flex;align-items:flex-end;justify-content:center;background:#f6efe2;border-radius:18px}
+.ward .pv img{max-height:410px;max-width:160px}
+.ward .shopgrid{flex:1;margin-top:0}
+.ward .item{padding:10px 12px}
+.ward .item span{font-size:16px}
+.ward .item h4{font-size:21px}
+.item .thumb{height:70px;display:flex;align-items:center;justify-content:center;font-size:60px}
+.item .thumb img{max-height:70px}
+.item.on{border-color:var(--navy);box-shadow:0 0 0 3px var(--teal) inset}
+.starBal{font-size:24px;font-weight:900;color:#b9821a}
 .recipes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;text-align:left}
 .rec{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;flex-wrap:wrap}
 .rec svg{width:40px;height:50px}
@@ -226,6 +238,8 @@ button{font-family:inherit;cursor:pointer}
 #stage.land .card{max-height:770px}
 #stage.land .card.wide{width:960px}
 #stage.land .card.wide .shopgrid{grid-template-columns:1fr 1fr 1fr}
+#stage.land .ward .pv{flex-basis:220px;height:440px}
+#stage.land .ward .pv img{max-height:420px;max-width:210px}
 #stage.land .card.wide .recipes{grid-template-columns:1fr 1fr}
 #stage.land #artSvg{width:460px;height:460px}
 #stage.land #langs{right:560px}
@@ -386,7 +400,7 @@ const I18N = {
     up_machine:'快速咖啡機', upd_machine:'沖濃縮快一倍', up_slot2:'第二個工作位', upd_slot2:'可以同時做兩杯',
     up_sofa:'舒適沙發', upd_sofa:'客人耐性 +30%', up_cookie:'橋叔曲奇', upd_cookie:'客人小費 +50%',
     cont:'繼續 · 第 {n} 天', start:'開店 ☕', tut:'🎓 教學', upg:'🛒 升級', reset:'重新開始',
-    bestLine:'累積星星 ★ {s}　錢包 ${w}', hintLine:'用手指點擊即可遊玩，請直向持握手機。',
+    bestLine:'可用星星 ★ {s}　錢包 ${w}', ward:'👕 衣櫃', wardTitle:'橋叔的衣櫃', wardStars:'可用星星：★ {n}', wardHint:'過關取得星星，用星星換新造型（換購後會扣除星星）。', wardDone:'完成', wearOn:'穿上', wearing:'穿着中', accOn:'戴上', accOff:'除下', o_navy:'經典深藍', o_black:'黑色型格', o_white:'白色夏日', a_glasses:'太陽眼鏡', a_bow:'紅色煲呔', od_navy:'船長制服配米色圍裙', od_black:'黑色制服配咖啡色圍裙', od_white:'白色制服配薄荷綠圍裙', ad_glasses:'型格墨鏡，所有動作都會戴', ad_bow:'領口加一個紅色煲呔', hintLine:'用手指點擊即可遊玩，請直向持握手機。',
     layLand:'🖥 打橫', layPort:'📱 打直', restartDay:'重新開始今天', restartQ:'重新開始今天？', restartT:'今天已賺到的錢不會保留，客人和時間都會重新開始。', resetQ:'重新開始？', resetT:'所有進度和錢包將會清零。', yes:'確定', no:'取消', sound:'聲音',
   },
   en: {
@@ -466,13 +480,13 @@ const I18N = {
     up_machine:'Fast machine', upd_machine:'Espresso twice as fast', up_slot2:'Second slot', upd_slot2:'Make two drinks at once',
     up_sofa:'Comfy sofa', upd_sofa:'Customer patience +30%', up_cookie:"Leo's cookies", upd_cookie:'Tips +50%',
     cont:'Continue · Day {n}', start:'Start ☕', tut:'🎓 Tutorial', upg:'🛒 Upgrades', reset:'Restart',
-    bestLine:'Stars ★ {s}   Wallet ${w}', hintLine:'Tap to play. Best in portrait mode.',
+    bestLine:'Stars ★ {s}   Wallet ${w}', ward:'👕 Wardrobe', wardTitle:"Leo's Wardrobe", wardStars:'Stars to spend: ★ {n}', wardHint:'Earn stars by passing days, then trade them for new looks (stars are used up).', wardDone:'Done', wearOn:'Wear', wearing:'Wearing', accOn:'Put on', accOff:'Take off', o_navy:'Classic Navy', o_black:'Black Edition', o_white:'Summer White', a_glasses:'Sunglasses', a_bow:'Red Bow Tie', od_navy:'Captain uniform, beige apron', od_black:'Black uniform, brown apron', od_white:'White uniform, mint apron', ad_glasses:'Cool shades in every pose', ad_bow:'A red bow tie at the collar', hintLine:'Tap to play. Best in portrait mode.',
     layLand:'🖥 Landscape', layPort:'📱 Portrait', restartDay:'Restart today', restartQ:'Restart today?', restartT:"Today's earnings so far won't be kept. Customers and the clock start over.", resetQ:'Restart?', resetT:'All progress and money will be reset.', yes:'Confirm', no:'Cancel', sound:'Sound',
   },
 };
 // Traditional → Simplified characters used in the zh table
-const T2S_T = '綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
-const T2S_S = '绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
+const T2S_T = '購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
+const T2S_S = '购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
 const T2S = {}; for(let i=0;i<T2S_T.length;i++) T2S[T2S_T[i]] = T2S_S[i];
 const toHans = s => typeof s === 'string' ? s.replace(/朱古力/g, '巧克力').replace(/[㐀-鿿]/g, c => T2S[c] || c) : s.map(toHans);
 
@@ -803,11 +817,60 @@ const isLocked = id => UNLOCK[id] && save.day < UNLOCK[id];
 
 /* ================= barista ================= */
 const kiu = $('#kiu'); let poseTimer = 0, sayTimer = 0;
+/* ================= 橋叔's look: outfit colours + accessories ================= */
+const OUTFITS = { navy:0, black:10, white:10 };          // star prices
+const ACCS = { glasses:6, bow:6 };
+const POSES = ['hold-cup','serve-tray','latte-art','pourover-cup','pourover-table','face'];
+// eye centres [x1,y1,x2,y2] and collar point [x,y], in image pixels
+const ANCHOR = {
+  'hold-cup':      { e:[111,64,130.5,66],   n:[114,117] },
+  'serve-tray':    { e:[167,64,188,64],     n:[176,117] },
+  'latte-art':     { e:[169,62,188,66],     n:[182,117] },
+  'pourover-cup':  { e:[169.5,68,190.5,74.5], n:[180,120] },
+  'pourover-table':{ e:[136,63,156.5,65],   n:[146,107] },
+  'face':          { e:[84,132,117.5,136],  n:[88,222] },
+};
+const ACC_SVG = {
+  glasses:`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40" viewBox="0 0 100 40"><path d="M41 15q9-5 18 0" stroke="#111" stroke-width="4" fill="none"/><path d="M8 11h-6M92 11h6" stroke="#111" stroke-width="4"/><rect x="10" y="5" width="32" height="24" rx="11" fill="#151515" stroke="#000" stroke-width="3"/><rect x="58" y="5" width="32" height="24" rx="11" fill="#151515" stroke="#000" stroke-width="3"/><path d="M16 11q5-3 11-2M64 11q5-3 11-2" stroke="#6b7c8f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  bow:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="30" viewBox="0 0 60 30"><path d="M30 15L4 3q-4 12 0 24z" fill="#d62a2a" stroke="#8e1414" stroke-width="2" stroke-linejoin="round"/><path d="M30 15L56 3q4 12 0 24z" fill="#d62a2a" stroke="#8e1414" stroke-width="2" stroke-linejoin="round"/><path d="M10 9l8 6-8 6M50 9l-8 6 8 6" stroke="#ff7b7b" stroke-width="2" fill="none" opacity=".7"/><rect x="24" y="9" width="12" height="12" rx="4" fill="#b81f1f" stroke="#8e1414" stroke-width="2"/></svg>`,
+};
+const wardrobe = () => { if(!save.ward) save.ward = { own:['navy'], outfit:'navy', acc:{} }; return save.ward; };
+const starsAvail = () => Object.values(save.stars).reduce((a,b)=>a+b,0) - (save.starsSpent || 0);
+let LOOK = {};
+const kiuImg = name => LOOK[name] || `img/${wardrobe().outfit === 'navy' ? '' : wardrobe().outfit + '/'}${name}.webp`;
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+// compose outfit image + accessories onto a canvas (once per look change)
+async function buildLook(){
+  const w = wardrobe(), accs = Object.keys(ACCS).filter(k => w.acc[k]);
+  LOOK = {};
+  if(!accs.length){ refreshKiu(); return; }
+  const svgs = {};
+  for(const k of accs) svgs[k] = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ACC_SVG[k]));
+  const out = {};
+  for(const name of POSES){
+    const base = await loadImg(kiuImg(name)), A = ANCHOR[name];
+    const cv = document.createElement('canvas'); cv.width = base.width; cv.height = base.height;
+    const g = cv.getContext('2d'); g.drawImage(base, 0, 0);
+    const [x1,y1,x2,y2] = A.e, ang = Math.atan2(y2-y1, x2-x1), d = Math.hypot(x2-x1, y2-y1);
+    const put = (img, cx, cy, wpx) => { const hpx = wpx * img.height / img.width; g.save(); g.translate(cx, cy); g.rotate(ang); g.drawImage(img, -wpx/2, -hpx/2, wpx, hpx); g.restore(); };
+    if(svgs.bow) put(svgs.bow, A.n[0], A.n[1], d * 1.35);
+    if(svgs.glasses) put(svgs.glasses, (x1+x2)/2, (y1+y2)/2 + d*.04, d * 2.5);
+    out[name] = cv.toDataURL('image/png');
+  }
+  if(wardrobe().outfit !== w.outfit) return;   // changed again meanwhile
+  LOOK = out; refreshKiu();
+}
+function refreshKiu(){
+  kiu.src = kiuImg('hold-cup');
+  const big = $('#title img.big'); if(big) big.src = kiuImg('serve-tray');
+  document.querySelectorAll('img[data-face]').forEach(i => i.src = kiuImg('face'));
+  const pv = $('#wardPv'); if(pv) pv.src = kiuImg('hold-cup');
+}
 function pose(name, ms=900){
-  kiu.src = `img/${name}.webp`;
+  kiu.src = kiuImg(name);
   kiu.classList.add('bop'); setTimeout(()=>kiu.classList.remove('bop'),120);
   clearTimeout(poseTimer);
-  if(ms) poseTimer = setTimeout(()=>{ kiu.src = 'img/hold-cup.webp'; }, ms);
+  if(ms) poseTimer = setTimeout(()=>{ kiu.src = kiuImg('hold-cup'); }, ms);
 }
 function say(text, ms=1600){
   const el = $('#say'); el.textContent = text; el.classList.add('show');
@@ -902,7 +965,7 @@ function spawnCustomer(forced, forcedSpot, forcedArt){
   const vip = real && save.day >= VIP_DAY && Math.random() < Math.min(.3, .15 + (save.day-VIP_DAY)*.02);
   let art = null;
   if(forcedArt !== undefined) art = forcedArt;
-  else if(real && drinks.length === 1 && save.day >= ART_DAY && hasMilk(DRINKS[drink].items) && DRINKS[drink].cup === 'hot' && Math.random() < .55) art = pick(ART_BY_DAY(save.day));
+  else if(real && drinks.length === 1 && save.day >= ART_DAY && hasMilk(DRINKS[drink].items) && DRINKS[drink].cup === 'hot' && drink !== 'hotchoc' && Math.random() < .55) art = pick(ART_BY_DAY(save.day));
   let base = drinks.reduce((a,k) => a + Math.max(17, 27 - (save.day-1)*1.5) + DRINKS[k].items.length*2, 0);
   if(drinks.length > 1) base *= .8;
   base = (base + (art ? 8 : 0)) * (save.up.sofa ? 1.3 : 1) * (vip ? .55 : 1);
@@ -1088,9 +1151,9 @@ function assistant(dt){
   if(lv >= 2){
     for(let i=0;i<n;i++){
       const cup = G.slots[i]; if(!cup || brewingFor(cup) || dripping(cup)) continue;
-      const c = G.custs.filter(c => c.state === 'wait' && !c.art).sort((a,b) => a.pat - b.pat)
-        .find(c => c.drinks.some((k,j) => !c.done[j] && exact(cup, k)));
-      if(c){
+      // G.custs is in arrival order: the cup goes to whoever came first; art orders are left for the player
+      const c = G.custs.find(c => c.state === 'wait' && c.drinks.some((k,j) => !c.done[j] && exact(cup, k)));
+      if(c && !c.art){
         const j = c.drinks.findIndex((k,j) => !c.done[j] && exact(cup, k));
         floatText(t('f_auto'), fx(SPOTS[c.spot]-80), 280);
         finishServe(c, cup, i, null, j); G.asstCD = gap + .2; return;
@@ -1154,7 +1217,7 @@ function steamDown(){
 }
 function steamUp(){
   if(!G || !G.milk.holding) return;
-  G.milk.holding = false; kiu.src = 'img/hold-cup.webp';
+  G.milk.holding = false; kiu.src = kiuImg('hold-cup');
   const L = G.milk.level;
   if(L < 40){ if(L>3) toast(t('t_milkCold')); return; }
   const cup = G.slots[G.sel];
@@ -1187,7 +1250,7 @@ function pourDown(){
 }
 function pourUp(){
   if(!G || !G.po.holding) return;
-  G.po.holding = false; kiu.src = 'img/hold-cup.webp';
+  G.po.holding = false; kiu.src = kiuImg('hold-cup');
   const L = G.po.level;
   if(L < 50){ if(L>3) toast(t('t_poShort')); return; }
   const cup = G.po.cup;
@@ -1275,7 +1338,7 @@ function step(dt){
   const mk = G.milk;
   if(mk.holding){
     mk.level += dt*(save.up.steamer ? 59 : 42);
-    if(mk.level > 100){ mk.level = 0; mk.holding = false; kiu.src='img/hold-cup.webp'; toast(t('t_burnt')); sfx.bad(); stFloat('steam', t('f_hot'), true); }
+    if(mk.level > 100){ mk.level = 0; mk.holding = false; kiu.src=kiuImg('hold-cup'); toast(t('t_burnt')); sfx.bad(); stFloat('steam', t('f_hot'), true); }
   }
   $('#st-steam .fill').style.height = mk.level+'%';
   $('#milkLvl').setAttribute('height', mk.level*0.55); $('#milkLvl').setAttribute('y', 128 - mk.level*0.55);
@@ -1284,7 +1347,7 @@ function step(dt){
   if(po.holding){
     po.level += dt*(save.up.steamer ? 48 : 34);
     if(!G.slots.includes(po.cup)){ po.holding=false; po.level=0; }
-    if(po.level > 100){ po.level = 0; po.holding = false; kiu.src='img/hold-cup.webp'; toast(t('t_overflow')); sfx.bad(); stFloat('pour', t('f_spill'), true); }
+    if(po.level > 100){ po.level = 0; po.holding = false; kiu.src=kiuImg('hold-cup'); toast(t('t_overflow')); sfx.bad(); stFloat('pour', t('f_spill'), true); }
   }
   $('#st-pour .fill').style.height = po.level+'%';
   $('#poLvl').setAttribute('height', po.level*0.34); $('#poLvl').setAttribute('y', 134 - po.level*0.34);
@@ -1392,7 +1455,7 @@ function finishArt(){
   const score = scoreArt(), done = ART.done;
   ART = null;
   $('#artOv').classList.remove('show');
-  kiu.src = 'img/hold-cup.webp';
+  kiu.src = kiuImg('hold-cup');
   if(score >= 80) sfx.perfect(); else sfx.pour();
   G.paused = false;
   done(score);
@@ -1439,7 +1502,7 @@ function runTut(key, done){
   TUT = { steps:TUTS[key], i:-1, done, cust:null, making:false, lastHint:'' };
   $('#bSkip').style.display = 'inline-block';
   renderLocks(); renderSlots(); updateHUD();
-  kiu.src = 'img/hold-cup.webp';
+  kiu.src = kiuImg('hold-cup');
   tutNext();
 }
 function tutNext(){
@@ -1544,13 +1607,34 @@ function endDay(){
   showCard(`<h2>${t('closed',{n:dayDone})}</h2>
     <div class="stars">${st}</div>
     <div class="stats"><div>${t('revenue')} <b>$${r}</b></div><div>${t('target')} <b>$${tg}</b></div><div>${t('served')} <b>${G.served}</b></div><div>${t('angry')} <b>${G.angry}</b></div><div>${t('perfect')} <b>${G.perfect}</b></div><div>${t('complaints')} <b>${G.complaints}</b></div><div>${t('wallet')} <b>$${save.wallet}</b></div></div>
-    <div class="talk"><img src="img/face.webp" alt=""><p style="margin:0">${pass ? (stars===3 ? t('msg3') : t('msgPass')) : t('msgFail')}</p></div>
+    <div class="talk"><img data-face src="${kiuImg('face')}" alt=""><p style="margin:0">${pass ? (stars===3 ? t('msg3') : t('msgPass')) : t('msgFail')}</p></div>
     <button class="btn" id="cNext">${pass ? t('next',{n:save.day}) : t('retry')}</button>
+    ${pass ? `<button class="btn sec" id="cAgain">🔄 ${t('restartDay')}</button>` : ''}
     <button class="btn sec" id="cShop">${t('shopBtn')}</button>
     <button class="btn sec" id="cHome">${t('homeBtn')}</button>`);
   $('#cNext').onclick = () => { sfx.tap(); dayIntro(); };
+  // replay the day just passed (money earned is kept, stars keep the best result)
+  if(pass) $('#cAgain').onclick = () => { save.day = dayDone; persist(); hideCard(); restartDay(); };
   $('#cShop').onclick = () => shop(dayIntro);
   $('#cHome').onclick = () => { hideCard(); quitToTitle(); };
+}
+function wardrobeCard(back){
+  const w = wardrobe(), have = starsAvail();
+  const outfitItems = Object.keys(OUTFITS).map(k => {
+    const own = w.own.includes(k), on = w.outfit === k, cost = OUTFITS[k];
+    const btn = on ? `<button disabled>${t('wearing')}</button>` : own ? `<button data-o="${k}">${t('wearOn')}</button>` : `<button data-o="${k}" ${have < cost ? 'disabled' : ''}>★ ${cost}</button>`;
+    return `<div class="item ${own?'owned':''} ${on?'on':''}"><div class="thumb"><img src="img/${k==='navy'?'':k+'/'}face.webp" alt=""></div><h4>${t('o_'+k)}</h4><span>${t('od_'+k)}</span>${btn}</div>`; }).join('');
+  const accItems = Object.keys(ACCS).map(k => {
+    const own = w.own.includes(k), on = !!w.acc[k], cost = ACCS[k];
+    const btn = own ? `<button data-a="${k}">${on ? t('accOff') : t('accOn')}</button>` : `<button data-a="${k}" ${have < cost ? 'disabled' : ''}>★ ${cost}</button>`;
+    return `<div class="item ${own?'owned':''} ${on?'on':''}"><div class="thumb">${ACC_SVG[k].replace('<svg ', '<svg style="width:90px;height:auto" ')}</div><h4>${t('a_'+k)}</h4><span>${t('ad_'+k)}</span>${btn}</div>`; }).join('');
+  showCard(`<h2>${t('wardTitle')}</h2><div class="starBal">${t('wardStars',{n:have})}</div><p style="margin:4px 0 12px">${t('wardHint')}</p>
+    <div class="ward"><div class="pv"><img id="wardPv" src="${kiuImg('hold-cup')}" alt=""></div><div class="shopgrid">${outfitItems}${accItems}</div></div>
+    <button class="btn" id="cBack">${t('wardDone')}</button>`, true);
+  const buy = (k, cost) => { if(w.own.includes(k)) return true; if(starsAvail() < cost) return false; save.starsSpent = (save.starsSpent||0) + cost; w.own.push(k); sfx.coin(); return true; };
+  card.querySelectorAll('button[data-o]').forEach(b => b.onclick = () => { const k = b.dataset.o; if(!buy(k, OUTFITS[k])) return; w.outfit = k; persist(); sfx.tap(); LOOK = {}; refreshKiu(); buildLook(); wardrobeCard(back); });
+  card.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => { const k = b.dataset.a; const had = w.own.includes(k); if(!buy(k, ACCS[k])) return; w.acc[k] = had ? !w.acc[k] : true; persist(); sfx.tap(); buildLook(); wardrobeCard(back); });
+  $('#cBack').onclick = back;
 }
 function shop(back){
   const items = Object.keys(UPGRADES).map(k=>{
@@ -1584,7 +1668,7 @@ function quitToTitle(){
 function renderTitle(){
   const cont = save.day > 1 || save.wallet > 0;
   $('#titleBtns').innerHTML = cont
-    ? `<button class="btn" id="tGo" style="font-size:32px;padding:16px 50px">${t('cont',{n:save.day})}</button><br><button class="btn sec" id="tTut">${t('tut')}</button><button class="btn sec" id="tShop">${t('upg')}</button><button class="btn sec" id="tNew">${t('reset')}</button>`
+    ? `<button class="btn" id="tGo" style="font-size:32px;padding:16px 50px">${t('cont',{n:save.day})}</button><br><button class="btn sec" id="tTut">${t('tut')}</button><button class="btn sec" id="tShop">${t('upg')}</button><button class="btn sec" id="tWard">${t('ward')}</button><button class="btn sec" id="tNew">${t('reset')}</button>`
     : `<button class="btn" id="tGo" style="font-size:34px;padding:18px 60px">${t('start')}</button><br><button class="btn sec" id="tTut">${t('tut')}</button>`;
   if(!IS_MOBILE){
     $('#titleBtns').insertAdjacentHTML('beforeend', `<div id="layouts"><button data-lay="land" class="${LAND?'on':''}">${t('layLand')}</button><button data-lay="port" class="${LAND?'':'on'}">${t('layPort')}</button></div>`);
@@ -1593,8 +1677,7 @@ function renderTitle(){
       applyLayout(); buildStations(); renderLocks(); renderSlots(); updateHUD(); renderTitle();
     });
   }
-  const totalStars = Object.values(save.stars).reduce((a,b)=>a+b,0);
-  $('#bestLine').textContent = cont ? t('bestLine',{s:totalStars, w:save.wallet}) : t('hintLine');
+  $('#bestLine').textContent = cont ? t('bestLine',{s:starsAvail(), w:save.wallet}) : t('hintLine');
   $('#tGo').onclick = () => {
     sfx.tap(); $('#title').style.display = 'none';
     G = freshState(); renderLocks(); renderSlots(); updateHUD();
@@ -1606,19 +1689,20 @@ function renderTitle(){
     runTut('basic', () => { save.tutorial = true; persist(); quitToTitle(); });
   };
   if(cont){
+    $('#tWard').onclick = () => { sfx.tap(); wardrobeCard(() => { hideCard(); renderTitle(); }); };
     $('#tShop').onclick = () => { $('#title').style.display = 'none'; G = freshState(); renderLocks(); renderSlots(); updateHUD(); shop(dayIntro); };
     $('#tNew').onclick = () => {
       showCard(`<h2>${t('resetQ')}</h2><p>${t('resetT')}</p><button class="btn" id="cYes">${t('yes')}</button><button class="btn sec" id="cNo">${t('no')}</button>`);
-      $('#cYes').onclick = () => { localStorage.removeItem(SAVE_KEY); save = load(); hideCard(); renderTitle(); };
+      $('#cYes').onclick = () => { localStorage.removeItem(SAVE_KEY); save = load(); LOOK = {}; refreshKiu(); hideCard(); renderTitle(); };
       $('#cNo').onclick = hideCard;
     };
   }
 }
 
 G = freshState();
-applyStatic(); buildStations(); renderLocks(); renderSlots(); updateHUD(); renderTitle();
-['pourover-table','pourover-cup','serve-tray','latte-art','face'].forEach(n=>{ const i = new Image(); i.src = `img/${n}.webp`; });
-window.__game = { get G(){ return G; }, get save(){ return save; }, step, t, setLang };
+applyStatic(); buildStations(); renderLocks(); renderSlots(); updateHUD(); renderTitle(); refreshKiu(); buildLook();
+['pourover-table','pourover-cup','serve-tray','latte-art','face'].forEach(n=>{ const i = new Image(); i.src = kiuImg(n); });
+window.__game = { get G(){ return G; }, get save(){ return save; }, step, t, setLang, buildLook };
 })();
 </script>
 </body>
