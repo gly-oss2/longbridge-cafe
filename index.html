@@ -70,6 +70,7 @@ button{font-family:inherit;cursor:pointer}
 .cust{position:absolute;top:290px;width:200px;height:232px;z-index:4;cursor:pointer;transition:left .9s cubic-bezier(.3,.8,.3,1),opacity .5s;border-radius:30px}
 .cust svg.body{position:absolute;left:20px;top:0;width:160px;height:232px}
 .cust.shake{animation:shake .4s}
+.cust.walk{pointer-events:none}
 @keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
 .cust.happy{animation:hop .5s}
 @keyframes hop{40%{transform:translateY(-16px)}}
@@ -226,6 +227,10 @@ button{font-family:inherit;cursor:pointer}
 .replays button{border:2px solid #d8c8ac;background:#fff;border-radius:12px;padding:8px 4px;font-size:18px;font-weight:900;color:var(--navy);font-family:inherit}
 .replays button small{display:block;color:#e0a92c;font-size:15px}
 #stage.land .replays{grid-template-columns:repeat(6,1fr)}
+.shopTabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.shopTabs button{position:relative;border:2px solid #d8c8ac;border-radius:14px;padding:10px 16px;font-size:21px;font-weight:900;background:#fff;color:var(--navy)}
+.shopTabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.shopTabs button i{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#e2574c;border:2px solid #fff}
 .shopgrid h3{grid-column:1/-1;margin:10px 0 -2px;font-size:24px;color:var(--navy);border-bottom:2px dashed #d8c8ac;padding-bottom:4px}
 .bubble .food{font-size:19px;font-weight:900;color:#8a5a00;background:#fff1c9;border-radius:10px;padding:1px 8px;margin:3px auto 0;display:inline-block}
 #stage.four .cin{transform:scale(.78);transform-origin:50% 100%}
@@ -410,7 +415,7 @@ const I18N = {
     d11a:'新飲品「冰朱古力」＝冷飲杯＋朱古力醬＋鮮奶＋冰塊。', d11b:'夏天必備！開店！',
     vipTag:'⚡ VIP 趕時間', vipTitle:'⚡ VIP 客人', vipDesc:'VIP 客人很趕時間，耐性只有一半，但小費雙倍！',
     twoTitle:'🥤🥤 一人點兩杯', twoDesc:'有些客人會一次點兩杯，要兩杯都交齊才會付款。', twoCups:'兩杯合共 {n}',
-    f_oneMore:'還差一杯！', f_artBad:'拉花不像，客人走了！', artAngry:'這不是我要的圖案……', f_staff:'助手沖濃縮', f_prep:'🧑‍🍳 助手加{x}', f_vip:'VIP 小費 ×2',
+    f_oneMore:'還差一杯！', f_artBad:'拉花不像，客人走了！', artAngry:'這不是我要的圖案……', f_staff:'助手沖濃縮', f_prep:'🧑‍🍳 助手加{x}', f_asstAsk:'🧑‍🍳 助手：這杯由你決定', f_vip:'VIP 小費 ×2',
     artRetry:'相似度只有 {s}%，正式營業時客人會生氣離開，再畫一次！',
     up_steamer:'自動打奶器', upd_steamer:'打奶、手沖快 40%，完美範圍更闊',
     up_dripper:'快速濾杯', upd_dripper:'手沖滴濾時間由 5 秒減至 2 秒',
@@ -515,7 +520,7 @@ const I18N = {
     d11a:"New drink: Iced Chocolate = iced cup + chocolate + milk + ice.", d11b:"A summer favourite! Let's open!",
     vipTag:'⚡ VIP in a hurry', vipTitle:'⚡ VIP customers', vipDesc:'VIPs are in a hurry: half the patience, but double tips!',
     twoTitle:'🥤🥤 Two-drink orders', twoDesc:'Some customers order two drinks and only pay once both are served.', twoCups:'2 drinks · {n}',
-    f_oneMore:'One more to go!', f_artBad:'Wrong pattern: customer left!', artAngry:"That's not the pattern I asked for…", f_staff:'Assistant brewing', f_prep:'🧑‍🍳 Assistant: +{x}', f_vip:'VIP tip ×2',
+    f_oneMore:'One more to go!', f_artBad:'Wrong pattern: customer left!', artAngry:"That's not the pattern I asked for…", f_staff:'Assistant brewing', f_prep:'🧑‍🍳 Assistant: +{x}', f_asstAsk:'🧑‍🍳 Assistant: your call on this cup', f_vip:'VIP tip ×2',
     artRetry:'Only {s}% match. In a real shift the customer would leave angry. Try again!',
     up_steamer:'Auto steamer', upd_steamer:'Milk & pour-over 40% faster, wider perfect zone',
     up_dripper:'Fast dripper', upd_dripper:'Pour-over drip time 5s → 2s',
@@ -579,8 +584,8 @@ const I18N = {
   },
 };
 // Traditional → Simplified characters used in the zh table
-const T2S_T = '訪聖錄紀鬧臺結績薦賽較農曆誕節萬漿薑橫響檔獨測製變剛爐麵枱檯貝設灣覺針織頸頭溫計滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
-const T2S_S = '访圣录纪闹台结绩荐赛较农历诞节万浆姜横响档独测制变刚炉面台台贝设湾觉针织颈头温计满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
+const T2S_T = '決訪聖錄紀鬧臺結績薦賽較農曆誕節萬漿薑橫響檔獨測製變剛爐麵枱檯貝設灣覺針織頸頭溫計滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
+const T2S_S = '决访圣录纪闹台结绩荐赛较农历诞节万浆姜横响档独测制变刚炉面台台贝设湾觉针织颈头温计满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
 const T2S = {}; for(let i=0;i<T2S_T.length;i++) T2S[T2S_T[i]] = T2S_S[i];
 const toHans = s => typeof s === 'string' ? s.replace(/朱古力/g, '巧克力').replace(/[㐀-鿿]/g, c => T2S[c] || c) : s.map(toHans);
 
@@ -1189,7 +1194,7 @@ function spawnCustomer(forced, forcedSpot, forcedArt){
   const food = real && foods.length && Math.random() < (breadMode() ? .3 : .2 + .12*foods.length) ? pick(foods) : null;
   const look = newLook();
   const c = { id:++G.cid, spot, drink, drinks, food, done:drinks.map(()=>false), cups:[], vip, art, max:base, pat:base, look, state:'arrive', mood:'' };
-  const el = document.createElement('div'); el.className = 'cust';
+  const el = document.createElement('div'); el.className = 'cust walk';
   el.innerHTML = `<div class="cin"><div class="bubble${vip?' vip':''}${drinks.length>1?' two':''}">${bubbleHTML(c)}</div><div class="face">${custSVG(look,'')}</div></div>`;
   if(G.tut) el.classList.add('practice');
   el.style.left = (WW + 180) + 'px';
@@ -1197,7 +1202,7 @@ function spawnCustomer(forced, forcedSpot, forcedArt){
   $('#custLayer').appendChild(el);
   c.el = el; G.custs.push(c); fitBubble(c);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.style.left = (SPOTS[spot]-100)+'px'; }));
-  setTimeout(()=>{ if(c.state==='arrive') c.state='wait'; }, 900);
+  setTimeout(()=>{ if(c.state==='arrive'){ c.state='wait'; el.classList.remove('walk'); } }, 900);
   sfx.bell(); if(!G.tut) say(line('welcome'), 1200);
   renderSlots();
   return c;
@@ -1213,7 +1218,7 @@ function fitBubble(c){
 }
 function setMood(c, m){ if(c.mood===m) return; c.mood = m; c.el.querySelector('.face').innerHTML = custSVG(c.look, m); }
 function leave(c, mood){
-  c.state = 'leave'; setMood(c, mood);
+  c.state = 'leave'; c.el.classList.add('walk'); setMood(c, mood);
   c.el.querySelector('.bubble').style.visibility = 'hidden';
   setTimeout(()=>{ c.el.style.left = (WW + 200) + 'px'; c.el.style.opacity = '0'; }, mood==='happy'?450:250);
   setTimeout(()=>{ c.el.remove(); G.custs = G.custs.filter(x=>x!==c); }, 1400);
@@ -1402,7 +1407,8 @@ function assistant(dt){
     for(let i=0;i<n;i++){
       const cup = G.slots[i]; if(!cup || brewingFor(cup) || dripping(cup)) continue;
       // a latte / americano / iced coffee may be a festival drink still waiting for its topping: leave it to the player
-      if(!cup.items.includes('fest') && G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && DRINKS[k].fest && fitsPart(cup, k)))) continue;
+      // or a hot chocolate that may become a mocha: if the cup could still turn into another waiting order, leave it to the player
+      if(G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && fitsPart(cup, k) && !exact(cup, k)))) continue;
       // G.custs is in arrival order: the cup goes to whoever came first; art orders are left for the player
       const c = G.custs.find(c => c.state === 'wait' && c.drinks.some((k,j) => !c.done[j] && exact(cup, k)));
       if(c && !c.art){
@@ -1415,7 +1421,11 @@ function assistant(dt){
   for(let k=0;k<n;k++){
     const cup = G.slots[(G.sel + k) % n];
     if(!cup || cup.age < (lv >= 3 ? .3 : .6) || dripping(cup) || (G.po.holding && G.po.cup === cup)) continue;
-    for(const it of safePrep(cup)){
+    const prep = safePrep(cup);
+    if(!prep.length && !cup.asstAsk && cup.items.length < 3 && !brewingFor(cup) && G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && fitsPart(cup, k) && !exact(cup, k)))){
+      cup.asstAsk = true; slotFloat((G.sel + k) % n, t('f_asstAsk')); G.asstCD = gap; return;
+    }
+    for(const it of prep){
       if(cup.items.length >= 3) break;
       if(it === 'espresso'){
         if(brewingFor(cup) || !machineFree()) continue;
@@ -2001,6 +2011,7 @@ function wardrobeCard(back, fresh){
   card.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => { const k = b.dataset.a; const had = w.own.includes(k); if(!buy(k, ACCS[k])) return; w.acc[k] = had ? !w.acc[k] : true; TRY.acc[k] = w.acc[k]; sfx.tap(); wearChanged(); });
   $('#cBack').onclick = () => { TRY = null; back(); };
 }
+let shopTab = 'bar';
 function shop(back){
   const itemHTML = k => {
     const lvl = k === 'barista', lv = lvl ? asstLv() : 0;
@@ -2008,8 +2019,15 @@ function shop(back){
     const own = lvl ? lv >= 3 : save.up[k]; const need = REQ[k] && !save.up[REQ[k]]; const early = UP_DAY[k] && save.day < UP_DAY[k];
     const desc = lvl ? t('upd_barista' + Math.min(lv+1, 3)) : t('upd_'+k, FOODS[k] ? {p:foodPrice(k)} : undefined);
     return `<div class="item ${own||lv?'owned':''}"><h4>${t('up_'+k)}${lv ? ' Lv'+lv : ''}${STAFF[k] ? `<span class="tag">${t('staffTag')}</span>` : ''}</h4><span>${desc}</span>${need ? `<span class="req">${t('needs',{x:t('up_'+REQ[k])})}</span>` : ''}${early ? `<span class="req">${t('locked',{n:UP_DAY[k]})}</span>` : ''}<button data-k="${k}" ${own||need||early||save.wallet<cost?'disabled':''}>${own ? (lvl ? t('maxLv') : t('owned')) : '$'+cost}</button></div>`; };
-  const items = SHOP_GROUPS.map(([g, ks]) => `<h3>${t('g_'+g)}</h3>` + ks.filter(k => !(breadMode() && FOODS[k])).map(itemHTML).join('')).join('');
-  showCard(`<h2>${t('shopTitle')}</h2><p>${t('wallet')}${lang==='en'?': ':'：'}<b>$${save.wallet}</b></p><div class="shopgrid">${items}</div><button class="btn" id="cBack">${t('shopDone')}</button>`, true);
+  const groups = SHOP_GROUPS.map(([g, ks]) => [g, ks.filter(k => !(breadMode() && FOODS[k]))]).filter(([, ks]) => ks.length);
+  if(!groups.some(([g]) => g === shopTab)) shopTab = groups[0][0];
+  // red dot: something in that tab can be bought right now
+  const canBuy = k => { if(k === 'barista'){ const lv = asstLv(); return lv < 3 && save.wallet >= BARISTA_COST[lv]; }
+    return !save.up[k] && !(REQ[k] && !save.up[REQ[k]]) && !(UP_DAY[k] && save.day < UP_DAY[k]) && save.wallet >= UPGRADES[k]; };
+  const tabs = groups.map(([g, ks]) => `<button data-tab="${g}" class="${g === shopTab ? 'on' : ''}">${t('g_'+g)}${ks.some(canBuy) ? '<i></i>' : ''}</button>`).join('');
+  const items = groups.find(([g]) => g === shopTab)[1].map(itemHTML).join('');
+  showCard(`<h2>${t('shopTitle')}</h2><p>${t('wallet')}${lang==='en'?': ':'：'}<b>$${save.wallet}</b></p><div class="shopTabs">${tabs}</div><div class="shopgrid">${items}</div><button class="btn" id="cBack">${t('shopDone')}</button>`, true);
+  card.querySelectorAll('.shopTabs button').forEach(b => b.onclick = () => { if(b.dataset.tab !== shopTab){ shopTab = b.dataset.tab; sfx.tap(); shop(back); } });
   card.querySelectorAll('.item button[data-k]').forEach(b => b.onclick = () => {
     const k = b.dataset.k;
     if(k === 'barista'){
