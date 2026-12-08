@@ -360,7 +360,6 @@ button{font-family:inherit;cursor:pointer}
       <g id="artInk" fill="none" stroke="#fff8ec" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".95"></g>
     </svg>
     <div><button class="btn sec" id="artClear"></button><button class="btn" id="artDone"></button></div>
-    <button class="btn sec" id="artAuto" style="display:none"></button>
   </div></div>
   <button id="mute">🔊</button>
 </div></div>
@@ -425,7 +424,7 @@ const I18N = {
     up_barista:'咖啡師助手', upd_barista1:'Lv1 能做：加濃縮（包括雙份）、熱水、冰塊、朱古力醬、茶、檸檬、節日配料，只加一定用得着的材料。不會：打奶、手沖、送餐。', upd_barista2:'Lv2 能做：Lv1 的全部，手腳更快。', upd_barista3:'Lv3 能做：Lv2 的全部，再多一個沖濃縮的位置。', maxLv:'已滿級',
     dripping:'滴濾中…', brewing:'沖煮中…', t_dripBusy:'手沖滴濾中，請稍候…', hDrip:'手沖正在滴濾，等一等，或者先做另一杯。', f_auto:'樓面出餐',
     up_slot3:'第三個工作位', upd_slot3:'可以同時做三杯', up_slot4:'第四個工作位', upd_slot4:'可以同時做四杯',
-    up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%', up_artist:'拉花師', upd_artist:'能做：拉花時按「交給拉花師」代畫（約 75–85 分），想拿高分也可以自己畫。不會：做飲品、送餐。', up_brewer:'手沖師', upd_brewer:'能做：有客人點手沖時，自己拿杯沖好。不會：加其他材料、送餐（由樓面送）。', up_waiter:'樓面', upd_waiter:'能做：把做好的飲品送給客人，先到先得。不會：做飲品、送拉花客人、遞麵包。', staffNote:'每位員工只做自己的工作，互不重複。', artAuto:'🎨 交給拉花師', f_brewer:'☕ 手沖師開始沖',
+    up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%', up_artist:'拉花師', upd_artist:'能做：拉花客人的圖案由拉花師自動畫好（約 75–85 分），你出餐時不用再畫。不會：做飲品、送餐。', up_brewer:'手沖師', upd_brewer:'能做：有客人點手沖時，自己拿杯沖好。不會：加其他材料、送餐（由樓面送）。', up_waiter:'樓面', upd_waiter:'能做：把做好的飲品送給客人，VIP 優先，其他客人先到先得；有拉花師的話，拉花客人也會送。不會：做飲品、遞麵包。', staffNote:'每位員工只做自己的工作，互不重複。', f_artist:'🎨 拉花師畫好了', f_brewer:'☕ 手沖師開始沖',
     needs:'需要先買：{x}', staffTag:'員工',
     g_bar:'☕ 吧枱設備', g_staff:'🧑‍🍳 店員', g_food:'🥐 食品', g_front:'🪑 店面',
     up_croissant:'牛角包', upd_croissant:'部分客人會加購牛角包，每個 ${p}', up_bagel:'藍莓貝果', upd_bagel:'部分客人會加購藍莓貝果，每個 ${p}',
@@ -530,7 +529,7 @@ const I18N = {
     up_barista:'Assistant', upd_barista1:'Lv1 does: espresso (double shots too), water, ice, chocolate, tea, lemon and festive toppings, only what the order surely needs. Won\'t: steam milk, pour-over or serve.', upd_barista2:'Lv2 does: everything in Lv1, faster.', upd_barista3:'Lv3 does: everything in Lv2, plus one more espresso brew at a time.', maxLv:'Max level',
     dripping:'Dripping…', brewing:'Brewing…', t_dripBusy:'Pour-over still dripping…', hDrip:'The pour-over is dripping. Wait, or start another drink.', f_auto:'Server served',
     up_slot3:'Third slot', upd_slot3:'Make three drinks at once', up_slot4:'Fourth slot', upd_slot4:'Make four drinks at once',
-    up_sign:'New sign & decor', upd_sign:'All drink prices +15%', up_artist:'Latte artist', upd_artist:'Does: draws latte art when you tap "Let the artist do it" (about 75–85 points); draw it yourself for more. Won\'t: make or serve drinks.', up_brewer:'Pour-over brewer', upd_brewer:'Does: grabs a cup and brews a pour-over when someone orders one. Won\'t: add other ingredients or serve (the server does).', up_waiter:'Server', upd_waiter:'Does: serves finished drinks, first come first served. Won\'t: make drinks, serve latte-art orders or hand over bread.', staffNote:'Each staff member sticks to one job; nobody doubles up.', artAuto:'🎨 Let the artist do it', f_brewer:'☕ Brewer: pour-over',
+    up_sign:'New sign & decor', upd_sign:'All drink prices +15%', up_artist:'Latte artist', upd_artist:'Does: draws every latte-art order for you (about 75–85 points), so you never have to draw. Won\'t: make or serve drinks.', up_brewer:'Pour-over brewer', upd_brewer:'Does: grabs a cup and brews a pour-over when someone orders one. Won\'t: add other ingredients or serve (the server does).', up_waiter:'Server', upd_waiter:'Does: serves finished drinks, VIPs first, then first come first served; with a latte artist, art orders too. Won\'t: make drinks or hand over bread.', staffNote:'Each staff member sticks to one job; nobody doubles up.', f_artist:'🎨 Art by the latte artist', f_brewer:'☕ Brewer: pour-over',
     needs:'Requires: {x}', staffTag:'Staff',
     g_bar:'☕ Bar equipment', g_staff:'🧑‍🍳 Staff', g_food:'🥐 Food', g_front:'🪑 Shop front',
     up_croissant:'Croissants', upd_croissant:'Some customers add a croissant: ${p} each', up_bagel:'Blueberry bagels', upd_bagel:'Some customers add a blueberry bagel: ${p} each',
@@ -1249,6 +1248,10 @@ function serve(c){
     floatText(t('f_wrong'), fx(cx-110), 330, true); sfx.bad(); if(!G.tut) say(line('wrong'));
     return;
   }
+  if(c.art && save.up.artist && !G.tut){
+    floatText(t('f_artist'), fx(SPOTS[c.spot]-80), 230);
+    finishServe(c, cup, G.sel, artistScore(), j); return;
+  }
   if(c.art){
     const idx = G.sel;
     const onArt = score => {
@@ -1402,6 +1405,7 @@ function safePrep(cup){
   const ok = it => ['espresso','double','water','ice','choc','tea','lemon'].includes(it) || (it === 'fest' && liveSpecial()?.kind === 'fest');
   return lists[0].filter(it => ok(it) && !isLocked(it) && !has(it) && lists.every(l => l.includes(it)));
 }
+const artistScore = () => 75 + Math.floor(Math.random()*11);   // the latte artist: a steady 75-85
 const exact = (cup, k) => { const d = DRINKS[k]; return cup.type === d.cup && cup.items.length === d.items.length && d.items.every(i => cup.items.includes(i)); };
 // the pour-over brewer: takes a hot cup into a free slot (not the one you are using if it can help it) and brews a pour-over
 function brewer(dt){
@@ -1429,15 +1433,21 @@ function waiter(dt){
   const n = slotCount();
   for(let i=0;i<n;i++){
       const cup = G.slots[i]; if(!cup || brewingFor(cup) || dripping(cup)) continue;
-      // a latte / americano / iced coffee may be a festival drink still waiting for its topping: leave it to the player
-      // or a hot chocolate that may become a mocha: if the cup could still turn into another waiting order, leave it to the player
-      if(G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && fitsPart(cup, k) && !exact(cup, k)))) continue;
-      // G.custs is in arrival order: the cup goes to whoever came first; art orders are left for the player
-      const c = G.custs.find(c => c.state === 'wait' && c.drinks.some((k,j) => !c.done[j] && exact(cup, k)));
-      if(c && !c.art){
+      // queue: VIPs first, then everyone else in arrival order (G.custs is in arrival order)
+      // the cup goes to the first one in the queue the server may serve
+      // (without a latte artist, art orders are skipped, not waited on: the next customer with the same drink gets it)
+      const queue = [...G.custs.filter(o => o.vip), ...G.custs.filter(o => !o.vip)];
+      const c = queue.find(c => c.state === 'wait' && (!c.art || save.up.artist) && c.drinks.some((k,j) => !c.done[j] && exact(cup, k)));
+      if(!c) continue;
+      // hold it only if someone AHEAD in the queue is waiting for a drink this cup could still become
+      // (a latte that may be a mocha or festival drink in the making); people behind never block someone ahead
+      const ahead = queue.slice(0, queue.indexOf(c));
+      if(ahead.some(o => (o.state === 'wait' || o.state === 'arrive') && o.drinks.some((k,j) => !o.done[j] && fitsPart(cup, k) && !exact(cup, k)))) continue;
+      {
         const j = c.drinks.findIndex((k,j) => !c.done[j] && exact(cup, k));
         floatText(t('f_auto'), fx(SPOTS[c.spot]-80), 280);
-        finishServe(c, cup, i, null, j); G.waitCD = .6; return;
+        if(c.art) floatText(t('f_artist'), fx(SPOTS[c.spot]-80), 230);
+        finishServe(c, cup, i, c.art ? artistScore() : null, j); G.waitCD = .6; return;
       }
   }
 }
@@ -1758,7 +1768,6 @@ function openArt(pattern, cup, done){
   $('#artTitle').textContent = t('artTitle',{p:t('art_'+pattern)});
   $('#artHint').textContent = t('artHint');
   $('#artDone').textContent = t('artDone'); $('#artClear').textContent = t('artClear');
-  $('#artAuto').textContent = t('artAuto'); $('#artAuto').style.display = save.up.artist && !G.tut ? '' : 'none';
   artGuide.setAttribute('d', ART_PATHS[pattern]);
   artInk.innerHTML = '';
   $('#artOv .arttime i').style.width = '100%';
@@ -1792,14 +1801,6 @@ const artUp = () => { if(ART) ART.cur = null; };
 artSvg.addEventListener('pointerup', artUp); artSvg.addEventListener('pointercancel', artUp);
 $('#artClear').onclick = () => { if(!ART) return; ART.strokes = []; ART.cur = null; artInk.innerHTML = ''; };
 $('#artDone').onclick = () => finishArt();
-// the latte artist traces the pattern for you: a steady 75-85
-$('#artAuto').onclick = () => {
-  if(!ART || ART.auto) return;
-  ART.auto = 75 + Math.floor(Math.random()*11); clearInterval(ART.timer);
-  artInk.innerHTML = ''; const el = document.createElementNS('http://www.w3.org/2000/svg','path'); el.setAttribute('d', artGuide.getAttribute('d')); artInk.appendChild(el);
-  tone(520,.08,'triangle',.06);
-  setTimeout(() => finishArt(), 700);
-};
 function scoreArt(){
   const len = artGuide.getTotalLength(), N = 90, R = 26;
   const guide = []; for(let i=0;i<=N;i++){ const p = artGuide.getPointAtLength(len*i/N); guide.push([p.x,p.y]); }
@@ -1814,7 +1815,7 @@ function scoreArt(){
 function finishArt(){
   if(!ART) return;
   clearInterval(ART.timer);
-  const score = ART.auto || scoreArt(), done = ART.done;
+  const score = scoreArt(), done = ART.done;
   ART = null;
   $('#artOv').classList.remove('show');
   kiu.src = kiuImg('hold-cup');
