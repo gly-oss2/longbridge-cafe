@@ -200,6 +200,23 @@ button{font-family:inherit;cursor:pointer}
 .st .staff{position:absolute;right:2px;top:0;font-size:24px;background:#fff;border:2px solid #3b2410;border-radius:50%;width:38px;height:38px;line-height:34px;text-align:center;display:none;z-index:2}
 .item .tag{display:inline-block;background:#ffd34d;color:#5a3a00;font-size:15px;font-weight:900;border-radius:8px;padding:0 6px;margin-left:6px;vertical-align:middle}
 .item .req{color:#b4401c;font-size:16px;font-weight:800}
+.st .held{position:absolute;right:-2px;top:-6px;width:44px;height:44px;line-height:40px;text-align:center;background:#fff1c9;border:3px solid #8a5a00;border-radius:50%;font-size:26px;display:none;z-index:3;animation:hop .5s}
+#st-oven.busy .vis{animation:none}
+#breadPick{position:absolute;z-index:30;display:none;gap:8px;background:#fff;border:3px solid var(--navy);border-radius:16px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+#breadPick.show{display:flex}
+#breadPick button{border:2px solid #d8c8ac;background:#fff8ea;border-radius:12px;font-size:18px;font-weight:900;padding:6px 8px;display:flex;flex-direction:column;align-items:center;color:var(--navy);min-width:84px;white-space:nowrap}
+#breadPick button b{font-size:34px;line-height:1.2}
+.bubble .food.done{opacity:.4}
+.shopgrid h3{grid-column:1/-1;margin:10px 0 -2px;font-size:24px;color:var(--navy);border-bottom:2px dashed #d8c8ac;padding-bottom:4px}
+.bubble .food{font-size:19px;font-weight:900;color:#8a5a00;background:#fff1c9;border-radius:10px;padding:1px 8px;margin:3px auto 0;display:inline-block}
+#stage.four .cin{transform:scale(.78);transform-origin:50% 100%}
+#stage.land.four .cin{transform:scale(.8)}
+#stage.br-tw{background:linear-gradient(#e4eedc,#d3e2c6)}
+#stage.br-sg{background:linear-gradient(#e1ebf3,#cddceb)}
+.brs{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.brs .item{flex-direction:row;align-items:center;gap:12px}
+.brs .item>div{flex:1}
+.brs .item button{margin-top:0;min-width:150px}
 .card{max-height:1180px;overflow-y:auto}
 .chip.art{background:#fff1c9;color:#8a5a00;border:2px dashed #e0a92c}
 
@@ -382,6 +399,19 @@ const I18N = {
     up_slot3:'第三個工作位', upd_slot3:'可以同時做三杯',
     up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%',
     needs:'需要先買：{x}', staffTag:'員工',
+    g_bar:'☕ 吧枱設備', g_staff:'🧑‍🍳 店員', g_food:'🥐 食品', g_front:'🪑 店面',
+    up_croissant:'牛角包', upd_croissant:'部分客人會加購牛角包，每個 ${p}', up_bagel:'藍莓貝果', upd_bagel:'部分客人會加購藍莓貝果，每個 ${p}',
+    up_seat4:'第四個客位', upd_seat4:'店面多一個客人位，多些客人入店',
+    fd_croissant:'🥐 牛角包', fd_bagel:'🥯 藍莓貝果', fd_kaya:'🍞 咖椰多士', fd_sour:'🥖 酸種麵包',
+    st_bread:'麵包櫃', st_oven:'焗爐', h_bread:'點一下選麵包', h_oven:'點一下焗麵包', h_baking:'焗製中…', h_ovenTake:'點一下拿出', h_ovenBurnt:'焦了！點一下清走',
+    held:'✋ {x}', t_baking:'麵包還在焗，請稍候…', t_handFull:'手上已經有麵包，請先送出', t_burntBread:'麵包焗焦了，已經清走',
+    f_fresh:'新鮮出爐！', f_wrongBread:'拿錯麵包！', f_waitBread:'還在等麵包！',
+    brdTitle_case:'🥐 麵包櫃', brdDesc_case:'有些客人會加購麵包：點一下麵包櫃選擇正確的麵包，再點客人送出。拿錯會減少客人耐性。',
+    brdTitle_oven:'🔥 焗爐現焗', brdDesc_oven:'有些客人會加購新鮮麵包：點一下焗爐選擇麵包，焗好後在變焦之前拿出來，再點客人送出。剛出爐時拿出會有額外小費。',
+    br_tst:'尖沙咀店', br_tw:'荃灣店', br_sg:'丹戎巴葛店', brBtn:'🏪 分店', brTitle:'🏪 分店',
+    brDesc:'用錢包的錢開新分店，由第 1 天重新開始。每間分店有自己的進度和升級，錢包、星星和衣櫃共用。',
+    brNote_tst:'第一間店', brNote_tw:'售價及目標 ×1.2，客人耐性 −10%', brNote_sg:'售價及目標 ×1.4，客人耐性 −20%',
+    brHere:'✓ 營業中', brGo:'前往', brBuy:'${n} 開分店', brDay:'第 {n} 天', brBack:'返回',
     cmpTag:'😠 投訴：請重整', f_complain:'不滿意，要重整！', f_sip:'☕ 喝一口…',
     cmpTitle:'😠 客人投訴', cmpDesc:'有些客人喝了一口後不滿意，會要求重整。打奶和手沖做到完美、出餐快，投訴就會少。重整好才會付款，小費亦會減少。',
     hHot:'請按橙色的「熱飲杯」拿一個杯子。', hIced:'請按藍色的「冷飲杯」拿一個杯子。',
@@ -403,7 +433,7 @@ const I18N = {
     msg3:'太好了！今天表現出色！', msgPass:'做得不錯，明天繼續努力！', msgFail:'差一點點…沒關係，再來一次！',
     next:'第 {n} 天 ▶', retry:'再試一次', shopBtn:'🛒 升級店舖', homeBtn:'主頁',
     shopTitle:'🛒 升級店舖', owned:'✓ 已擁有', shopDone:'完成，開店 ▶',
-    up_machine:'快速咖啡機', upd_machine:'沖濃縮快一倍', up_twin:'雙頭咖啡機', upd_twin:'可同時多沖一杯濃縮；雙份濃縮的第二份快一倍', up_thermo:'奶泡溫度計', upd_thermo:'藍、綠、黃三個打奶區都更闊，薄奶泡和厚奶泡更易做到完美', up_slot2:'第二個工作位', upd_slot2:'可以同時做兩杯',
+    up_machine:'快速咖啡機', upd_machine:'沖濃縮快一倍', up_twin:'雙頭咖啡機', upd_twin:'可同時多沖一杯濃縮；雙份濃縮兩份同時出', up_thermo:'奶泡溫度計', upd_thermo:'藍、綠、黃三個打奶區都更闊，薄奶泡和厚奶泡更易做到完美', up_slot2:'第二個工作位', upd_slot2:'可以同時做兩杯',
     up_sofa:'舒適沙發', upd_sofa:'客人耐性 +30%', up_cookie:'橋叔曲奇', upd_cookie:'客人小費 +50%',
     cont:'繼續 · 第 {n} 天', start:'開店 ☕', tut:'🎓 教學', upg:'🛒 升級', reset:'重新開始',
     bestLine:'可用星星 ★ {s}　錢包 ${w}', ward:'👕 衣櫃', wardTitle:'橋叔的衣櫃', wardStars:'可用星星：★ {n}', wardHint:'先按「試穿」看看效果，滿意才用星星換購（換購後會扣除星星）。', wardDone:'完成', tryOn:'👀 試穿', tryOff:'取消試穿', buy:'換購', tryTag:'試穿中', wearOn:'穿上', wearing:'穿着中', accOn:'戴上', accOff:'除下', o_navy:'經典深藍', o_black:'黑色型格', o_white:'白色夏日', a_glasses:'太陽眼鏡', a_scarf:'紅色頸巾', a_nightcap:'睡帽眼罩', od_navy:'船長制服配米色圍裙', od_black:'黑色制服配咖啡色圍裙', od_white:'白色制服配薄荷綠圍裙', ad_glasses:'型格墨鏡，所有動作都會戴', ad_scarf:'溫暖的紅色針織頸巾', ad_nightcap:'打烊後的睡覺造型，會換走船長帽', hintLine:'用手指點擊即可遊玩，請直向持握手機。',
@@ -462,6 +492,19 @@ const I18N = {
     up_slot3:'Third slot', upd_slot3:'Make three drinks at once',
     up_sign:'New sign & decor', upd_sign:'All drink prices +15%',
     needs:'Requires: {x}', staffTag:'Staff',
+    g_bar:'☕ Bar equipment', g_staff:'🧑‍🍳 Staff', g_food:'🥐 Food', g_front:'🪑 Shop front',
+    up_croissant:'Croissants', upd_croissant:'Some customers add a croissant: ${p} each', up_bagel:'Blueberry bagels', upd_bagel:'Some customers add a blueberry bagel: ${p} each',
+    up_seat4:'Fourth seat', upd_seat4:'One more customer spot: more customers come in',
+    fd_croissant:'🥐 Croissant', fd_bagel:'🥯 Blueberry bagel', fd_kaya:'🍞 Kaya toast', fd_sour:'🥖 Sourdough',
+    st_bread:'Bread case', st_oven:'Oven', h_bread:'Tap to pick bread', h_oven:'Tap to bake', h_baking:'Baking…', h_ovenTake:'Tap to take out', h_ovenBurnt:'Burnt! Tap to clear',
+    held:'✋ {x}', t_baking:'Still baking, please wait…', t_handFull:'You are already holding bread: serve it first', t_burntBread:'The bread burnt and was thrown away',
+    f_fresh:'Fresh from the oven!', f_wrongBread:'Wrong bread!', f_waitBread:'Still waiting for bread!',
+    brdTitle_case:'🥐 Bread case', brdDesc_case:'Some customers add bread: tap the bread case, pick the right bread, then tap the customer. The wrong bread costs patience.',
+    brdTitle_oven:'🔥 Fresh from the oven', brdDesc_oven:'Some customers add fresh bread: tap the oven, pick a bread, take it out before it burns, then tap the customer. Taking it out right when it is ready earns an extra tip.',
+    br_tst:'Tsim Sha Tsui', br_tw:'Tsuen Wan', br_sg:'Tanjong Pagar', brBtn:'🏪 Branches', brTitle:'🏪 Branches',
+    brDesc:'Open a new branch with money from your wallet and start again from Day 1. Each branch keeps its own progress and upgrades; wallet, stars and wardrobe are shared.',
+    brNote_tst:'The first shop', brNote_tw:'Prices and goals ×1.2, customer patience −10%', brNote_sg:'Prices and goals ×1.4, customer patience −20%',
+    brHere:'✓ Open now', brGo:'Go', brBuy:'Open for ${n}', brDay:'Day {n}', brBack:'Back',
     cmpTag:'😠 Complaint: remake', f_complain:'Not happy: remake!', f_sip:'☕ Sip…',
     cmpTitle:'😠 Complaints', cmpDesc:'Some customers take a sip and ask for a remake. Perfect milk and pour-overs, served fast, mean fewer complaints. They pay only after the remake, with a smaller tip.',
     hHot:'Tap the orange "Hot cup" to grab a cup.', hIced:'Tap the blue "Iced cup" to grab a cup.',
@@ -483,7 +526,7 @@ const I18N = {
     msg3:'Amazing! What a day!', msgPass:'Nice work, keep it up tomorrow!', msgFail:'So close… try again!',
     next:'Day {n} ▶', retry:'Try again', shopBtn:'🛒 Upgrades', homeBtn:'Home',
     shopTitle:'🛒 Upgrades', owned:'✓ Owned', shopDone:'Done, open ▶',
-    up_machine:'Fast machine', upd_machine:'Espresso twice as fast', up_twin:'Twin-head machine', upd_twin:'Brew one more espresso at a time; the second shot of a double is twice as fast', up_thermo:'Milk thermometer', upd_thermo:'Wider blue, green and yellow steaming zones: thin and thick foam are easier to get perfect', up_slot2:'Second slot', upd_slot2:'Make two drinks at once',
+    up_machine:'Fast machine', upd_machine:'Espresso twice as fast', up_twin:'Twin-head machine', upd_twin:'Brew one more espresso at a time; both shots of a double come out together', up_thermo:'Milk thermometer', upd_thermo:'Wider blue, green and yellow steaming zones: thin and thick foam are easier to get perfect', up_slot2:'Second slot', upd_slot2:'Make two drinks at once',
     up_sofa:'Comfy sofa', upd_sofa:'Customer patience +30%', up_cookie:"Leo's cookies", upd_cookie:'Tips +50%',
     cont:'Continue · Day {n}', start:'Start ☕', tut:'🎓 Tutorial', upg:'🛒 Upgrades', reset:'Restart',
     bestLine:'Stars ★ {s}   Wallet ${w}', ward:'👕 Wardrobe', wardTitle:"Leo's Wardrobe", wardStars:'Stars to spend: ★ {n}', wardHint:'Try a look on first, then buy it with stars if you like it (stars are used up).', wardDone:'Done', tryOn:'👀 Try on', tryOff:'Take off', buy:'Buy', tryTag:'Trying on', wearOn:'Wear', wearing:'Wearing', accOn:'Put on', accOff:'Take off', o_navy:'Classic Navy', o_black:'Black Edition', o_white:'Summer White', a_glasses:'Sunglasses', a_scarf:'Red Scarf', a_nightcap:'Sleeping Cap', od_navy:'Captain uniform, beige apron', od_black:'Black uniform, brown apron', od_white:'White uniform, mint apron', ad_glasses:'Cool shades in every pose', ad_scarf:'A warm red knitted scarf', ad_nightcap:'Nightcap and eye mask, instead of the captain hat', hintLine:'Tap to play. Best in portrait mode.',
@@ -491,8 +534,8 @@ const I18N = {
   },
 };
 // Traditional → Simplified characters used in the zh table
-const T2S_T = '覺針織頸頭溫計滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
-const T2S_S = '觉针织颈头温计满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
+const T2S_T = '製變剛爐麵枱檯貝設灣覺針織頸頭溫計滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
+const T2S_S = '制变刚炉面台台贝设湾觉针织颈头温计满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
 const T2S = {}; for(let i=0;i<T2S_T.length;i++) T2S[T2S_T[i]] = T2S_S[i];
 const toHans = s => typeof s === 'string' ? s.replace(/朱古力/g, '巧克力').replace(/[㐀-鿿]/g, c => T2S[c] || c) : s.map(toHans);
 
@@ -568,7 +611,7 @@ const DRINKS = {
   hojicha:  { price:40, cup:'iced', items:['tea','milk','ice'],        day:20 },
   lemontea: { price:36, cup:'iced', items:['tea','lemon','ice'],       day:22 },
 };
-const priceOf = k => Math.round(DRINKS[k].price * (save.up.sign ? 1.15 : 1));
+const priceOf = k => Math.round(DRINKS[k].price * branch().mult * (save.up.sign ? 1.15 : 1));
 const dname = k => t('dr_'+k);
 const iname = k => t('it_'+k);
 const cname = k => t('cup_'+k);
@@ -588,7 +631,16 @@ const milkKind = L => !banded() ? 'milk' : L < 59 ? 'flat' : L < 85 ? 'milk' : '
 const fitsPart = (cup, k) => { const d = DRINKS[k]; return cup.type === d.cup && cup.items.every(i => d.items.includes(i) || (i === 'espresso' && d.items.includes('double'))); };
 const ART_DAY = 3;
 const ART_BY_DAY = d => d >= 5 ? ['heart','tulip','leaf'] : d >= 4 ? ['heart','tulip'] : ['heart'];
-const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, dripper:450, deco:520, barista:900, slot3:1100, sign:950, thermo:800, twin:1300 };
+const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, dripper:250, deco:520, barista:900, slot3:700, sign:950, thermo:600, twin:700, croissant:600, bagel:800, seat4:1000 };
+const SHOP_GROUPS = [['bar',['slot2','slot3','machine','twin','steamer','thermo','dripper']], ['staff',['barista']], ['food',['cookie','croissant','bagel']], ['front',['sofa','deco','sign','seat4']]];
+const FOODS = { croissant:24, bagel:28, kaya:22, sour:32 };
+const OVEN_TIME = 4.5, OVEN_FRESH = 2.5, OVEN_OK = 5;   // bake, then golden window, then burnt
+const BRANCHES = [ { id:'tst', cost:0, mult:1, pat:1 }, { id:'tw', cost:4000, mult:1.2, pat:.9, bread:{ mode:'case', list:['croissant','bagel'] } },
+  { id:'sg', cost:9000, mult:1.4, pat:.8, bread:{ mode:'oven', list:['croissant','bagel','kaya','sour'] } } ];
+const branch = () => BRANCHES.find(b => b.id === (save.branch || 'tst')) || BRANCHES[0];
+const breadMode = () => branch().bread ? branch().bread.mode : null;   // branches where the player hands out bread
+const breadList = () => branch().bread ? branch().bread.list : [];
+const foodPrice = k => Math.round(FOODS[k] * branch().mult * (save.up.sign ? 1.15 : 1));
 const UP_DAY = { thermo:14, twin:12 };   // sold from this day (they go with the new drinks)
 const REQ = { slot3:'slot2' };
 const STAFF = { barista:true };
@@ -596,7 +648,7 @@ const BARISTA_COST = [900, 1200, 1500];
 const asstLv = () => +save.up.barista || 0;
 const ESP_TIME = () => save.up.machine ? 2 : 4;
 const DRIP_TIME = () => save.up.dripper ? 2 : 5;
-const VIP_DAY = 6, TWO_DAY = 8, ART_FAIL = 50, COMPLAIN_DAY = 4;
+const VIP_DAY = 6, TWO_DAY = 8, ART_FAIL = 50, COMPLAIN_DAY = 5;
 const milkOK = () => save.up.steamer ? [58, 86] : [62, 82];
 const poOK = () => save.up.steamer ? [66, 90] : [70, 86];
 const DAY_LEN = 84;   // 84 real seconds = 08:00 → 18:00 on the shop clock
@@ -610,7 +662,9 @@ function load(){
   return { day:1, wallet:0, up:{}, stars:{}, tutorial:false, tutDays:{}, best:0 };
 }
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
-const targetFor = d => Math.round((240 + 110*(d-1) + 30*Math.max(0, d-6)) * .7 / 10) * 10;
+const targetBase = d => Math.round((240 + 110*(d-1) + 30*Math.max(0, d-6)) * .7 / 10) * 10;
+// from day 14 the goal grows only $60 a day: the café can only seat so many customers
+const targetFor = d => Math.round((d <= 14 ? targetBase(d) : targetBase(14) + 60*(d-14)) * branch().mult / 10) * 10;
 const unlockedDrinks = d => Object.keys(DRINKS).filter(k => DRINKS[k].day <= d);
 
 /* ================= sound ================= */
@@ -731,16 +785,25 @@ function decorate(){
   (LAND ? [300, 1000] : [242, 478]).forEach((x,i)=>{ const len = 4 + i*10; h += `<div class="lamp" data-h="${len+56}" style="left:${x}px"><i data-t="${len}"></i><b data-t="${len}"></b></div>`; });
   $('#wall').innerHTML = h;
 }
+// customer spots: a fourth seat squeezes the row (portrait customers get a little smaller)
+function layoutSeats(){
+  const four = !!save.up.seat4;
+  SPOTS = four ? (LAND ? [350, 560, 770, 980] : [96, 272, 448, 624]) : (LAND ? [380, 680, 980] : [124, 360, 596]);
+  stage.classList.toggle('four', four);
+  BRANCHES.forEach(b => stage.classList.toggle('br-'+b.id, b.id !== 'tst' && branch().id === b.id));
+}
 function applyLayout(){
   stage.classList.toggle('land', LAND);
   WW = LAND ? 1280 : 720;
-  SPOTS = LAND ? [380, 680, 980] : [124, 360, 596];
+  layoutSeats();
   decorate(); fit();
 }
 applyLayout();
 
 /* ================= stations ================= */
 const SVG = {
+  bread:`<svg width="100" height="112" viewBox="0 0 100 112"><rect x="6" y="18" width="88" height="90" rx="8" fill="#7a4e2b"/><rect x="12" y="24" width="76" height="72" rx="4" fill="#e3f4f7"/><rect x="12" y="58" width="76" height="4" fill="#7a4e2b"/><text x="31" y="52" font-size="25" text-anchor="middle">🥐</text><text x="69" y="52" font-size="25" text-anchor="middle">🥯</text><text x="31" y="90" font-size="25" text-anchor="middle">🥯</text><text x="69" y="90" font-size="25" text-anchor="middle">🥐</text></svg>`,
+  oven:`<svg width="100" height="112" viewBox="0 0 100 112"><rect x="6" y="16" width="88" height="92" rx="10" fill="#3d4650"/><rect x="14" y="34" width="72" height="54" rx="6" fill="#1d2228"/><rect id="ovGlow" x="18" y="38" width="64" height="46" rx="4" fill="#ff9a3c" opacity=".15"/><rect x="22" y="92" width="56" height="8" rx="3" fill="#9aa5b1"/><circle cx="22" cy="25" r="4" fill="#e8b04a"/><circle cx="36" cy="25" r="4" fill="#e8b04a"/><text id="ovItem" x="50" y="72" font-size="28" text-anchor="middle"></text></svg>`,
   hot:`<svg width="110" height="130" viewBox="0 0 110 130">
     <path d="M44 20c-4-6 4-9 0-16M56 20c-4-6 4-9 0-16M68 20c-4-6 4-9 0-16" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".85"/>
     <g><path d="M26 54h58l-7 70H33z" fill="#3bd1a8"/><path d="M26 54h58l-1 9H27z" fill="#fff"/>
@@ -778,7 +841,7 @@ const SVG = {
 };
 const gaugeHTML = (okA, okB, zA, zB) => `<div class="gauge"><div class="ok" style="bottom:${okA}%;height:${okB-okA}%"></div><div class="zone" style="bottom:${zA}%;height:${zB-zA}%"></div><div class="zone zf"></div><div class="zone zm"></div><div class="fill"></div></div>`;
 
-const ST = [
+const ST_BASE = [
   { id:'hot',    x:4,   y:6,   w:116, hint:'h_hot', cls:'cup-hot' },
   { id:'iced',   x:122, y:6,   w:116, hint:'h_iced', cls:'cup-iced' },
   { id:'machine',x:240, y:6,   w:124, hint:'h_tap' },
@@ -791,23 +854,34 @@ const ST = [
   { id:'pour',   x:406, y:200, w:180, hint:'h_hold', gauge:[50,96,70,86] },
   { id:'trash',  x:590, y:200, w:126, hint:'h_trash' },
 ];
+let ST = ST_BASE;
+// branches with bread get one more station: squeeze the second row (portrait) / the whole row (landscape)
+function setStations(){
+  const m = breadMode(); if(!m){ ST = ST_BASE; return; }
+  const id = m === 'case' ? 'bread' : 'oven';
+  const row2 = { choc:[4,100], lemon:[106,96], steam:[204,150], pour:[356,150], [id]:[508,104], trash:[614,102] };
+  ST = ST_BASE.filter(o => o.y === 6).concat(Object.keys(row2).map(k => { const b = ST_BASE.find(o => o.id === k) || { id:k, hint:'h_'+k }; return { ...b, x:row2[k][0], y:200, w:row2[k][1] }; }));
+}
 const ST_LAND_W = { hot:104, iced:104, machine:112, water:96, ice:96, tea:96, choc:96, lemon:96, steam:150, pour:150, trash:96 };
+const ST_LAND_C = { hot:96, iced:96, water:88, ice:88, tea:88, choc:88, lemon:88, trash:88, bread:100, oven:100 };
+const landW = id => (breadMode() && ST_LAND_C[id]) || ST_LAND_W[id];
 function stPos(s){
   if(!LAND) return s;
-  const total = ST.reduce((a,o) => a + ST_LAND_W[o.id] + 1, 0);
-  let x = Math.round((1280 - total) / 2); for(const o of ST){ if(o === s) break; x += ST_LAND_W[o.id] + 1; }
-  return { ...s, x, y:4, w:ST_LAND_W[s.id] };
+  const total = ST.reduce((a,o) => a + landW(o.id) + 1, 0);
+  let x = Math.round((1280 - total) / 2); for(const o of ST){ if(o.id === s.id) break; x += landW(o.id) + 1; }
+  return { ...s, x, y:4, w:landW(s.id) };
 }
 // float text just above a station / slot (in world coordinates for either layout)
 function stFloat(id, txt, bad){ const s = stPos(ST.find(o => o.id === id)); floatText(txt, s.x + s.w/2 - 50, (LAND ? 606 : 860) - 40, bad, true); }
 function slotFloat(i, txt){ const x = SLOT_X[LAND?'land':'port'][slotCount()][i] ?? 380; floatText(txt, x + 10, LAND ? 436 : 650, false, true); }
 function buildStations(){
-  let h = '', sl = '';
+  setStations();
+  let h = '<div id="breadPick"></div>', sl = '';
   for(const s0 of ST){ const s = stPos(s0);
-    h += `<div class="st ${s.cls||''}" id="st-${s.id}" style="left:${s.x}px;top:${s.y}px;width:${s.w}px">${s.id==='machine'?'<div class="staff">🧑‍🍳</div>':''}<div class="vis">${SVG[s.id]}${s.gauge?gaugeHTML(...s.gauge):''}<div class="prog"><i></i></div></div><div class="lbl">${t('st_'+s.id)}</div><div class="hint">${t(stHint(s))}</div></div>`; }
+    h += `<div class="st ${s.cls||''}" id="st-${s.id}" style="left:${s.x}px;top:${s.y}px;width:${s.w}px">${s.id==='machine'?'<div class="staff">🧑‍🍳</div>':''}${s.id==='bread'||s.id==='oven'?'<div class="held"></div>':''}<div class="vis">${SVG[s.id]}${s.gauge?gaugeHTML(...s.gauge):''}<div class="prog"><i></i></div></div><div class="lbl">${t('st_'+s.id)}</div><div class="hint">${t(stHint(s))}</div></div>`; }
   for(let i=0;i<3;i++) sl += `<div class="slot" id="slot${i}"><div class="mat"></div><div class="cupv"></div><div class="slbl"></div><div class="chips"></div></div>`;
   $('#panel').innerHTML = h; $('#slots').innerHTML = sl;
-  wireStations();
+  wireStations(); renderHand();
 }
 
 /* ================= game state ================= */
@@ -818,7 +892,7 @@ function freshState(){
     revenue:0, served:0, angry:0, perfect:0, complaints:0,
     custs:[], nextSpawn:0.6, cid:0,
     slots:[null,null,null], sel:0,
-    brews:[], drip:null, asstCD:0,
+    brews:[], drip:null, asstCD:0, hand:null, oven:null,
     milk:{ level:0, holding:false },
     po:{ level:0, holding:false },
   };
@@ -854,7 +928,8 @@ const wardrobe = () => {
   if(w.own.includes('bow')){ w.own = w.own.filter(k => k !== 'bow'); delete w.acc.bow; save.starsSpent = Math.max(0, (save.starsSpent||0) - 6); persist(); }   // old bow tie: refunded
   return w;
 };
-const starsAvail = () => Object.values(save.stars).reduce((a,b)=>a+b,0) - (save.starsSpent || 0);
+const sumStars = st => Object.values(st || {}).reduce((a,b)=>a+b,0);
+const starsAvail = () => sumStars(save.stars) + Object.values(save.br || {}).reduce((a,b)=>a+sumStars(b.stars),0) - (save.starsSpent || 0);
 let LOOK = {};
 const kiuImg = name => LOOK[name] || `img/${wardrobe().outfit === 'navy' ? '' : wardrobe().outfit + '/'}${name}.webp`;
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -932,7 +1007,7 @@ function floatText(txt, x, y, bad=false, raw=false){
 }
 function updateHUD(){
   if(!G) return;
-  $('#hDay').textContent = t('day', {n:save.day});
+  $('#hDay').textContent = (multiBranch() ? t('br_'+branch().id) + ' · ' : '') + t('day', {n:save.day});
   const mins = Math.min(600, Math.floor(G.t/DAY_LEN*600));
   const hh = 8 + Math.floor(mins/60), mm = mins%60;
   $('#hClock').textContent = G.tut ? t('tutClock') : G.t >= DAY_LEN ? t('closing') : `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
@@ -992,6 +1067,7 @@ function bubbleHTML(c){
      <div class="chips" data-k="${k}">${cupChip(d.cup,'data-i="cup"')}${d.items.map(i=>`<span class="chip" data-i="${i}">${iname(i)}</span>`).join('')}</div></div>`; }).join('');
   return `${c.complained && c.done.some(x=>!x) ? `<div class="cmpTag">${t('cmpTag')}</div><br>` : ''}${c.vip ? `<div class="vipTag">${t('vipTag')}</div>` : ''}${two ? `<div class="pr">${t('twoCups',{n:'$'+c.drinks.reduce((a,k)=>a+priceOf(k),0)})}</div>` : ''}${rows}
      ${c.art ? `<div class="chips"><span class="chip art">${t('artChip',{p:t('art_'+c.art)})}</span></div>` : ''}
+     ${c.food ? `<div class="food ${c.foodDone ? 'done' : ''}">+ ${t('fd_'+c.food)} $${foodPrice(c.food)}${c.foodDone ? ' ✓' : ''}</div>` : ''}
      <div class="pat"><i></i></div>`;
 }
 function spawnCustomer(forced, forcedSpot, forcedArt){
@@ -1011,9 +1087,11 @@ function spawnCustomer(forced, forcedSpot, forcedArt){
   else if(real && drinks.length === 1 && save.day >= ART_DAY && hasMilk(DRINKS[drink].items) && DRINKS[drink].cup === 'hot' && drink !== 'hotchoc' && Math.random() < .55) art = pick(ART_BY_DAY(save.day));
   let base = drinks.reduce((a,k) => a + Math.max(17, 27 - (save.day-1)*1.5) + DRINKS[k].items.length*2, 0);
   if(drinks.length > 1) base *= .8;
-  base = (base + (art ? 8 : 0)) * (save.up.sofa ? 1.3 : 1) * (vip ? .55 : 1);
+  base = (base + (art ? 8 : 0)) * (save.up.sofa ? 1.3 : 1) * (vip ? .55 : 1) * branch().pat;
+  const foods = breadMode() ? breadList() : Object.keys(FOODS).filter(k => save.up[k]);
+  const food = real && foods.length && Math.random() < (breadMode() ? .3 : .2 + .12*foods.length) ? pick(foods) : null;
   const look = newLook();
-  const c = { id:++G.cid, spot, drink, drinks, done:drinks.map(()=>false), cups:[], vip, art, max:base, pat:base, look, state:'arrive', mood:'' };
+  const c = { id:++G.cid, spot, drink, drinks, food, done:drinks.map(()=>false), cups:[], vip, art, max:base, pat:base, look, state:'arrive', mood:'' };
   const el = document.createElement('div'); el.className = 'cust';
   el.innerHTML = `<div class="cin"><div class="bubble${vip?' vip':''}${drinks.length>1?' two':''}">${bubbleHTML(c)}</div><div class="face">${custSVG(look,'')}</div></div>`;
   if(G.tut) el.classList.add('practice');
@@ -1031,7 +1109,7 @@ function spawnCustomer(forced, forcedSpot, forcedArt){
 function fitBubble(c){
   const b = c.el.querySelector('.bubble'); if(!b) return;
   b.style.bottom = '';
-  const k = LAND ? .8 : 1, custTop = LAND ? 228 : 290, h = b.offsetHeight;
+  const k = LAND ? .8 : save.up.seat4 ? .78 : 1, custTop = LAND ? 228 : 290, h = b.offsetHeight;
   const top = custTop + 232 - (240 + h) * k;          // bubble top in world coordinates
   const limit = 110 - DY;                             // just under the HUD
   if(top < limit) b.style.bottom = (240 - (limit - top) / k) + 'px';
@@ -1045,7 +1123,16 @@ function leave(c, mood){
 }
 function serve(c){
   if(!G.running || G.paused || c.state === 'leave' || c.state === 'drink') return;
+  closePick();
   const cup = G.slots[G.sel];
+  if(G.hand && c.food && !c.foodDone && G.hand.k === c.food){ giveBread(c); return; }
+  if(G.hand && !cup){
+    c.pat = Math.max(1, c.pat - c.max*(save.up.deco ? .12 : .25));
+    c.el.classList.remove('shake'); void c.el.offsetWidth; c.el.classList.add('shake');
+    setMood(c,'angry'); setTimeout(()=>{ if(c.state!=='leave') setMood(c,''); }, 900);
+    floatText(t('f_wrongBread'), fx(SPOTS[c.spot]-110), 330, true); sfx.bad(); say(line('wrong'));
+    return;
+  }
   if(!cup){ toast(t('t_makeFirst')); sfx.bad(); return; }
   const matches = k => { const d = DRINKS[k]; return cup.type === d.cup && cup.items.length === d.items.length && d.items.every(i=>cup.items.includes(i)); };
   const j = c.drinks.findIndex((k,n) => !c.done[n] && matches(k));
@@ -1094,6 +1181,27 @@ function finishServe(c, cup, idx, artScore, j){
     autoSelect(); renderSlots();
     return;
   }
+  c.lastCup = cup; c.lastArt = artScore;
+  if(breadMode() && c.food && !c.foodDone){
+    c.el.querySelector('.bubble').innerHTML = bubbleHTML(c); fitBubble(c);
+    floatText(t('f_waitBread'), fx(cx-80), 330);
+    tone(880,.1,'triangle',.08); pose('serve-tray', 700);
+    autoSelect(); renderSlots();
+    return;
+  }
+  payOut(c, cup, artScore);
+}
+// hand the held bread to a customer; pays once the drinks are done too
+function giveBread(c){
+  const cx = SPOTS[c.spot];
+  c.foodDone = true; c.foodFresh = !!G.hand.fresh; G.hand = null; renderHand();
+  tone(880,.1,'triangle',.08); pose('serve-tray', 700);
+  if(c.foodFresh) floatText(t('f_fresh'), fx(cx-80), 280);
+  if(c.done.every(x => x)){ payOut(c, c.lastCup, c.lastArt ?? null); return; }
+  c.el.querySelector('.bubble').innerHTML = bubbleHTML(c); fitBubble(c);
+}
+function payOut(c, cup, artScore){
+  const cx = SPOTS[c.spot];
   const ratio = c.pat / c.max;
   if(!c.complained && save.day >= COMPLAIN_DAY && Math.random() < complainChance(c, ratio, artScore)){
     complain(c); autoSelect(); renderSlots();
@@ -1102,11 +1210,11 @@ function finishServe(c, cup, idx, artScore, j){
   const price = c.drinks.reduce((a,k) => a + priceOf(k), 0);
   const perfects = c.cups.filter(x => x && x.perfect).length;
   const artBonus = artScore === null ? 0 : artScore >= 80 ? 18 : artScore >= 55 ? 9 : 2;
-  let tip = Math.round(price * .45 * ratio + perfects*6 + artBonus);
+  let tip = Math.round(price * .45 * ratio + perfects*6 + artBonus + (c.foodFresh ? 6 : 0));
   if(c.vip) tip *= 2;
   if(c.complained) tip = Math.round(tip * .5);
   if(save.up.cookie) tip = Math.round(tip*1.5);
-  const total = price + tip;
+  const total = price + tip + (c.food ? foodPrice(c.food) : 0);
   G.revenue += total; G.served += c.drinks.length; if(perfects || artScore >= 80) G.perfect++;
   c.el.classList.add('happy');
   floatText(`+$${total}`, cx-40, 330);
@@ -1170,7 +1278,7 @@ function addShot(cup){
   else addItem('espresso', cup);
 }
 function startMachine(cup){
-  G.brews.push({ cup, t:0, dur:ESP_TIME() * (save.up.twin && cup.items.includes('espresso') ? .5 : 1) });
+  G.brews.push({ cup, t:0, dur:save.up.twin && cup.items.includes('espresso') ? .3 : ESP_TIME() });
   $('#st-machine').classList.add('busy');
   renderSlots();
 }
@@ -1233,7 +1341,17 @@ function takeCup(type){
 function onStation(id){
   if(!G || !G.running || G.paused) return;
   if(isLocked(id)){ toast(t('locked',{n:UNLOCK[id]})); return; }
+  if(id !== 'bread' && id !== 'oven') closePick();
   switch(id){
+    case 'bread': openPick('bread'); break;
+    case 'oven': {
+      const o = G.oven;
+      if(!o){ openPick('oven'); break; }
+      if(o.t < o.dur){ toast(t('t_baking')); return; }
+      if(o.t >= o.dur + OVEN_OK){ G.oven = null; toast(t('t_burntBread')); tone(160,.15,'triangle',.1); renderHand(); return; }
+      if(G.hand){ toast(t('t_handFull')); return; }
+      G.hand = { k:o.k, fresh: o.t < o.dur + OVEN_FRESH }; G.oven = null; sfx.coin(); renderHand(); break;
+    }
     case 'hot': case 'iced': takeCup(id); break;
     case 'machine': {
       const cup = needCup(); if(!cup) return;
@@ -1249,10 +1367,46 @@ function onStation(id){
     case 'tea':   { const cup = needCup(); if(cup && addItem('tea')) sfx.pour(); break; }
     case 'lemon': { const cup = needCup(); if(cup && addItem('lemon')){ tone(900,.06,'triangle',.07); } break; }
     case 'trash': {
-      if(!G.slots[G.sel]){ toast(t('t_noCup')); return; }
+      if(!G.slots[G.sel]){ if(G.hand){ G.hand = null; renderHand(); tone(160,.15,'triangle',.1); return; } toast(t('t_noCup')); return; }
       G.slots[G.sel] = null; tone(160,.15,'triangle',.1); autoSelect(); renderSlots(); break;
     }
   }
+}
+/* ---- bread: pick from the case (Tsuen Wan) or bake in the oven (Tanjong Pagar) ---- */
+function closePick(){ const pk = $('#breadPick'); if(pk) pk.classList.remove('show'); }
+function openPick(id){
+  const pk = $('#breadPick');
+  if(pk.classList.contains('show') && pk.dataset.for === id){ closePick(); return; }
+  pk.dataset.for = id;
+  pk.innerHTML = breadList().map(k => { const [e, ...n] = t('fd_'+k).split(' '); return `<button data-b="${k}"><b>${e}</b>${n.join(' ')}</button>`; }).join('');
+  pk.classList.add('show');
+  const s = stPos(ST.find(o => o.id === id)), w = pk.offsetWidth, h = pk.offsetHeight;
+  pk.style.left = Math.max(6, Math.min(s.x + s.w/2 - w/2, WW - w - 6)) + 'px';
+  pk.style.top = (s.y - h - 8) + 'px';
+  pk.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.stopPropagation(); pickBread(id, b.dataset.b); }));
+  sfx.tap();
+}
+function pickBread(id, k){
+  closePick();
+  if(!G || !G.running || G.paused) return;
+  if(id === 'bread'){ G.hand = { k }; sfx.tap(); }
+  else { if(G.oven) return; G.oven = { k, t:0, dur:OVEN_TIME }; tone(520,.12,'triangle',.08); }
+  renderHand();
+}
+const ovenState = o => !o ? '' : o.t < o.dur ? 'bake' : o.t < o.dur + OVEN_FRESH ? 'fresh' : o.t < o.dur + OVEN_OK ? 'ok' : 'burnt';
+function renderHand(){
+  const m = breadMode(), el = m && $('#st-' + (m === 'case' ? 'bread' : 'oven')); if(!el) return;
+  const hand = G && G.hand, h = el.querySelector('.held');
+  h.style.display = hand ? 'block' : 'none';
+  if(hand) h.textContent = t('fd_'+hand.k).split(' ')[0];
+  const name = hand ? t('held', {x:t('fd_'+hand.k).split(' ').slice(1).join(' ')}) : null;
+  if(m !== 'oven'){ el.querySelector('.hint').textContent = name || t('h_bread'); return; }
+  const o = G && G.oven, st = ovenState(o);
+  el.dataset.ov = st; el.classList.toggle('busy', !!o);
+  el.querySelector('.prog i').style.background = { bake:'var(--teal)', fresh:'#f5b82e', ok:'#f08a3c', burnt:'var(--red)' }[st] || '';
+  $('#ovGlow').setAttribute('opacity', { bake:.35, fresh:1, ok:.7, burnt:0 }[st] ?? .15);
+  $('#ovItem').textContent = !o ? '' : st === 'burnt' ? '💨' : t('fd_'+o.k).split(' ')[0];
+  el.querySelector('.hint').textContent = o ? t({ bake:'h_baking', fresh:'h_ovenTake', ok:'h_ovenTake', burnt:'h_ovenBurnt' }[st]) : name || t('h_oven');
 }
 function steamDown(){
   if(!G || !G.running || G.paused) return;
@@ -1377,6 +1531,13 @@ function step(dt){
       if(!gone && !dr.cup.items.length){ dr.cup.items.push('pourover'); if(dr.perfect) dr.cup.perfect = true; tone(660,.1,'triangle',.08); }
       renderSlots();
     }
+  }
+  const oven = G.oven;
+  if(oven){
+    oven.t += dt;
+    const bar = $('#st-oven .prog i'); if(bar) bar.style.width = Math.min(100, oven.t/oven.dur*100) + '%';
+    const st = ovenState(oven), el = $('#st-oven');
+    if(el && el.dataset.ov !== st){ renderHand(); if(st === 'fresh') tone(990,.12,'triangle',.08); if(st === 'burnt') sfx.bad(); }
   }
   const mk = G.milk;
   if(mk.holding){
@@ -1615,6 +1776,7 @@ function dayIntro(){
   showCard(`<h2>${t('day',{n:d})}</h2>
     <p>${t('goal')} <b style="color:var(--teal-d);font-size:30px">$${targetFor(d)}</b></p>
     ${newDrink ? `<div class="rec" style="justify-content:center;margin:10px auto">${drinkIcon(newDrink)}<div class="nm">${t('newDrink')} ${dname(newDrink)}</div><div class="chips">${recipeChips(newDrink)}</div></div>` : ''}
+    ${d === 1 && breadMode() ? infoBox(t('brdTitle_'+breadMode()), t('brdDesc_'+breadMode())) : ''}
     ${d === ART_DAY ? infoBox('🎨 '+t('newSkill'), t('artDesc')) : ''}
     ${d === COMPLAIN_DAY ? infoBox(t('cmpTitle'), t('cmpDesc')) : ''}
     ${d === FOAM_DAY ? infoBox(t('foamTitle'), t('foamDesc')) : ''}
@@ -1628,7 +1790,7 @@ function dayIntro(){
 }
 function markTut(d){ save.tutDays = save.tutDays || {}; save.tutDays[d] = true; persist(); }
 function startDay(){
-  G = freshState(); G.running = true;
+  layoutSeats(); G = freshState(); G.running = true; buildStations();
   for(const c of document.querySelectorAll('.cust')) c.remove();
   $('#st-machine').classList.remove('busy'); $('#st-pour').classList.remove('busy');
   renderLocks(); renderSlots(); updateHUD();
@@ -1701,12 +1863,13 @@ function wardrobeCard(back, fresh){
   $('#cBack').onclick = () => { TRY = null; back(); };
 }
 function shop(back){
-  const items = Object.keys(UPGRADES).map(k=>{
+  const itemHTML = k => {
     const lvl = k === 'barista', lv = lvl ? asstLv() : 0;
     const cost = lvl ? BARISTA_COST[Math.min(lv, 2)] : UPGRADES[k];
     const own = lvl ? lv >= 3 : save.up[k]; const need = REQ[k] && !save.up[REQ[k]]; const early = UP_DAY[k] && save.day < UP_DAY[k];
-    const desc = lvl ? t('upd_barista' + Math.min(lv+1, 3)) : t('upd_'+k);
-    return `<div class="item ${own||lv?'owned':''}"><h4>${t('up_'+k)}${lv ? ' Lv'+lv : ''}${STAFF[k] ? `<span class="tag">${t('staffTag')}</span>` : ''}</h4><span>${desc}</span>${need ? `<span class="req">${t('needs',{x:t('up_'+REQ[k])})}</span>` : ''}${early ? `<span class="req">${t('locked',{n:UP_DAY[k]})}</span>` : ''}<button data-k="${k}" ${own||need||early||save.wallet<cost?'disabled':''}>${own ? (lvl ? t('maxLv') : t('owned')) : '$'+cost}</button></div>`; }).join('');
+    const desc = lvl ? t('upd_barista' + Math.min(lv+1, 3)) : t('upd_'+k, FOODS[k] ? {p:foodPrice(k)} : undefined);
+    return `<div class="item ${own||lv?'owned':''}"><h4>${t('up_'+k)}${lv ? ' Lv'+lv : ''}${STAFF[k] ? `<span class="tag">${t('staffTag')}</span>` : ''}</h4><span>${desc}</span>${need ? `<span class="req">${t('needs',{x:t('up_'+REQ[k])})}</span>` : ''}${early ? `<span class="req">${t('locked',{n:UP_DAY[k]})}</span>` : ''}<button data-k="${k}" ${own||need||early||save.wallet<cost?'disabled':''}>${own ? (lvl ? t('maxLv') : t('owned')) : '$'+cost}</button></div>`; };
+  const items = SHOP_GROUPS.map(([g, ks]) => `<h3>${t('g_'+g)}</h3>` + ks.filter(k => !(breadMode() && FOODS[k])).map(itemHTML).join('')).join('');
   showCard(`<h2>${t('shopTitle')}</h2><p>${t('wallet')}${lang==='en'?': ':'：'}<b>$${save.wallet}</b></p><div class="shopgrid">${items}</div><button class="btn" id="cBack">${t('shopDone')}</button>`, true);
   card.querySelectorAll('.item button[data-k]').forEach(b => b.onclick = () => {
     const k = b.dataset.k;
@@ -1716,7 +1879,38 @@ function shop(back){
       return;
     }
     const cost = UPGRADES[k];
-    if(save.wallet >= cost && !save.up[k] && !(REQ[k] && !save.up[REQ[k]]) && !(UP_DAY[k] && save.day < UP_DAY[k])){ save.wallet -= cost; save.up[k] = true; persist(); sfx.coin(); shop(back); }
+    if(save.wallet >= cost && !save.up[k] && !(REQ[k] && !save.up[REQ[k]]) && !(UP_DAY[k] && save.day < UP_DAY[k])){ save.wallet -= cost; save.up[k] = true; persist(); sfx.coin(); layoutSeats(); shop(back); }
+  });
+  $('#cBack').onclick = back;
+}
+
+/* ================= branches ================= */
+// the active branch lives in the top-level save fields; the others wait in save.br
+const BR_KEYS = ['day', 'up', 'stars', 'best'];
+const ownedBranches = () => save.ownBr || ['tst'];
+const multiBranch = () => ownedBranches().length > 1;
+function switchBranch(id){
+  save.br = save.br || {};
+  const cur = save.branch || 'tst'; if(cur === id) return;
+  save.br[cur] = Object.fromEntries(BR_KEYS.map(k => [k, save[k]]));
+  Object.assign(save, save.br[id] || { day:1, up:{}, stars:{}, best:0 });
+  delete save.br[id]; save.branch = id; persist();
+  layoutSeats(); buildStations(); renderLocks(); renderSlots(); updateHUD();
+}
+function branchCard(back){
+  const own = ownedBranches(), cur = branch().id;
+  const rows = BRANCHES.map(b => {
+    const has = own.includes(b.id), here = b.id === cur;
+    const day = here ? save.day : save.br?.[b.id]?.day || 1;
+    const btn = here ? `<button disabled>${t('brHere')}</button>` : has ? `<button data-go="${b.id}">${t('brGo')}</button>` : `<button data-buy="${b.id}" ${save.wallet < b.cost ? 'disabled' : ''}>${t('brBuy',{n:b.cost})}</button>`;
+    return `<div class="item ${here ? 'owned' : ''}"><div><h4>${t('br_'+b.id)}${has ? ` <span class="tag">${t('brDay',{n:day})}</span>` : ''}</h4><span>${t('brNote_'+b.id)}</span></div>${btn}</div>`;
+  }).join('');
+  showCard(`<h2>${t('brTitle')}</h2><p>${t('brDesc')}</p><p>${t('wallet')}${lang==='en'?': ':'：'}<b>$${save.wallet}</b></p><div class="brs">${rows}</div><button class="btn" id="cBack">${t('brBack')}</button>`);
+  card.querySelectorAll('button[data-go]').forEach(el => el.onclick = () => { sfx.tap(); switchBranch(el.dataset.go); branchCard(back); });
+  card.querySelectorAll('button[data-buy]').forEach(el => el.onclick = () => {
+    const b = BRANCHES.find(x => x.id === el.dataset.buy);
+    if(save.wallet < b.cost || own.includes(b.id)) return;
+    save.wallet -= b.cost; save.ownBr = [...own, b.id]; sfx.coin(); switchBranch(b.id); branchCard(back);
   });
   $('#cBack').onclick = back;
 }
@@ -1732,7 +1926,7 @@ function quitToTitle(){
 function renderTitle(){
   const cont = save.day > 1 || save.wallet > 0;
   $('#titleBtns').innerHTML = cont
-    ? `<button class="btn" id="tGo" style="font-size:32px;padding:16px 50px">${t('cont',{n:save.day})}</button><br><button class="btn sec" id="tTut">${t('tut')}</button><button class="btn sec" id="tShop">${t('upg')}</button><button class="btn sec" id="tWard">${t('ward')}</button><button class="btn sec" id="tNew">${t('reset')}</button>`
+    ? `${multiBranch() ? `<div style="font-size:24px;font-weight:900;color:var(--navy);margin:16px 0 6px">🏪 ${t('br_'+branch().id)}</div>` : ''}<button class="btn" id="tGo" style="font-size:32px;padding:16px 50px">${t('cont',{n:save.day})}</button><br><button class="btn sec" id="tTut">${t('tut')}</button><button class="btn sec" id="tShop">${t('upg')}</button><button class="btn sec" id="tWard">${t('ward')}</button><button class="btn sec" id="tBr">${t('brBtn')}</button><button class="btn sec" id="tNew">${t('reset')}</button>`
     : `<button class="btn" id="tGo" style="font-size:34px;padding:18px 60px">${t('start')}</button><br><button class="btn sec" id="tTut">${t('tut')}</button>`;
   if(!IS_MOBILE){
     $('#titleBtns').insertAdjacentHTML('beforeend', `<div id="layouts"><button data-lay="land" class="${LAND?'on':''}">${t('layLand')}</button><button data-lay="port" class="${LAND?'':'on'}">${t('layPort')}</button></div>`);
@@ -1754,10 +1948,11 @@ function renderTitle(){
   };
   if(cont){
     $('#tWard').onclick = () => { sfx.tap(); wardrobeCard(() => { hideCard(); renderTitle(); }, true); };
+    $('#tBr').onclick = () => { sfx.tap(); branchCard(() => { hideCard(); renderTitle(); }); };
     $('#tShop').onclick = () => { $('#title').style.display = 'none'; G = freshState(); renderLocks(); renderSlots(); updateHUD(); shop(dayIntro); };
     $('#tNew').onclick = () => {
       showCard(`<h2>${t('resetQ')}</h2><p>${t('resetT')}</p><button class="btn" id="cYes">${t('yes')}</button><button class="btn sec" id="cNo">${t('no')}</button>`);
-      $('#cYes').onclick = () => { localStorage.removeItem(SAVE_KEY); save = load(); LOOK = {}; refreshKiu(); hideCard(); renderTitle(); };
+      $('#cYes').onclick = () => { localStorage.removeItem(SAVE_KEY); save = load(); layoutSeats(); LOOK = {}; refreshKiu(); hideCard(); renderTitle(); };
       $('#cNo').onclick = hideCard;
     };
   }
