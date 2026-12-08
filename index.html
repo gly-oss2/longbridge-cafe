@@ -416,7 +416,7 @@ const I18N = {
     d11a:'新飲品「冰朱古力」＝冷飲杯＋朱古力醬＋鮮奶＋冰塊。', d11b:'夏天必備！開店！',
     vipTag:'⚡ VIP 趕時間', vipTitle:'⚡ VIP 客人', vipDesc:'VIP 客人很趕時間，耐性只有一半，但小費雙倍！',
     twoTitle:'🥤🥤 一人點兩杯', twoDesc:'有些客人會一次點兩杯，要兩杯都交齊才會付款。', twoCups:'兩杯合共 {n}',
-    f_oneMore:'還差一杯！', f_artBad:'拉花不像，客人走了！', artAngry:'這不是我要的圖案……', f_staff:'助手沖濃縮', f_prep:'🧑‍🍳 助手加{x}', f_asstAsk:'🧑‍🍳 助手：這杯由你決定', f_vip:'VIP 小費 ×2',
+    f_oneMore:'還差一杯！', f_artBad:'拉花不像，客人走了！', artAngry:'這不是我要的圖案……', f_staff:'助手沖濃縮', f_prep:'🧑‍🍳 助手加{x}', f_orphan:'🧑‍🍳 助手：這杯對不上任何訂單', f_vip:'VIP 小費 ×2',
     artRetry:'相似度只有 {s}%，正式營業時客人會生氣離開，再畫一次！',
     up_steamer:'自動打奶器', upd_steamer:'打奶、手沖快 40%，完美範圍更闊',
     up_dripper:'快速濾杯', upd_dripper:'手沖滴濾時間由 5 秒減至 2 秒',
@@ -521,7 +521,7 @@ const I18N = {
     d11a:"New drink: Iced Chocolate = iced cup + chocolate + milk + ice.", d11b:"A summer favourite! Let's open!",
     vipTag:'⚡ VIP in a hurry', vipTitle:'⚡ VIP customers', vipDesc:'VIPs are in a hurry: half the patience, but double tips!',
     twoTitle:'🥤🥤 Two-drink orders', twoDesc:'Some customers order two drinks and only pay once both are served.', twoCups:'2 drinks · {n}',
-    f_oneMore:'One more to go!', f_artBad:'Wrong pattern: customer left!', artAngry:"That's not the pattern I asked for…", f_staff:'Assistant brewing', f_prep:'🧑‍🍳 Assistant: +{x}', f_asstAsk:'🧑‍🍳 Assistant: your call on this cup', f_vip:'VIP tip ×2',
+    f_oneMore:'One more to go!', f_artBad:'Wrong pattern: customer left!', artAngry:"That's not the pattern I asked for…", f_staff:'Assistant brewing', f_prep:'🧑‍🍳 Assistant: +{x}', f_orphan:'🧑‍🍳 Assistant: this cup matches no order', f_vip:'VIP tip ×2',
     artRetry:'Only {s}% match. In a real shift the customer would leave angry. Try again!',
     up_steamer:'Auto steamer', upd_steamer:'Milk & pour-over 40% faster, wider perfect zone',
     up_dripper:'Fast dripper', upd_dripper:'Pour-over drip time 5s → 2s',
@@ -1395,18 +1395,35 @@ function startMachine(cup){
 const orderQueue = () => { const w = G.custs.filter(c => c.state === 'wait' || c.state === 'arrive'); return [...w.filter(c => c.vip), ...w.filter(c => !c.vip)]; };
 // which order each cup on the bar is for: older cups pick first; a cup takes the first order in the queue it can still become
 // (an exact match first), and no two cups take the same order
+// a cup as it will be once the shot brewing for it lands (so nobody plans around a cup that is about to get espresso)
+const willBe = cup => {
+  if(!brewingFor(cup)) return cup;
+  const i = cup.items.indexOf('espresso');
+  return { type:cup.type, items: i >= 0 && save.day >= DOUBLE_DAY ? cup.items.map(x => x === 'espresso' ? 'double' : x) : [...cup.items, 'espresso'] };
+};
 function cupTargets(){
   const map = new Map(), taken = new Set(), q = orderQueue();
-  const fits = (cp, k) => (cp.brewer || dripping(cp)) ? k === 'pourover' : fitsPart(cp, k);
+  map.orphans = new Set();
+  const fits = (cp, k) => (cp.brewer || dripping(cp)) ? k === 'pourover' : fitsPart(willBe(cp), k);
   const skip = k => k === 'pourover' && save.up.brewer;   // the brewer makes its own cups for those
   const cups = G.slots.filter(Boolean).sort((a, b) => (b.age || 0) - (a.age || 0));
   for(const cp of cups){
     let pick = null;
     for(const test of [exact, fits]){
-      for(const c of q){ c.drinks.forEach((k, j) => { const id = c.id + ':' + j; if(!pick && !c.done[j] && !taken.has(id) && !(test === fits && skip(k)) && test(cp, k)) pick = { id, k }; }); if(pick) break; }
+      for(const c of q){ c.drinks.forEach((k, j) => { const id = c.id + ':' + j; if(!pick && !c.done[j] && !taken.has(id) && !(test === fits && skip(k)) && (test === fits ? fits(cp, k) : exact(willBe(cp), k))) pick = { id, k }; }); if(pick) break; }
       if(pick) break;
     }
-    if(pick){ taken.add(pick.id); map.set(cp, pick.k); }
+    if(pick){ taken.add(pick.id); map.set(cp, pick.k); continue; }
+    // a cup that no longer fits any order (wrong milk, wrong cup...) still stands for the order it looks most like,
+    // so the barista doesn't start that drink again in a fresh cup; it is flagged so the player can bin it
+    const v = willBe(cp);
+    if(!v.items.length || cp.brewer) continue;
+    let best = null, bestS = 0;
+    for(const c of q) c.drinks.forEach((k, j) => { const id = c.id + ':' + j; if(c.done[j] || taken.has(id)) return;
+      const d = DRINKS[k], sc = v.items.filter(i => d.items.includes(i)).length * 2 + (v.type === d.cup ? 1 : 0);
+      if(v.items.some(i => d.items.includes(i)) && sc > bestS){ best = id; bestS = sc; } });
+    if(best) taken.add(best);
+    map.orphans.add(cp);
   }
   return map;
 }
@@ -1414,7 +1431,7 @@ function cupTargets(){
 function safePrep(cup){
   const k = cupTargets().get(cup); if(!k) return [];
   const need = DRINKS[k].items.flatMap(i => i === 'double' ? ['espresso','double'] : [i]);   // a double = espresso, then a second shot
-  const has = it => cup.items.includes(it) || (it === 'espresso' && cup.items.includes('double'));
+  const v = willBe(cup), has = it => v.items.includes(it) || (it === 'espresso' && v.items.includes('double'));
   const ok = it => ['espresso','double','water','ice','choc','tea','lemon'].includes(it) || (it === 'fest' && liveSpecial()?.kind === 'fest');
   return need.filter(it => ok(it) && !isLocked(it) && !has(it));
 }
@@ -1472,6 +1489,9 @@ function assistant(dt){
   for(let k=0;k<n;k++){
     const cup = G.slots[(G.sel + k) % n];
     if(!cup || cup.age < (lv >= 2 ? .3 : .6) || dripping(cup) || (G.po.holding && G.po.cup === cup) || (G.milk.holding && cup === G.slots[G.sel])) continue;
+    if(!cup.orphanNote && cup.items.length && cupTargets().orphans.has(cup)){
+      cup.orphanNote = true; slotFloat((G.sel + k) % n, t('f_orphan')); G.asstCD = gap; return;
+    }
     for(const it of safePrep(cup)){
       if(cup.items.length >= 3) break;
       if(it === 'espresso' || it === 'double'){
@@ -2209,7 +2229,7 @@ function renderTitle(){
 G = freshState();
 applyStatic(); buildStations(); renderLocks(); renderSlots(); updateHUD(); renderTitle(); refreshKiu(); buildLook();
 ['pourover-table','pourover-cup','serve-tray','latte-art','face'].forEach(n=>{ const i = new Image(); i.src = kiuImg(n); });
-window.__game = { get G(){ return G; }, get save(){ return save; }, step, t, setLang, buildLook, special };
+window.__game = { get G(){ return G; }, get save(){ return save; }, step, t, setLang, buildLook, special, cupTargets, orderQueue };
 })();
 </script>
 </body>
