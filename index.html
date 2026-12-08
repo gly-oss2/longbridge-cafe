@@ -207,6 +207,25 @@ button{font-family:inherit;cursor:pointer}
 #breadPick button{border:2px solid #d8c8ac;background:#fff8ea;border-radius:12px;font-size:18px;font-weight:900;padding:6px 8px;display:flex;flex-direction:column;align-items:center;color:var(--navy);min-width:84px;white-space:nowrap}
 #breadPick button b{font-size:34px;line-height:1.2}
 .bubble .food.done{opacity:.4}
+.tst{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;text-align:left;font-size:20px;font-weight:800;color:var(--navy);margin-top:10px}
+.tst select,.tst input{display:block;width:100%;box-sizing:border-box;font-size:20px;padding:6px 8px;border:2px solid #d8c8ac;border-radius:10px;font-family:inherit;margin-top:4px}
+.tstUp{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;text-align:left;font-size:18px;margin:8px 0 12px;color:#4a3520}
+.tstUp label{display:flex;align-items:center;gap:6px}.tstUp input{width:22px;height:22px}
+#stage.land .tstUp{grid-template-columns:1fr 1fr 1fr}
+#stage.sp-rain .window{background:linear-gradient(#8fa3ad,#c2ced3)}
+#stage.sp-rain .window:before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(105deg,transparent 0 10px,rgba(255,255,255,.6) 10px 12px);background-size:40px 40px;animation:rainfall .5s linear infinite}
+@keyframes rainfall{from{background-position:0 0}to{background-position:-11px 40px}}
+#stage.sp-hot .window{background:radial-gradient(circle at 80% 22%,#fff7b0 0 13%,transparent 14%),linear-gradient(#ffc75e,#ffefbf)}
+#festDeco{position:absolute;left:0;right:0;top:112px;text-align:center;font-size:30px;letter-spacing:22px;z-index:3;pointer-events:none;display:none}
+#festSt{position:absolute;left:592px;top:560px;width:112px;height:118px;z-index:8;background:#fff8ea;border:3px solid #c9772e;border-radius:18px;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+#festSt.show{display:flex}
+#festSt .fico{font-size:46px;line-height:1.1}
+#festSt .lbl{font-size:17px;font-weight:900;color:#8a4a12;white-space:nowrap}
+#stage.land #festSt{left:1110px;top:486px;height:112px}
+.replays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;max-height:520px;overflow:auto}
+.replays button{border:2px solid #d8c8ac;background:#fff;border-radius:12px;padding:8px 4px;font-size:18px;font-weight:900;color:var(--navy);font-family:inherit}
+.replays button small{display:block;color:#e0a92c;font-size:15px}
+#stage.land .replays{grid-template-columns:repeat(6,1fr)}
 .shopgrid h3{grid-column:1/-1;margin:10px 0 -2px;font-size:24px;color:var(--navy);border-bottom:2px dashed #d8c8ac;padding-bottom:4px}
 .bubble .food{font-size:19px;font-weight:900;color:#8a5a00;background:#fff1c9;border-radius:10px;padding:1px 8px;margin:3px auto 0;display:inline-block}
 #stage.four .cin{transform:scale(.78);transform-origin:50% 100%}
@@ -280,11 +299,13 @@ button{font-family:inherit;cursor:pointer}
   <div id="sign"><b>Longbridge <em>café</em></b><span id="signSub"></span></div>
   <div id="world">
     <div class="window"><svg width="200" height="80" viewBox="0 0 180 80" preserveAspectRatio="none"><path d="M0 80V40h14V22h16v18h10V30h18v-14h14v24h16V8h18v32h10V26h16v16h10v-8h10v46z" fill="#9fc7d4"/><path d="M0 80V58h20V48h22v14h16V44h26v20h18V50h22v10h20V40h18v40z" fill="#7fb0c0"/></svg></div>
+    <div id="festDeco"></div>
     <div id="custLayer"></div>
     <div id="edge"></div>
     <div id="bzone"></div>
     <img id="kiu" src="img/hold-cup.webp" alt="">
     <div id="slots"></div>
+    <div id="festSt"><div class="fico"></div><div class="lbl"></div></div>
     <div id="say"></div>
     <div id="coach"></div>
     <div id="finger">👇</div>
@@ -410,7 +431,19 @@ const I18N = {
     brdTitle_oven:'🔥 焗爐現焗', brdDesc_oven:'有些客人會加購新鮮麵包：點一下焗爐選擇麵包，焗好後在變焦之前拿出來，再點客人送出。剛出爐時拿出會有額外小費。',
     br_tst:'尖沙咀店', br_tw:'荃灣店', br_sg:'丹戎巴葛店', brBtn:'🏪 分店', brTitle:'🏪 分店',
     brDesc:'用錢包的錢開新分店，由第 1 天重新開始。每間分店有自己的進度和升級，錢包、星星和衣櫃共用。',
-    brNote_tst:'第一間店', brNote_tw:'售價及目標 ×1.2，客人耐性 −10%', brNote_sg:'售價及目標 ×1.4，客人耐性 −20%',
+    brNote_tst:'第一間店', brNote_tw:'售價 ×1.2，目標 ×1.1，客人耐性 −5%', brNote_sg:'售價 ×1.4，目標 ×1.25，客人耐性 −10%',
+    sp_rain:'🌧 下雨天', spd_rain:'客人較少，但更有耐性，多數會點熱飲。今日目標較低。',
+    sp_hot:'☀️ 炎熱天', spd_hot:'客人多數會點冷飲，耐性較差，但小費較多。',
+    sp_match:'⚽ 球賽之夜', spd_match:'附近有大型球賽，客人特別多，VIP 也更多。目標較高，加油！',
+    sp_star:'🌟 名人到訪', spd_star:'有名人在社交平台推介本店，客人大增，VIP 也更多。目標較高，加油！',
+    spd_fest:'今日限定：{d}！很多客人會點節日特飲，記得加上「{x}」。小費 +30%，目標較高。',
+    fe_xmas:'🎄 聖誕節', fe_ny:'🎆 新年', fe_cny:'🧧 農曆新年', fe_val:'💝 情人節', fe_hall:'🎃 萬聖節', fe_moon:'🥮 中秋節',
+    dr_fx_xmas:'薑餅拿鐵', dr_fx_ny:'金箔美式', dr_fx_cny:'柑桔冰美式', dr_fx_val:'玫瑰拿鐵', dr_fx_hall:'南瓜拿鐵', dr_fx_moon:'桂花冰咖啡',
+    top_xmas:'薑餅碎', top_ny:'金箔', top_cny:'柑桔', top_val:'玫瑰糖漿', top_hall:'南瓜醬', top_moon:'桂花蜜',
+    rpBtn:'📅 選日重玩', rpTitle:'📅 選日重玩', rpDesc:'選一天，用現在的設備重新營業一次。收入會加入錢包，星星只會更新為較好的成績，不會推進天數。',
+    rpTag:'🔁 重玩', rpDone:'重玩完成！', rpAgain:'🔄 再玩一次', rpOther:'📅 選其他日子', rpNone:'先完成第 1 天，就可以選日重玩。',
+    tstBtn:'🧪 測試設定', tstNote:'測試模式使用獨立存檔，不會影響正式進度。', tstBranch:'分店', tstDay:'日子', tstWallet:'錢包', tstBarista:'助手等級', tstUps:'升級',
+    tstAll:'全部升級', tstNone:'清除升級', tstGo:'套用並開始 ▶', tstEnd:'⏭ 即刻打烊', tstCash:'💰 今日收入 +$500', tstTag:'🧪 測試',
     brHere:'✓ 營業中', brGo:'前往', brBuy:'${n} 開分店', brDay:'第 {n} 天', brBack:'返回',
     cmpTag:'😠 投訴：請重整', f_complain:'不滿意，要重整！', f_sip:'☕ 喝一口…',
     cmpTitle:'😠 客人投訴', cmpDesc:'有些客人喝了一口後不滿意，會要求重整。打奶和手沖做到完美、出餐快，投訴就會少。重整好才會付款，小費亦會減少。',
@@ -503,7 +536,19 @@ const I18N = {
     brdTitle_oven:'🔥 Fresh from the oven', brdDesc_oven:'Some customers add fresh bread: tap the oven, pick a bread, take it out before it burns, then tap the customer. Taking it out right when it is ready earns an extra tip.',
     br_tst:'Tsim Sha Tsui', br_tw:'Tsuen Wan', br_sg:'Tanjong Pagar', brBtn:'🏪 Branches', brTitle:'🏪 Branches',
     brDesc:'Open a new branch with money from your wallet and start again from Day 1. Each branch keeps its own progress and upgrades; wallet, stars and wardrobe are shared.',
-    brNote_tst:'The first shop', brNote_tw:'Prices and goals ×1.2, customer patience −10%', brNote_sg:'Prices and goals ×1.4, customer patience −20%',
+    brNote_tst:'The first shop', brNote_tw:'Prices ×1.2, goals ×1.1, customer patience −5%', brNote_sg:'Prices ×1.4, goals ×1.25, customer patience −10%',
+    sp_rain:'🌧 Rainy day', spd_rain:'Fewer customers, but more patient, and most order hot drinks. Lower goal today.',
+    sp_hot:'☀️ Hot day', spd_hot:'Most customers want iced drinks. Less patience, but bigger tips.',
+    sp_match:'⚽ Match night', spd_match:'A big match nearby: lots of customers and more VIPs. Higher goal, good luck!',
+    sp_star:'🌟 Celebrity visit', spd_star:'A celebrity recommended the café online: lots of customers and more VIPs. Higher goal, good luck!',
+    spd_fest:'Today only: {d}! Many customers order the festive drink; remember to add "{x}". Tips +30%, higher goal.',
+    fe_xmas:'🎄 Christmas', fe_ny:"🎆 New Year", fe_cny:'🧧 Lunar New Year', fe_val:"💝 Valentine's Day", fe_hall:'🎃 Halloween', fe_moon:'🥮 Mid-Autumn Festival',
+    dr_fx_xmas:'Gingerbread Latte', dr_fx_ny:'Golden Americano', dr_fx_cny:'Kumquat Iced Americano', dr_fx_val:'Rose Latte', dr_fx_hall:'Pumpkin Latte', dr_fx_moon:'Osmanthus Iced Coffee',
+    top_xmas:'Gingerbread crumbs', top_ny:'Gold flakes', top_cny:'Kumquat', top_val:'Rose syrup', top_hall:'Pumpkin sauce', top_moon:'Osmanthus honey',
+    rpBtn:'📅 Replay a day', rpTitle:'📅 Replay a day', rpDesc:'Pick a day and play it again with your current equipment. Earnings go to your wallet and stars only go up; the day counter does not move.',
+    rpTag:'🔁 Replay', rpDone:'Replay done!', rpAgain:'🔄 Play again', rpOther:'📅 Pick another day', rpNone:'Finish Day 1 first to replay days.',
+    tstBtn:'🧪 Test settings', tstNote:'Test mode uses its own save and does not touch your real progress.', tstBranch:'Branch', tstDay:'Day', tstWallet:'Wallet', tstBarista:'Assistant level', tstUps:'Upgrades',
+    tstAll:'All upgrades', tstNone:'No upgrades', tstGo:'Apply and start ▶', tstEnd:'⏭ Close the shop now', tstCash:'💰 Today +$500', tstTag:'🧪 Test',
     brHere:'✓ Open now', brGo:'Go', brBuy:'Open for ${n}', brDay:'Day {n}', brBack:'Back',
     cmpTag:'😠 Complaint: remake', f_complain:'Not happy: remake!', f_sip:'☕ Sip…',
     cmpTitle:'😠 Complaints', cmpDesc:'Some customers take a sip and ask for a remake. Perfect milk and pour-overs, served fast, mean fewer complaints. They pay only after the remake, with a smaller tip.',
@@ -534,8 +579,8 @@ const I18N = {
   },
 };
 // Traditional → Simplified characters used in the zh table
-const T2S_T = '製變剛爐麵枱檯貝設灣覺針織頸頭溫計滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
-const T2S_S = '制变刚炉面台台贝设湾觉针织颈头温计满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
+const T2S_T = '訪聖錄紀鬧臺結績薦賽較農曆誕節萬漿薑橫響檔獨測製變剛爐麵枱檯貝設灣覺針織頸頭溫計滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
+const T2S_S = '访圣录纪闹台结绩荐赛较农历诞节万浆姜横响档独测制变刚炉面台台贝设湾觉针织颈头温计满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
 const T2S = {}; for(let i=0;i<T2S_T.length;i++) T2S[T2S_T[i]] = T2S_S[i];
 const toHans = s => typeof s === 'string' ? s.replace(/朱古力/g, '巧克力').replace(/[㐀-鿿]/g, c => T2S[c] || c) : s.map(toHans);
 
@@ -559,6 +604,7 @@ function applyStatic(){
 function setLang(l){
   lang = l; localStorage.setItem('lbcafe-lang', l);
   applyStatic(); buildStations(); renderLocks(); renderSlots(); updateHUD(); renderTitle();
+  if(G && G.running) renderSpecial(liveSpecial());
 }
 
 /* ================= scale stage ================= */
@@ -610,10 +656,41 @@ const DRINKS = {
   jasmine:  { price:38, cup:'hot',  items:['tea','milk'],              day:18 },
   hojicha:  { price:40, cup:'iced', items:['tea','milk','ice'],        day:20 },
   lemontea: { price:36, cup:'iced', items:['tea','lemon','ice'],       day:22 },
+  // festival specials: only on their festival day ('fest' is that day's topping)
+  fx_xmas:  { price:42, cup:'hot',  items:['espresso','milk','fest'],  day:999, fest:'xmas' },
+  fx_ny:    { price:42, cup:'hot',  items:['espresso','water','fest'], day:999, fest:'ny' },
+  fx_cny:   { price:42, cup:'iced', items:['espresso','ice','fest'],   day:999, fest:'cny' },
+  fx_val:   { price:42, cup:'hot',  items:['espresso','milk','fest'],  day:999, fest:'val' },
+  fx_hall:  { price:42, cup:'hot',  items:['espresso','milk','fest'],  day:999, fest:'hall' },
+  fx_moon:  { price:42, cup:'iced', items:['espresso','ice','fest'],   day:999, fest:'moon' },
 };
+/* ---- special days: about every 4-5 days from day 6, fixed per day so replays match ---- */
+const FESTS = { xmas:{ deco:'🎄 ⭐ 🎁 ⭐ 🎄', top:'🍪' }, ny:{ deco:'🎆 🎉 🥂 🎉 🎆', top:'✨' }, cny:{ deco:'🧧 🏮 🍊 🏮 🧧', top:'🍊' },
+  val:{ deco:'💝 🌹 💕 🌹 💝', top:'🌹' }, hall:{ deco:'🎃 🦇 👻 🦇 🎃', top:'🎃' }, moon:{ deco:'🥮 🏮 🐇 🏮 🥮', top:'🌼' } };
+const BIGS = { match:'⚽ 📣 🏆 📣 ⚽', star:'🌟 📸 ⭐ 📸 🌟' };
+const SP_FX = { rain:{ spawn:1.3, pat:1.25, tip:1, target:.85 }, hot:{ spawn:1, pat:.9, tip:1.15, target:1 },
+  fest:{ spawn:1, pat:1, tip:1.3, target:1.1 }, big:{ spawn:.7, pat:1, tip:1, target:1.3, vip:.15 } };
+const hashN = n => { n = Math.imul(n ^ 0x5bd1e995, 0x27d4eb2d); n ^= n >>> 15; n = Math.imul(n, 0x85ebca6b); n ^= n >>> 13; return n >>> 0; };
+const SPECIALS = (() => { const m = {}, fk = Object.keys(FESTS), bk = Object.keys(BIGS);
+  // every block of four special days has one of each kind; the first block is gentle: rain, festival, hot, big day
+  const shuffle = (a, h) => { a = [...a]; for(let i = a.length - 1; i > 0; i--){ h = hashN(h + i); const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let kinds = [], fests = [], bigs = [], blk = 0, last = '';
+  for(let d = 6; d <= 400; ){
+    if(!kinds.length){ kinds = blk++ ? shuffle(['rain','hot','fest','big'], d) : ['rain','fest','hot','big']; if(kinds[0] === last) kinds.push(kinds.shift()); }
+    if(!fests.length) fests = shuffle(fk, d * 3);
+    if(!bigs.length) bigs = shuffle(bk, d * 5);
+    const kind = kinds.shift(); last = kind;
+    m[d] = { kind, fest: kind === 'fest' ? fests.shift() : null, big: kind === 'big' ? bigs.shift() : null };
+    d += 4 + (hashN(d * 131 + 7) % 2);
+  }
+  return m; })();
+const special = (d = save.day) => SPECIALS[d] || null;
+const liveSpecial = () => G && !G.tut ? special() : null;     // tutorials are always plain days
+const spTitle = sp => sp.kind === 'fest' ? t('fe_'+sp.fest) : sp.kind === 'big' ? t('sp_'+sp.big) : t('sp_'+sp.kind);
+const spIcon = sp => spTitle(sp).split(' ')[0];
 const priceOf = k => Math.round(DRINKS[k].price * branch().mult * (save.up.sign ? 1.15 : 1));
 const dname = k => t('dr_'+k);
-const iname = k => t('it_'+k);
+const iname = k => k === 'fest' ? t('top_' + (special()?.fest || 'xmas')) : t('it_'+k);
 const cname = k => t('cup_'+k);
 const UNLOCK = { ice:2, pour:4, choc:5, tea:18, lemon:22 };
 const DOUBLE_DAY = 12, FOAM_DAY = 14;
@@ -635,8 +712,8 @@ const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, dr
 const SHOP_GROUPS = [['bar',['slot2','slot3','machine','twin','steamer','thermo','dripper']], ['staff',['barista']], ['food',['cookie','croissant','bagel']], ['front',['sofa','deco','sign','seat4']]];
 const FOODS = { croissant:24, bagel:28, kaya:22, sour:32 };
 const OVEN_TIME = 4.5, OVEN_FRESH = 2.5, OVEN_OK = 5;   // bake, then golden window, then burnt
-const BRANCHES = [ { id:'tst', cost:0, mult:1, pat:1 }, { id:'tw', cost:4000, mult:1.2, pat:.9, bread:{ mode:'case', list:['croissant','bagel'] } },
-  { id:'sg', cost:9000, mult:1.4, pat:.8, bread:{ mode:'oven', list:['croissant','bagel','kaya','sour'] } } ];
+const BRANCHES = [ { id:'tst', cost:0, mult:1, pat:1 }, { id:'tw', cost:4000, mult:1.2, tmult:1.1, pat:.95, bread:{ mode:'case', list:['croissant','bagel'] } },
+  { id:'sg', cost:9000, mult:1.4, tmult:1.25, pat:.9, bread:{ mode:'oven', list:['croissant','bagel','kaya','sour'] } } ];
 const branch = () => BRANCHES.find(b => b.id === (save.branch || 'tst')) || BRANCHES[0];
 const breadMode = () => branch().bread ? branch().bread.mode : null;   // branches where the player hands out bread
 const breadList = () => branch().bread ? branch().bread.list : [];
@@ -655,16 +732,19 @@ const DAY_LEN = 84;   // 84 real seconds = 08:00 → 18:00 on the shop clock
 let SPOTS = [124, 360, 596];
 const SLOT_X = { port:{1:[380], 2:[262,492], 3:[236,398,560]}, land:{1:[540], 2:[400,680], 3:[320,540,760]} };
 
-const SAVE_KEY = 'lbcafe-save-v1';
+// tester version: add ?test to the local address: own save, pick any branch / day / money / upgrades
+// only on this computer's preview server: the public site never shows it
+const TEST = new URLSearchParams(location.search).has('test') && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const SAVE_KEY = TEST ? 'lbcafe-save-test' : 'lbcafe-save-v1';
 let save = load();
 function load(){
-  try{ const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if(s && s.day){ if(s.up && s.up.barista === true) s.up.barista = 1; return s; } }catch(e){}
-  return { day:1, wallet:0, up:{}, stars:{}, tutorial:false, tutDays:{}, best:0 };
+  try{ const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if(s && s.replayFrom){ s.day = s.replayFrom; delete s.replayFrom; } if(s && s.day){ if(s.up && s.up.barista === true) s.up.barista = 1; return s; } }catch(e){}
+  return TEST ? { day:1, wallet:20000, up:{}, stars:{}, tutorial:true, tutDays:{}, best:0, ownBr:['tst','tw','sg'] } : { day:1, wallet:0, up:{}, stars:{}, tutorial:false, tutDays:{}, best:0 };
 }
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
 const targetBase = d => Math.round((240 + 110*(d-1) + 30*Math.max(0, d-6)) * .7 / 10) * 10;
 // from day 14 the goal grows only $60 a day: the café can only seat so many customers
-const targetFor = d => Math.round((d <= 14 ? targetBase(d) : targetBase(14) + 60*(d-14)) * branch().mult / 10) * 10;
+const targetFor = d => Math.round((d <= 14 ? targetBase(d) : targetBase(14) + 60*(d-14)) * (branch().tmult || branch().mult) * (SPECIALS[d] ? SP_FX[SPECIALS[d].kind].target : 1) / 10) * 10;
 const unlockedDrinks = d => Object.keys(DRINKS).filter(k => DRINKS[k].day <= d);
 
 /* ================= sound ================= */
@@ -694,6 +774,7 @@ $('#mute').onclick = () => { muted = !muted; $('#mute').textContent = muted ? '�
 let uid = 0;
 function liquidColor(items){
   const s = new Set(items.map(i => i === 'flat' || i === 'foam' ? 'milk' : i === 'double' ? 'espresso' : i));
+  if(s.has('fest')){ const f = special()?.fest; if(f === 'val') return '#e9a2ad'; if(f === 'hall') return '#d98a3d'; if(f === 'cny') return '#c9781e'; if(f === 'moon') return '#a5722f'; }
   if(s.has('pourover')) return '#6b3a18';
   if(s.has('tea')) return s.has('milk') ? '#c9a27a' : s.has('lemon') ? '#c8781e' : '#a0521c';
   if(s.has('lemon')) return '#f3e27a';
@@ -791,6 +872,13 @@ function layoutSeats(){
   SPOTS = four ? (LAND ? [350, 560, 770, 980] : [96, 272, 448, 624]) : (LAND ? [380, 680, 980] : [124, 360, 596]);
   stage.classList.toggle('four', four);
   BRANCHES.forEach(b => stage.classList.toggle('br-'+b.id, b.id !== 'tst' && branch().id === b.id));
+}
+function renderSpecial(sp){
+  ['rain','hot','fest','big'].forEach(k => stage.classList.toggle('sp-'+k, !!sp && sp.kind === k));
+  const deco = $('#festDeco'); deco.textContent = sp?.kind === 'fest' ? FESTS[sp.fest].deco : sp?.kind === 'big' ? BIGS[sp.big] : '';
+  deco.style.display = deco.textContent ? 'block' : 'none';
+  const st = $('#festSt'); st.classList.toggle('show', sp?.kind === 'fest');
+  if(sp?.kind === 'fest'){ st.querySelector('.fico').textContent = FESTS[sp.fest].top; st.querySelector('.lbl').textContent = t('top_'+sp.fest); }
 }
 function applyLayout(){
   stage.classList.toggle('land', LAND);
@@ -1007,7 +1095,8 @@ function floatText(txt, x, y, bad=false, raw=false){
 }
 function updateHUD(){
   if(!G) return;
-  $('#hDay').textContent = (multiBranch() ? t('br_'+branch().id) + ' · ' : '') + t('day', {n:save.day});
+  const hsp = liveSpecial();
+  $('#hDay').textContent = (TEST ? t('tstTag') + ' · ' : '') + (save.replayFrom ? t('rpTag') + ' · ' : '') + (multiBranch() ? t('br_'+branch().id) + ' · ' : '') + (hsp ? spIcon(hsp) + ' ' : '') + t('day', {n:save.day});
   const mins = Math.min(600, Math.floor(G.t/DAY_LEN*600));
   const hh = 8 + Math.floor(mins/60), mm = mins%60;
   $('#hClock').textContent = G.tut ? t('tutClock') : G.t >= DAY_LEN ? t('closing') : `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
@@ -1076,18 +1165,26 @@ function spawnCustomer(forced, forcedSpot, forcedArt){
   const spot = forcedSpot !== undefined && free.includes(forcedSpot) ? forcedSpot : pick(free);
   const pool = unlockedDrinks(save.day);
   const newest = pool.find(k => DRINKS[k].day === save.day && save.day > 1);
-  const pickDrink = () => newest && Math.random() < .35 ? newest : pick(pool);
+  const sp = !forced && !G.tut ? special() : null;
+  const hotP = pool.filter(k => DRINKS[k].cup === 'hot'), icedP = pool.filter(k => DRINKS[k].cup === 'iced');
+  const pickDrink = () => {
+    if(sp?.kind === 'fest' && Math.random() < .4) return 'fx_' + sp.fest;
+    if(newest && Math.random() < .35) return newest;
+    if(sp?.kind === 'rain' && hotP.length && Math.random() < .75) return pick(hotP);
+    if(sp?.kind === 'hot' && icedP.length && Math.random() < .75) return pick(icedP);
+    return pick(pool);
+  };
   const drink = forced || pickDrink();
   const drinks = [drink];
   const real = !forced && !G.tut;
   if(real && save.day >= TWO_DAY && Math.random() < Math.min(.35, .2 + (save.day-TWO_DAY)*.02)) drinks.push(pickDrink());
-  const vip = real && save.day >= VIP_DAY && Math.random() < Math.min(.3, .15 + (save.day-VIP_DAY)*.02);
+  const vip = real && save.day >= VIP_DAY && Math.random() < Math.min(.3, .15 + (save.day-VIP_DAY)*.02) + (sp ? SP_FX[sp.kind].vip || 0 : 0);
   let art = null;
   if(forcedArt !== undefined) art = forcedArt;
   else if(real && drinks.length === 1 && save.day >= ART_DAY && hasMilk(DRINKS[drink].items) && DRINKS[drink].cup === 'hot' && drink !== 'hotchoc' && Math.random() < .55) art = pick(ART_BY_DAY(save.day));
   let base = drinks.reduce((a,k) => a + Math.max(17, 27 - (save.day-1)*1.5) + DRINKS[k].items.length*2, 0);
   if(drinks.length > 1) base *= .8;
-  base = (base + (art ? 8 : 0)) * (save.up.sofa ? 1.3 : 1) * (vip ? .55 : 1) * branch().pat;
+  base = (base + (art ? 8 : 0)) * (save.up.sofa ? 1.3 : 1) * (vip ? .55 : 1) * branch().pat * (sp ? SP_FX[sp.kind].pat : 1);
   const foods = breadMode() ? breadList() : Object.keys(FOODS).filter(k => save.up[k]);
   const food = real && foods.length && Math.random() < (breadMode() ? .3 : .2 + .12*foods.length) ? pick(foods) : null;
   const look = newLook();
@@ -1126,11 +1223,12 @@ function serve(c){
   closePick();
   const cup = G.slots[G.sel];
   if(G.hand && c.food && !c.foodDone && G.hand.k === c.food){ giveBread(c); return; }
+  if(c.food && !c.foodDone && c.done.every(x => x) && !G.hand){ floatText(t('f_waitBread'), fx(SPOTS[c.spot]-80), 330); tone(300,.1,'triangle',.06); return; }
   if(G.hand && !cup){
     c.pat = Math.max(1, c.pat - c.max*(save.up.deco ? .12 : .25));
     c.el.classList.remove('shake'); void c.el.offsetWidth; c.el.classList.add('shake');
     setMood(c,'angry'); setTimeout(()=>{ if(c.state!=='leave') setMood(c,''); }, 900);
-    floatText(t('f_wrongBread'), fx(SPOTS[c.spot]-110), 330, true); sfx.bad(); say(line('wrong'));
+    floatText(t('f_wrongBread'), fx(SPOTS[c.spot]-110), 330, true); sfx.bad(); if(!G.tut) say(line('wrong'));
     return;
   }
   if(!cup){ toast(t('t_makeFirst')); sfx.bad(); return; }
@@ -1213,6 +1311,7 @@ function payOut(c, cup, artScore){
   let tip = Math.round(price * .45 * ratio + perfects*6 + artBonus + (c.foodFresh ? 6 : 0));
   if(c.vip) tip *= 2;
   if(c.complained) tip = Math.round(tip * .5);
+  const sp = liveSpecial(); if(sp) tip = Math.round(tip * SP_FX[sp.kind].tip);
   if(save.up.cookie) tip = Math.round(tip*1.5);
   const total = price + tip + (c.food ? foodPrice(c.food) : 0);
   G.revenue += total; G.served += c.drinks.length; if(perfects || artScore >= 80) G.perfect++;
@@ -1258,7 +1357,7 @@ function complain(c){
   floatText(t('f_sip'), fx(cx-60), 330);
   sfx.coin(); pose('serve-tray', 800);
   setTimeout(() => {
-    if(!G || !G.running || c.state !== 'drink') return;
+    if(!G || !G.running || c.state !== 'drink' || !G.custs.includes(c)) return;
     c.done[j] = false; c.cups[j] = null;
     c.max = Math.max(10, c.max * .6); c.pat = c.max; c.state = 'wait';
     const b = c.el.querySelector('.bubble'); b.classList.add('cmp'); b.innerHTML = bubbleHTML(c); b.style.visibility = 'visible'; fitBubble(c);
@@ -1302,6 +1401,8 @@ function assistant(dt){
   if(lv >= 2){
     for(let i=0;i<n;i++){
       const cup = G.slots[i]; if(!cup || brewingFor(cup) || dripping(cup)) continue;
+      // a latte / americano / iced coffee may be a festival drink still waiting for its topping: leave it to the player
+      if(!cup.items.includes('fest') && G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && DRINKS[k].fest && fitsPart(cup, k)))) continue;
       // G.custs is in arrival order: the cup goes to whoever came first; art orders are left for the player
       const c = G.custs.find(c => c.state === 'wait' && c.drinks.some((k,j) => !c.done[j] && exact(cup, k)));
       if(c && !c.art){
@@ -1367,7 +1468,8 @@ function onStation(id){
     case 'tea':   { const cup = needCup(); if(cup && addItem('tea')) sfx.pour(); break; }
     case 'lemon': { const cup = needCup(); if(cup && addItem('lemon')){ tone(900,.06,'triangle',.07); } break; }
     case 'trash': {
-      if(!G.slots[G.sel]){ if(G.hand){ G.hand = null; renderHand(); tone(160,.15,'triangle',.1); return; } toast(t('t_noCup')); return; }
+      if(G.hand){ G.hand = null; renderHand(); tone(160,.15,'triangle',.1); return; }   // held bread goes first
+      if(!G.slots[G.sel]){ toast(t('t_noCup')); return; }
       G.slots[G.sel] = null; tone(160,.15,'triangle',.1); autoSelect(); renderSlots(); break;
     }
   }
@@ -1494,7 +1596,8 @@ function step(dt){
     if(G.nextSpawn <= 0){
       spawnCustomer();
       // open with two customers almost at once, then every ~4-6s (faster each day)
-      G.nextSpawn = G.cid < 2 ? 1.4 : Math.max(2.4, 4.4 - (save.day-1)*0.35) + Math.random()*1.8;
+      const sp = liveSpecial();
+      G.nextSpawn = G.cid < 2 ? 1.4 : (Math.max(2.4, 4.4 - (save.day-1)*0.35) + Math.random()*1.8) * (sp ? SP_FX[sp.kind].spawn : 1);
     }
   }
   for(const c of G.custs){
@@ -1569,7 +1672,7 @@ function showCard(html, wide){ card.innerHTML = html; card.classList.toggle('wid
 function hideCard(){ ov.classList.remove('show'); }
 function recipeChips(k){ const d = DRINKS[k]; return cupChip(d.cup) + d.items.map(i=>`<span class="chip">${iname(i)}</span>`).join(''); }
 function recipeHTML(){
-  return `<div class="recipes">${Object.keys(DRINKS).map(k=>{ const d = DRINKS[k]; const lock = d.day > save.day;
+  return `<div class="recipes">${Object.keys(DRINKS).filter(k => !DRINKS[k].fest || DRINKS[k].fest === liveSpecial()?.fest).map(k=>{ const d = DRINKS[k]; const lock = d.day > save.day && !d.fest;
     return `<div class="rec ${lock?'lock':''}">${drinkIcon(k)}<div class="nm">${dname(k)}</div><div class="chips" style="justify-content:flex-start">${recipeChips(k)}</div><div class="pr">${lock ? t('locked',{n:d.day}) : '$'+priceOf(k)}</div></div>`; }).join('')}</div>`;
 }
 $('#bRecipe').onclick = () => { if(!G?.running) return; G.paused = true;
@@ -1577,7 +1680,11 @@ $('#bRecipe').onclick = () => { if(!G?.running) return; G.paused = true;
   $('#cRes').onclick = () => { hideCard(); G.paused = false; };
 };
 function openPause(){ if(!G?.running) return; G.paused = true;
-  showCard(`<h2>${t('pause')}</h2><p>${t('pauseText')}</p><button class="btn" id="cRes">${t('resume')}</button>${G.tut ? '' : `<button class="btn sec" id="cRestart">🔄 ${t('restartDay')}</button>`}<button class="btn sec" id="cSnd">${muted?'🔇':'🔊'} ${t('sound')}</button><button class="btn sec" id="cHome">${t('home')}</button>`);
+  showCard(`<h2>${t('pause')}</h2><p>${t('pauseText')}</p><button class="btn" id="cRes">${t('resume')}</button>${G.tut ? '' : `<button class="btn sec" id="cRestart">🔄 ${t('restartDay')}</button>`}<button class="btn sec" id="cSnd">${muted?'🔇':'🔊'} ${t('sound')}</button><button class="btn sec" id="cHome">${t('home')}</button>${TEST && !G.tut ? `<br><button class="btn sec" id="xCash">${t('tstCash')}</button><button class="btn sec" id="xEnd">${t('tstEnd')}</button>` : ''}`);
+  if(TEST && !G.tut){
+    $('#xCash').onclick = () => { G.revenue += 500; updateHUD(); hideCard(); G.paused = false; };
+    $('#xEnd').onclick = () => { for(const c of G.custs) c.el.remove(); G.custs = []; G.t = DAY_LEN; closePick(); hideCard(); G.paused = false; };
+  }
   $('#cRes').onclick = () => { hideCard(); G.paused = false; };
   if(!G.tut) $('#cRestart').onclick = () => {
     showCard(`<h2>${t('restartQ')}</h2><p>${t('restartT')}</p><button class="btn" id="cYes">${t('yes')}</button><button class="btn sec" id="cNo">${t('no')}</button>`);
@@ -1588,6 +1695,10 @@ function openPause(){ if(!G?.running) return; G.paused = true;
   $('#cHome').onclick = () => { hideCard(); quitToTitle(); };
 }
 $('#bPause').onclick = openPause;
+$('#festSt').addEventListener('pointerdown', () => {
+  if(!G || !G.running || G.paused || liveSpecial()?.kind !== 'fest') return;
+  closePick(); const cup = needCup(); if(cup && addItem('fest')){ tone(1100,.08,'triangle',.07); }
+});
 function restartDay(){
   if(ART){ clearInterval(ART.timer); ART = null; $('#artOv').classList.remove('show'); }
   if(G) G.running = false;
@@ -1703,6 +1814,7 @@ function pointAt(el){
 function runTut(key, done){
   for(const c of document.querySelectorAll('.cust')) c.remove();
   G = freshState(); G.running = true; G.tut = true;
+  layoutSeats(); buildStations(); renderSpecial(null);
   TUT = { steps:TUTS[key], i:-1, done, cust:null, making:false, lastHint:'' };
   $('#bSkip').style.display = 'inline-block';
   renderLocks(); renderSlots(); updateHUD();
@@ -1714,7 +1826,7 @@ function tutNext(){
   TUT.i++;
   const st = TUT.steps[TUT.i];
   if(!st){ endTut(); return; }
-  if(st.spawn){ TUT.cust = spawnCustomer(st.spawn, 1, st.art); tutNext(); return; }
+  if(st.spawn){ TUT.cust = spawnCustomer(st.spawn, Math.floor((SPOTS.length-1)/2), st.art); tutNext(); return; }
   if(st.talk){
     clearHL(); TUT.making = false;
     const idx = TUT.i;
@@ -1770,13 +1882,16 @@ function tutTick(){
 /* ================= day flow ================= */
 const infoBox = (h, p) => `<div class="rec" style="justify-content:center;margin:10px auto;flex-direction:column;gap:4px"><div class="nm" style="font-size:26px">${h}</div><div style="font-size:20px">${p}</div></div>`;
 function dayIntro(){
-  const d = save.day;
+  const d = save.day, sp = special(d);
+  renderSpecial(sp);
   const newDrink = Object.keys(DRINKS).find(k => DRINKS[k].day === d && d > 1);
   const tried = save.tutDays?.[d];
-  showCard(`<h2>${t('day',{n:d})}</h2>
+  showCard(`<h2>${save.replayFrom ? t('rpTag') + ' · ' : ''}${t('day',{n:d})}</h2>
     <p>${t('goal')} <b style="color:var(--teal-d);font-size:30px">$${targetFor(d)}</b></p>
     ${newDrink ? `<div class="rec" style="justify-content:center;margin:10px auto">${drinkIcon(newDrink)}<div class="nm">${t('newDrink')} ${dname(newDrink)}</div><div class="chips">${recipeChips(newDrink)}</div></div>` : ''}
-    ${d === 1 && breadMode() ? infoBox(t('brdTitle_'+breadMode()), t('brdDesc_'+breadMode())) : ''}
+    ${sp?.kind === 'fest' ? `<div class="rec" style="justify-content:center;margin:10px auto">${drinkIcon('fx_'+sp.fest)}<div class="nm">${dname('fx_'+sp.fest)}</div><div class="chips">${recipeChips('fx_'+sp.fest)}</div></div>` : ''}
+    ${sp ? infoBox(spTitle(sp), sp.kind === 'fest' ? t('spd_fest', {d:dname('fx_'+sp.fest), x:t('top_'+sp.fest)}) : t('spd_' + (sp.big || sp.kind))) : ''}
+    ${breadMode() && !save.tutDays?.['br_'+branch().id] ? infoBox(t('brdTitle_'+breadMode()), t('brdDesc_'+breadMode())) : ''}
     ${d === ART_DAY ? infoBox('🎨 '+t('newSkill'), t('artDesc')) : ''}
     ${d === COMPLAIN_DAY ? infoBox(t('cmpTitle'), t('cmpDesc')) : ''}
     ${d === FOAM_DAY ? infoBox(t('foamTitle'), t('foamDesc')) : ''}
@@ -1785,27 +1900,28 @@ function dayIntro(){
     ${d >= 6 ? `<p>${t('busier')}</p>` : ''}
     ${TUTS[d] ? `<button class="btn" id="cTry">${tried ? t('tryAgain') : t('tryFirst')}</button>` : ''}
     <button class="btn ${TUTS[d] && !tried ? 'sec' : ''}" id="cGo">${TUTS[d] && !tried ? t('skipOpen') : t('open')}</button>`);
-  $('#cGo').onclick = () => { hideCard(); if(TUTS[d]) markTut(d); startDay(); };
-  if(TUTS[d]) $('#cTry').onclick = () => { hideCard(); runTut(d, () => { markTut(d); startDay(); }); };
+  $('#cGo').onclick = () => { hideCard(); if(TUTS[d]) markTut(d); if(breadMode()) markTut('br_'+branch().id); startDay(); };
+  if(TUTS[d]) $('#cTry').onclick = () => { hideCard(); if(breadMode()) markTut('br_'+branch().id); runTut(d, () => { markTut(d); startDay(); }); };
 }
 function markTut(d){ save.tutDays = save.tutDays || {}; save.tutDays[d] = true; persist(); }
 function startDay(){
-  layoutSeats(); G = freshState(); G.running = true; buildStations();
+  layoutSeats(); G = freshState(); G.running = true; buildStations(); renderSpecial(special());
   for(const c of document.querySelectorAll('.cust')) c.remove();
   $('#st-machine').classList.remove('busy'); $('#st-pour').classList.remove('busy');
   renderLocks(); renderSlots(); updateHUD();
   pose('serve-tray', 1400); say(t('s_open'), 1400);
 }
 function endDay(){
-  G.ended = true; G.running = false;
+  G.ended = true; G.running = false; closePick(); renderSpecial(null);
   const tg = targetFor(save.day), r = G.revenue;
   const stars = r >= tg*1.7 ? 3 : r >= tg*1.35 ? 2 : r >= tg ? 1 : 0;
   const pass = stars > 0;
   save.wallet += r;
   save.stars[save.day] = Math.max(save.stars[save.day]||0, stars);
-  save.best = Math.max(save.best||0, pass ? save.day : save.day-1);
+  const replay = !!save.replayFrom;
+  if(!replay) save.best = Math.max(save.best||0, pass ? save.day : save.day-1);
   const dayDone = save.day;
-  if(pass) save.day++;
+  if(replay) endReplay(); else if(pass) save.day++;
   persist();
   pose(pass ? 'serve-tray' : 'hold-cup', 0);
   const st = [1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">★</span>`).join('');
@@ -1813,15 +1929,38 @@ function endDay(){
     <div class="stars">${st}</div>
     <div class="stats"><div>${t('revenue')} <b>$${r}</b></div><div>${t('target')} <b>$${tg}</b></div><div>${t('served')} <b>${G.served}</b></div><div>${t('angry')} <b>${G.angry}</b></div><div>${t('perfect')} <b>${G.perfect}</b></div><div>${t('complaints')} <b>${G.complaints}</b></div><div>${t('wallet')} <b>$${save.wallet}</b></div></div>
     <div class="talk"><img data-face src="${kiuImg('face')}" alt=""><p style="margin:0">${pass ? (stars===3 ? t('msg3') : t('msgPass')) : t('msgFail')}</p></div>
-    <button class="btn" id="cNext">${pass ? t('next',{n:save.day}) : t('retry')}</button>
+    ${replay ? `<p style="font-weight:900;color:var(--teal-d)">${t('rpDone')}</p>
+    <button class="btn" id="rAgain">${t('rpAgain')}</button><button class="btn sec" id="rOther">${t('rpOther')}</button>` : `<button class="btn" id="cNext">${pass ? t('next',{n:save.day}) : t('retry')}</button>
     ${pass ? `<button class="btn sec" id="cAgain">🔄 ${t('restartDay')}</button>` : ''}
-    <button class="btn sec" id="cShop">${t('shopBtn')}</button>
+    <button class="btn sec" id="cShop">${t('shopBtn')}</button>`}
     <button class="btn sec" id="cHome">${t('homeBtn')}</button>`);
+  $('#cHome').onclick = () => { hideCard(); quitToTitle(); };
+  if(replay){
+    $('#rAgain').onclick = () => { hideCard(); startReplay(dayDone); };
+    $('#rOther').onclick = () => { hideCard(); quitToTitle(); replayCard(); };
+    return;
+  }
   $('#cNext').onclick = () => { sfx.tap(); dayIntro(); };
   // replay the day just passed (money earned is kept, stars keep the best result)
-  if(pass) $('#cAgain').onclick = () => { save.day = dayDone; persist(); hideCard(); restartDay(); };
+  if(pass) $('#cAgain').onclick = () => { hideCard(); save.replayFrom = save.day; save.day = dayDone; persist(); restartDay(); };
   $('#cShop').onclick = () => shop(dayIntro);
-  $('#cHome').onclick = () => { hideCard(); quitToTitle(); };
+}
+// replay: play an earlier day; save.replayFrom keeps the real day until it ends (or the page reloads)
+function startReplay(d){
+  if(!save.replayFrom) save.replayFrom = save.day;
+  save.day = d; persist();
+  sfx.tap(); $('#title').style.display = 'none';
+  G = freshState(); renderLocks(); renderSlots(); updateHUD(); dayIntro();
+}
+function endReplay(){ if(save.replayFrom){ save.day = save.replayFrom; delete save.replayFrom; persist(); } }
+function replayCard(){
+  const last = save.day - 1;
+  const days = [...Array(Math.max(0, last))].map((_, i) => i + 1);
+  const btns = days.map(d => { const st = save.stars[d] || 0, sp = special(d);
+    return `<button data-d="${d}">${sp ? spIcon(sp) + ' ' : ''}${t('day',{n:d})}<small>${'★'.repeat(st)}${'☆'.repeat(3-st)}</small></button>`; }).join('');
+  showCard(`<h2>${t('rpTitle')}</h2><p>${days.length ? t('rpDesc') : t('rpNone')}</p><div class="replays">${btns}</div><button class="btn sec" id="rBack">${t('brBack')}</button>`, true);
+  card.querySelectorAll('.replays button').forEach(b => b.onclick = () => { hideCard(); startReplay(+b.dataset.d); });
+  $('#rBack').onclick = () => { hideCard(); renderTitle(); };
 }
 // try-on state: only changes the wardrobe preview until something is bought / worn
 let TRY = null;
@@ -1915,18 +2054,50 @@ function branchCard(back){
   $('#cBack').onclick = back;
 }
 
+/* ================= tester ================= */
+function testerCard(){
+  const ups = Object.keys(UPGRADES).filter(k => k !== 'barista');
+  showCard(`<h2>${t('tstBtn')}</h2><p style="font-size:18px">${t('tstNote')}</p>
+    <div class="tst">
+      <label>${t('tstBranch')}<select id="xBr">${BRANCHES.map(b => `<option value="${b.id}" ${b.id === branch().id ? 'selected' : ''}>${t('br_'+b.id)}</option>`).join('')}</select></label>
+      <label>${t('tstDay')}<input id="xDay" type="number" min="1" max="40" value="${save.day}"></label>
+      <label>${t('tstWallet')}<input id="xWal" type="number" min="0" step="100" value="${save.wallet}"></label>
+      <label>${t('tstBarista')}<select id="xBar">${[0,1,2,3].map(n => `<option ${asstLv() === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    </div>
+    <p style="margin:12px 0 0;text-align:left;font-weight:900;color:var(--navy)">${t('tstUps')}</p>
+    <div class="tstUp">${ups.map(k => `<label><input type="checkbox" data-u="${k}" ${save.up[k] ? 'checked' : ''}>${t('up_'+k)}</label>`).join('')}</div>
+    <button class="btn sec" id="xAll">${t('tstAll')}</button><button class="btn sec" id="xNone">${t('tstNone')}</button><br>
+    <button class="btn" id="xGo">${t('tstGo')}</button><button class="btn sec" id="xBack">${t('brBack')}</button>`, true);
+  const boxes = [...card.querySelectorAll('input[data-u]')];
+  $('#xAll').onclick = () => { boxes.forEach(b => b.checked = true); $('#xBar').value = '3'; };
+  $('#xNone').onclick = () => { boxes.forEach(b => b.checked = false); $('#xBar').value = '0'; };
+  $('#xBack').onclick = () => { hideCard(); renderTitle(); };
+  $('#xGo').onclick = () => {
+    const br = $('#xBr').value, day = Math.max(1, Math.min(40, Math.round(+$('#xDay').value || 1)));
+    const wal = Math.max(0, Math.round(+$('#xWal').value || 0)), lv = +$('#xBar').value;
+    const up = {}; boxes.forEach(b => { if(b.checked) up[b.dataset.u] = true; }); if(lv) up.barista = lv;
+    save.ownBr = BRANCHES.map(b => b.id); save.tutorial = true;
+    switchBranch(br);
+    save.day = day; save.wallet = wal; save.up = up; persist();
+    layoutSeats(); buildStations(); renderLocks(); renderSlots(); updateHUD();
+    hideCard(); sfx.tap(); $('#title').style.display = 'none';
+    G = freshState(); renderLocks(); renderSlots(); updateHUD(); dayIntro();
+  };
+}
+
 /* ================= title ================= */
 function quitToTitle(){
   if(ART){ clearInterval(ART.timer); ART = null; $('#artOv').classList.remove('show'); }
   if(TUT){ TUT = null; clearHL(); coach.style.display = 'none'; $('#bSkip').style.display = 'none'; if(G) G.tut = false; }
   if(G) G.running = false;
+  closePick(); endReplay(); renderSpecial(null);
   for(const c of document.querySelectorAll('.cust')) c.remove();
   renderTitle(); $('#title').style.display = 'block';
 }
 function renderTitle(){
-  const cont = save.day > 1 || save.wallet > 0;
+  const cont = TEST || save.day > 1 || save.wallet > 0;
   $('#titleBtns').innerHTML = cont
-    ? `${multiBranch() ? `<div style="font-size:24px;font-weight:900;color:var(--navy);margin:16px 0 6px">🏪 ${t('br_'+branch().id)}</div>` : ''}<button class="btn" id="tGo" style="font-size:32px;padding:16px 50px">${t('cont',{n:save.day})}</button><br><button class="btn sec" id="tTut">${t('tut')}</button><button class="btn sec" id="tShop">${t('upg')}</button><button class="btn sec" id="tWard">${t('ward')}</button><button class="btn sec" id="tBr">${t('brBtn')}</button><button class="btn sec" id="tNew">${t('reset')}</button>`
+    ? `${TEST ? `<button class="btn" id="tTest" style="position:absolute;left:14px;bottom:14px;margin:0;font-size:20px;padding:8px 16px;background:#ffd34d;color:#5a3a00;z-index:2">${t('tstBtn')}</button>` : ''}${multiBranch() ? `<div style="font-size:24px;font-weight:900;color:var(--navy);margin:26px 0 6px">🏪 ${t('br_'+branch().id)}</div>` : ''}<button class="btn" id="tGo" style="font-size:32px;padding:16px 50px">${t('cont',{n:save.day})}</button><br><button class="btn sec" id="tTut">${t('tut')}</button><button class="btn sec" id="tShop">${t('upg')}</button><button class="btn sec" id="tWard">${t('ward')}</button><button class="btn sec" id="tBr">${t('brBtn')}</button><button class="btn sec" id="tRp">${t('rpBtn')}</button><button class="btn sec" id="tNew">${t('reset')}</button>`
     : `<button class="btn" id="tGo" style="font-size:34px;padding:18px 60px">${t('start')}</button><br><button class="btn sec" id="tTut">${t('tut')}</button>`;
   if(!IS_MOBILE){
     $('#titleBtns').insertAdjacentHTML('beforeend', `<div id="layouts"><button data-lay="land" class="${LAND?'on':''}">${t('layLand')}</button><button data-lay="port" class="${LAND?'':'on'}">${t('layPort')}</button></div>`);
@@ -1948,11 +2119,13 @@ function renderTitle(){
   };
   if(cont){
     $('#tWard').onclick = () => { sfx.tap(); wardrobeCard(() => { hideCard(); renderTitle(); }, true); };
+    if(TEST) $('#tTest').onclick = () => { sfx.tap(); testerCard(); };
+    $('#tRp').onclick = () => { sfx.tap(); replayCard(); };
     $('#tBr').onclick = () => { sfx.tap(); branchCard(() => { hideCard(); renderTitle(); }); };
     $('#tShop').onclick = () => { $('#title').style.display = 'none'; G = freshState(); renderLocks(); renderSlots(); updateHUD(); shop(dayIntro); };
     $('#tNew').onclick = () => {
       showCard(`<h2>${t('resetQ')}</h2><p>${t('resetT')}</p><button class="btn" id="cYes">${t('yes')}</button><button class="btn sec" id="cNo">${t('no')}</button>`);
-      $('#cYes').onclick = () => { localStorage.removeItem(SAVE_KEY); save = load(); layoutSeats(); LOOK = {}; refreshKiu(); hideCard(); renderTitle(); };
+      $('#cYes').onclick = () => { localStorage.removeItem(SAVE_KEY); save = load(); layoutSeats(); buildStations(); renderLocks(); renderSlots(); LOOK = {}; refreshKiu(); hideCard(); renderTitle(); };
       $('#cNo').onclick = hideCard;
     };
   }
@@ -1961,7 +2134,7 @@ function renderTitle(){
 G = freshState();
 applyStatic(); buildStations(); renderLocks(); renderSlots(); updateHUD(); renderTitle(); refreshKiu(); buildLook();
 ['pourover-table','pourover-cup','serve-tray','latte-art','face'].forEach(n=>{ const i = new Image(); i.src = kiuImg(n); });
-window.__game = { get G(){ return G; }, get save(){ return save; }, step, t, setLang, buildLook };
+window.__game = { get G(){ return G; }, get save(){ return save; }, step, t, setLang, buildLook, special };
 })();
 </script>
 </body>
