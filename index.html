@@ -359,6 +359,7 @@ button{font-family:inherit;cursor:pointer}
       <g id="artInk" fill="none" stroke="#fff8ec" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".95"></g>
     </svg>
     <div><button class="btn sec" id="artClear"></button><button class="btn" id="artDone"></button></div>
+    <button class="btn sec" id="artAuto" style="display:none"></button>
   </div></div>
   <button id="mute">🔊</button>
 </div></div>
@@ -420,10 +421,10 @@ const I18N = {
     up_steamer:'自動打奶器', upd_steamer:'打奶、手沖快 40%，完美範圍更闊',
     up_dripper:'快速濾杯', upd_dripper:'手沖滴濾時間由 5 秒減至 2 秒',
     up_deco:'音樂及綠化', upd_deco:'客人耐性消耗慢 20%，做錯扣分減半',
-    up_barista:'咖啡師助手', upd_barista1:'Lv1：自動加濃縮、熱水、冰塊、朱古力醬、茶、檸檬（只加一定用得着的材料）', upd_barista2:'Lv2：做好的飲品自動送給客人（拉花客人除外）', upd_barista3:'Lv3：手腳更快，可同時沖兩杯濃縮', maxLv:'已滿級',
-    dripping:'滴濾中…', brewing:'沖煮中…', t_dripBusy:'手沖滴濾中，請稍候…', hDrip:'手沖正在滴濾，等一等，或者先做另一杯。', f_auto:'助手出餐',
+    up_barista:'咖啡師助手', upd_barista1:'Lv1 能做：加濃縮（包括雙份）、熱水、冰塊、朱古力醬、茶、檸檬、節日配料，只加一定用得着的材料。不會：打奶、手沖、送餐。', upd_barista2:'Lv2 能做：Lv1 的全部，手腳更快。', upd_barista3:'Lv3 能做：Lv2 的全部，再多一個沖濃縮的位置。', maxLv:'已滿級',
+    dripping:'滴濾中…', brewing:'沖煮中…', t_dripBusy:'手沖滴濾中，請稍候…', hDrip:'手沖正在滴濾，等一等，或者先做另一杯。', f_auto:'樓面出餐',
     up_slot3:'第三個工作位', upd_slot3:'可以同時做三杯',
-    up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%',
+    up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%', up_artist:'拉花師', upd_artist:'能做：拉花時按「交給拉花師」代畫（約 75–85 分），想拿高分也可以自己畫。不會：做飲品、送餐。', up_brewer:'手沖師', upd_brewer:'能做：有客人點手沖時，自己拿杯沖好。不會：加其他材料、送餐（由樓面送）。', up_waiter:'樓面', upd_waiter:'能做：把做好的飲品送給客人，先到先得。不會：做飲品、送拉花客人、遞麵包。', staffNote:'每位員工只做自己的工作；你剛碰過的杯，員工會讓開 3 秒。', artAuto:'🎨 交給拉花師', f_brewer:'☕ 手沖師開始沖',
     needs:'需要先買：{x}', staffTag:'員工',
     g_bar:'☕ 吧枱設備', g_staff:'🧑‍🍳 店員', g_food:'🥐 食品', g_front:'🪑 店面',
     up_croissant:'牛角包', upd_croissant:'部分客人會加購牛角包，每個 ${p}', up_bagel:'藍莓貝果', upd_bagel:'部分客人會加購藍莓貝果，每個 ${p}',
@@ -463,7 +464,7 @@ const I18N = {
     d18a:'新材料「茶」！「茉莉拿鐵」＝熱飲杯＋茶＋鮮奶。', d18b:'好香的茉莉花！開店！',
     d20a:'新飲品「冰焙茶拿鐵」＝冷飲杯＋茶＋鮮奶＋冰塊。', d20b:'好清新！開店！',
     d22a:'新材料「檸檬」！「長橋凍檸茶」＝冷飲杯＋茶＋檸檬＋冰塊。', d22b:'港式經典！開店！',
-    hEsp:'請按「咖啡機」沖一份濃縮。', hWater:'請按「熱水」加入熱水。', hIce:'請按「冰塊」加冰。', hChoc:'請按「朱古力醬」加入朱古力。',
+    hEsp:'請按「咖啡機」沖一份濃縮。', hWater:'請按「熱水」加入熱水。', hIce:'請按「冰塊」加冰。', hChoc:'請按「朱古力醬」加入朱古力。', hFest:'請按「{x}」加上節日配料。', fxa:'今日節日特飲「{d}」＝{r}。最後記得加上「{x}」！', fxb:'做得好！今日很多客人會點這杯，開店！',
     hMilkHold:'繼續按住…等白色指針到<b>綠色區</b>！', hRelease:'<b>現在放開！</b>', hMilk:'<b>按住</b>「打奶」不要放，指針到綠色區才放開。',
     hPoHold:'繼續按住慢慢沖…等指針到<b>綠色區</b>！', hPo:'<b>按住</b>「手沖」不要放，指針到綠色區才放開。',
     goal:'今日目標：賺取', newDrink:'新飲品！', busier:'客人會越來越多，加油！', tryFirst:'先試做一杯 ▶', tryAgain:'再試做一杯', skipOpen:'跳過，直接開店',
@@ -525,10 +526,10 @@ const I18N = {
     up_steamer:'Auto steamer', upd_steamer:'Milk & pour-over 40% faster, wider perfect zone',
     up_dripper:'Fast dripper', upd_dripper:'Pour-over drip time 5s → 2s',
     up_deco:'Music & plants', upd_deco:'Patience drains 20% slower, mistakes cost half',
-    up_barista:'Assistant', upd_barista1:'Lv1: adds espresso, water, ice and chocolate (only what the order surely needs)', upd_barista2:'Lv2: serves finished drinks for you (not latte-art orders)', upd_barista3:'Lv3: works faster and brews two espressos at once', maxLv:'Max level',
-    dripping:'Dripping…', brewing:'Brewing…', t_dripBusy:'Pour-over still dripping…', hDrip:'The pour-over is dripping. Wait, or start another drink.', f_auto:'Assistant served',
+    up_barista:'Assistant', upd_barista1:'Lv1 does: espresso (double shots too), water, ice, chocolate, tea, lemon and festive toppings, only what the order surely needs. Won\'t: steam milk, pour-over or serve.', upd_barista2:'Lv2 does: everything in Lv1, faster.', upd_barista3:'Lv3 does: everything in Lv2, plus one more espresso brew at a time.', maxLv:'Max level',
+    dripping:'Dripping…', brewing:'Brewing…', t_dripBusy:'Pour-over still dripping…', hDrip:'The pour-over is dripping. Wait, or start another drink.', f_auto:'Server served',
     up_slot3:'Third slot', upd_slot3:'Make three drinks at once',
-    up_sign:'New sign & decor', upd_sign:'All drink prices +15%',
+    up_sign:'New sign & decor', upd_sign:'All drink prices +15%', up_artist:'Latte artist', upd_artist:'Does: draws latte art when you tap "Let the artist do it" (about 75–85 points); draw it yourself for more. Won\'t: make or serve drinks.', up_brewer:'Pour-over brewer', upd_brewer:'Does: grabs a cup and brews a pour-over when someone orders one. Won\'t: add other ingredients or serve (the server does).', up_waiter:'Server', upd_waiter:'Does: serves finished drinks, first come first served. Won\'t: make drinks, serve latte-art orders or hand over bread.', staffNote:'Each staff member sticks to one job, and they leave any cup you just touched alone for 3 seconds.', artAuto:'🎨 Let the artist do it', f_brewer:'☕ Brewer: pour-over',
     needs:'Requires: {x}', staffTag:'Staff',
     g_bar:'☕ Bar equipment', g_staff:'🧑‍🍳 Staff', g_food:'🥐 Food', g_front:'🪑 Shop front',
     up_croissant:'Croissants', upd_croissant:'Some customers add a croissant: ${p} each', up_bagel:'Blueberry bagels', upd_bagel:'Some customers add a blueberry bagel: ${p} each',
@@ -568,7 +569,7 @@ const I18N = {
     d18a:'New ingredient: tea! Jasmine Latte = hot cup + tea + milk.', d18b:"Lovely jasmine! Let's open!",
     d20a:'New drink: Iced Hojicha Latte = iced cup + tea + milk + ice.', d20b:"So refreshing! Let's open!",
     d22a:'New ingredient: lemon! Iced Lemon Tea = iced cup + tea + lemon + ice.', d22b:"A Hong Kong classic! Let's open!",
-    hEsp:'Tap "Espresso" to pull a shot.', hWater:'Tap "Hot water" to add water.', hIce:'Tap "Ice" to add ice.', hChoc:'Tap "Chocolate" to add chocolate.',
+    hEsp:'Tap "Espresso" to pull a shot.', hWater:'Tap "Hot water" to add water.', hIce:'Tap "Ice" to add ice.', hChoc:'Tap "Chocolate" to add chocolate.', hFest:'Tap "{x}" to add the festive topping.', fxa:'Today\'s festive drink: {d} = {r}. Finish it with "{x}"!', fxb:"Nicely done! Lots of customers will want one today. Let's open!",
     hMilkHold:'Keep holding… wait for the <b>green zone</b>!', hRelease:'<b>Let go now!</b>', hMilk:'<b>Hold</b> "Steam milk" and let go in the green zone.',
     hPoHold:'Keep pouring… wait for the <b>green zone</b>!', hPo:'<b>Hold</b> "Pour-over" and let go in the green zone.',
     goal:"Today's goal: earn", newDrink:'New drink!', busier:'More and more customers. Good luck!', tryFirst:'Practise first ▶', tryAgain:'Practise again', skipOpen:'Skip, open now',
@@ -584,8 +585,8 @@ const I18N = {
   },
 };
 // Traditional → Simplified characters used in the zh table
-const T2S_T = '決訪聖錄紀鬧臺結績薦賽較農曆誕節萬漿薑橫響檔獨測製變剛爐麵枱檯貝設灣覺針織頸頭溫計滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
-const T2S_S = '决访圣录纪闹台结绩荐赛较农历诞节万浆姜横响档独测制变刚炉面台台贝设湾觉针织颈头温计满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
+const T2S_T = '約決訪聖錄紀鬧臺結績薦賽較農曆誕節萬漿薑橫響檔獨測製變剛爐麵枱檯貝設灣覺針織頸頭溫計滿購陽鏡紅櫃換煲呔墨領動綿顏長諾種黃凍檸濾腳給訴馬趕範圍闊減員裝價買鬱葉虛線畫圖數橋叔沖杯鮮煮時間錢包跳過教學譜烊練習鎖濃熱奶冰塊巧鐵美機醬點選擇請拿個滿經還單後會倒溢這離開歡迎光臨喝麼進謝惠顧慢來誤錯別氣漂亮準樣飲配齊額費營業暫稍休頁明試對話框寫着條耐為麼們亂麼簡讓試現師訂標賺換舖級擁適發餅續積顆並語聲確認將歸類樂處無邊雙應裏係兩備動務區夠愛擊東沒綠縮繼藍見記貴遊針關';
+const T2S_S = '约决访圣录纪闹台结绩荐赛较农历诞节万浆姜横响档独测制变刚炉面台台贝设湾觉针织颈头温计满购阳镜红柜换煲呔墨领动绵颜长诺种黄冻柠滤脚给诉马赶范围阔减员装价买郁叶虚线画图数桥叔冲杯鲜煮时间钱包跳过教学谱烊练习锁浓热奶冰块巧铁美机酱点选择请拿个满经还单后会倒溢这离开欢迎光临喝么进谢惠顾慢来误错别气漂亮准样饮配齐额费营业暂稍休页明试对话框写着条耐为么们乱么简让试现师订标赚换铺级拥适发饼续积颗并语声确认将归类乐处无边双应里系两备动务区够爱击东没绿缩继蓝见记贵游针关';
 const T2S = {}; for(let i=0;i<T2S_T.length;i++) T2S[T2S_T[i]] = T2S_S[i];
 const toHans = s => typeof s === 'string' ? s.replace(/朱古力/g, '巧克力').replace(/[㐀-鿿]/g, c => T2S[c] || c) : s.map(toHans);
 
@@ -690,7 +691,7 @@ const SPECIALS = (() => { const m = {}, fk = Object.keys(FESTS), bk = Object.key
   }
   return m; })();
 const special = (d = save.day) => SPECIALS[d] || null;
-const liveSpecial = () => G && !G.tut ? special() : null;     // tutorials are always plain days
+const liveSpecial = () => !G ? null : !G.tut ? special() : G.tutFest ? special() : null;     // tutorials are plain days, except the festival-drink practice
 const spTitle = sp => sp.kind === 'fest' ? t('fe_'+sp.fest) : sp.kind === 'big' ? t('sp_'+sp.big) : t('sp_'+sp.kind);
 const spIcon = sp => spTitle(sp).split(' ')[0];
 const priceOf = k => Math.round(DRINKS[k].price * branch().mult * (save.up.sign ? 1.15 : 1));
@@ -713,8 +714,8 @@ const milkKind = L => !banded() ? 'milk' : L < 59 ? 'flat' : L < 85 ? 'milk' : '
 const fitsPart = (cup, k) => { const d = DRINKS[k]; return cup.type === d.cup && cup.items.every(i => d.items.includes(i) || (i === 'espresso' && d.items.includes('double'))); };
 const ART_DAY = 3;
 const ART_BY_DAY = d => d >= 5 ? ['heart','tulip','leaf'] : d >= 4 ? ['heart','tulip'] : ['heart'];
-const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, dripper:250, deco:520, barista:900, slot3:700, sign:950, thermo:600, twin:700, croissant:600, bagel:800, seat4:1000 };
-const SHOP_GROUPS = [['bar',['slot2','slot3','machine','twin','steamer','thermo','dripper']], ['staff',['barista']], ['food',['cookie','croissant','bagel']], ['front',['sofa','deco','sign','seat4']]];
+const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, dripper:250, deco:520, barista:900, slot3:700, sign:950, thermo:600, twin:700, croissant:600, bagel:800, seat4:1000, artist:1200, brewer:1200, waiter:1200 };
+const SHOP_GROUPS = [['bar',['slot2','slot3','machine','twin','steamer','thermo','dripper']], ['staff',['barista','waiter','artist','brewer']], ['food',['cookie','croissant','bagel']], ['front',['sofa','deco','sign','seat4']]];
 const FOODS = { croissant:24, bagel:28, kaya:22, sour:32 };
 const OVEN_TIME = 4.5, OVEN_FRESH = 2.5, OVEN_OK = 5;   // bake, then golden window, then burnt
 const BRANCHES = [ { id:'tst', cost:0, mult:1, pat:1 }, { id:'tw', cost:4000, mult:1.2, tmult:1.1, pat:.95, bread:{ mode:'case', list:['croissant','bagel'] } },
@@ -724,8 +725,8 @@ const breadMode = () => branch().bread ? branch().bread.mode : null;   // branch
 const breadList = () => branch().bread ? branch().bread.list : [];
 const foodPrice = k => Math.round(FOODS[k] * branch().mult * (save.up.sign ? 1.15 : 1));
 const UP_DAY = { thermo:14, twin:12 };   // sold from this day (they go with the new drinks)
-const REQ = { slot3:'slot2' };
-const STAFF = { barista:true };
+const REQ = { slot3:'slot2', artist:'barista', brewer:'barista' };
+const STAFF = { barista:true, waiter:true, artist:true, brewer:true };
 const BARISTA_COST = [900, 1200, 1500];
 const asstLv = () => +save.up.barista || 0;
 const ESP_TIME = () => save.up.machine ? 2 : 4;
@@ -743,8 +744,8 @@ const TEST = new URLSearchParams(location.search).has('test') && /^(localhost|12
 const SAVE_KEY = TEST ? 'lbcafe-save-test' : 'lbcafe-save-v1';
 let save = load();
 function load(){
-  try{ const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if(s && s.replayFrom){ s.day = s.replayFrom; delete s.replayFrom; } if(s && s.day){ if(s.up && s.up.barista === true) s.up.barista = 1; return s; } }catch(e){}
-  return TEST ? { day:1, wallet:20000, up:{}, stars:{}, tutorial:true, tutDays:{}, best:0, ownBr:['tst','tw','sg'] } : { day:1, wallet:0, up:{}, stars:{}, tutorial:false, tutDays:{}, best:0 };
+  try{ const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if(s && s.replayFrom){ s.day = s.replayFrom; delete s.replayFrom; } if(s && s.day){ if(s.up && s.up.barista === true) s.up.barista = 1; if(!s.roles){ [s.up, ...Object.values(s.br || {}).map(b => b.up)].forEach(u => { if(u && +u.barista >= 2) u.waiter = true; }); s.roles = 1; } return s; } }catch(e){}
+  return TEST ? { day:1, wallet:20000, up:{}, stars:{}, tutorial:true, tutDays:{}, best:0, ownBr:['tst','tw','sg'], roles:1 } : { day:1, wallet:0, up:{}, stars:{}, tutorial:false, tutDays:{}, best:0, roles:1 };
 }
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
 const targetBase = d => Math.round((240 + 110*(d-1) + 30*Math.max(0, d-6)) * .7 / 10) * 10;
@@ -985,7 +986,7 @@ function freshState(){
     revenue:0, served:0, angry:0, perfect:0, complaints:0,
     custs:[], nextSpawn:0.6, cid:0,
     slots:[null,null,null], sel:0,
-    brews:[], drip:null, asstCD:0, hand:null, oven:null,
+    brews:[], drip:null, asstCD:0, brewCD:0, waitCD:0, hand:null, oven:null,
     milk:{ level:0, holding:false },
     po:{ level:0, holding:false },
   };
@@ -1186,7 +1187,7 @@ function spawnCustomer(forced, forcedSpot, forcedArt){
   const vip = real && save.day >= VIP_DAY && Math.random() < Math.min(.3, .15 + (save.day-VIP_DAY)*.02) + (sp ? SP_FX[sp.kind].vip || 0 : 0);
   let art = null;
   if(forcedArt !== undefined) art = forcedArt;
-  else if(real && drinks.length === 1 && save.day >= ART_DAY && hasMilk(DRINKS[drink].items) && DRINKS[drink].cup === 'hot' && drink !== 'hotchoc' && Math.random() < .55) art = pick(ART_BY_DAY(save.day));
+  else if(real && drinks.length === 1 && save.day >= ART_DAY && hasMilk(DRINKS[drink].items) && DRINKS[drink].cup === 'hot' && drink !== 'hotchoc' && !DRINKS[drink].fest && Math.random() < .55) art = pick(ART_BY_DAY(save.day));
   let base = drinks.reduce((a,k) => a + Math.max(17, 27 - (save.day-1)*1.5) + DRINKS[k].items.length*2, 0);
   if(drinks.length > 1) base *= .8;
   base = (base + (art ? 8 : 0)) * (save.up.sofa ? 1.3 : 1) * (vip ? .55 : 1) * branch().pat * (sp ? SP_FX[sp.kind].pat : 1);
@@ -1332,6 +1333,9 @@ function payOut(c, cup, artScore){
 }
 
 /* ================= stations logic ================= */
+const YIELD = 3;   // staff keep off a cup for this long after you touch it
+const touchSel = () => { const c = G && G.slots[G.sel]; if(c) c.touch = G.t; };
+const yours = cup => cup.touch !== undefined && G.t - cup.touch < YIELD;
 function needCup(){
   const cup = G.slots[G.sel];
   if(!cup){ toast(t('t_needCup')); sfx.bad(); return null; }
@@ -1374,7 +1378,7 @@ function complain(c){
   }, 1500);
 }
 const brewingFor = cup => !!G && G.brews.some(b => b.cup === cup);
-const machineFree = () => G.brews.length < 1 + (save.up.twin ? 1 : 0) + (asstLv() >= 3 ? 1 : 0);
+const machineFree = () => G.brews.length < 1 + (save.up.twin ? 1 : 0) + (asstLv() >= 3 ? 1 : 0);   // Lv3: one more brew
 const dripping = cup => !!G && !!G.drip && G.drip.cup === cup;
 function addShot(cup){
   const i = cup.items.indexOf('espresso');
@@ -1394,18 +1398,39 @@ function safePrep(cup){
   G.custs.filter(c => c.state === 'wait' || c.state === 'arrive')
     .forEach(c => c.drinks.forEach((k,n) => { if(!c.done[n] && fitsPart(cup, k)) kinds.add(k); }));
   if(!kinds.size) return [];
-  const lists = [...kinds].map(k => DRINKS[k].items);
-  return lists[0].filter(it => ['espresso','water','ice','choc','tea','lemon'].includes(it) && !isLocked(it) && !cup.items.includes(it) && lists.every(l => l.includes(it)));
+  // a double shot = espresso, then a second shot on top
+  const lists = [...kinds].map(k => DRINKS[k].items.flatMap(i => i === 'double' ? ['espresso','double'] : [i]));
+  const has = it => cup.items.includes(it) || (it === 'espresso' && cup.items.includes('double'));
+  const ok = it => ['espresso','double','water','ice','choc','tea','lemon'].includes(it) || (it === 'fest' && liveSpecial()?.kind === 'fest');
+  return lists[0].filter(it => ok(it) && !isLocked(it) && !has(it) && lists.every(l => l.includes(it)));
 }
 const exact = (cup, k) => { const d = DRINKS[k]; return cup.type === d.cup && cup.items.length === d.items.length && d.items.every(i => cup.items.includes(i)); };
-// Lv1 preps tap ingredients and espresso, Lv2 also serves finished drinks, Lv3 is faster with two espresso groups
-function assistant(dt){
-  const lv = asstLv(); if(!lv || G.tut) return;
-  G.asstCD -= dt; if(G.asstCD > 0) return;
-  const gap = lv >= 3 ? .25 : .55, n = slotCount();
-  if(lv >= 2){
-    for(let i=0;i<n;i++){
-      const cup = G.slots[i]; if(!cup || brewingFor(cup) || dripping(cup)) continue;
+// the pour-over brewer: takes a hot cup into a free slot (not the one you are using if it can help it) and brews a pour-over
+function brewer(dt){
+  if(!save.up.brewer || G.tut || isLocked('pour')) return;
+  G.brewCD -= dt; if(G.brewCD > 0 || G.drip || G.po.holding) return;
+  const want = G.custs.filter(c => c.state === 'wait' || c.state === 'arrive').reduce((a, c) => a + c.drinks.filter((k,j) => k === 'pourover' && !c.done[j]).length, 0);
+  const have = G.slots.filter(cp => cp && (cp.items.includes('pourover') || cp.brewer)).length;
+  if(want <= have) return;
+  if(G.slots.some(cp => cp && !cp.brewer && cp.type === 'hot' && !cp.items.length)) return;   // you may be about to pour one yourself
+  const n = slotCount(); let idx = -1;
+  for(let i=0;i<n;i++) if(!G.slots[i] && i !== G.sel){ idx = i; break; }
+  if(idx < 0 && n === 1 && !G.slots[0]) idx = 0;
+  if(idx < 0) return;
+  const cup = { type:'hot', items:[], art:false, perfect:false, age:0, brewer:true };
+  G.slots[idx] = cup;
+  G.drip = { cup, t:0, dur:DRIP_TIME(), perfect:Math.random() < .6 };
+  $('#st-pour').classList.add('busy');
+  slotFloat(idx, t('f_brewer')); tone(600,.06,'triangle',.06);
+  G.brewCD = 1; renderSlots();
+}
+// the server: only serves finished drinks, first come first served (never art orders, never bread)
+function waiter(dt){
+  if(!save.up.waiter || G.tut) return;
+  G.waitCD -= dt; if(G.waitCD > 0) return;
+  const n = slotCount();
+  for(let i=0;i<n;i++){
+      const cup = G.slots[i]; if(!cup || brewingFor(cup) || dripping(cup) || yours(cup)) continue;
       // a latte / americano / iced coffee may be a festival drink still waiting for its topping: leave it to the player
       // or a hot chocolate that may become a mocha: if the cup could still turn into another waiting order, leave it to the player
       if(G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && fitsPart(cup, k) && !exact(cup, k)))) continue;
@@ -1414,21 +1439,26 @@ function assistant(dt){
       if(c && !c.art){
         const j = c.drinks.findIndex((k,j) => !c.done[j] && exact(cup, k));
         floatText(t('f_auto'), fx(SPOTS[c.spot]-80), 280);
-        finishServe(c, cup, i, null, j); G.asstCD = gap + .2; return;
+        finishServe(c, cup, i, null, j); G.waitCD = .6; return;
       }
-    }
   }
+}
+// the barista: only adds bar ingredients (Lv1), faster at Lv2, one more espresso brew at Lv3
+function assistant(dt){
+  const lv = asstLv(); if(!lv || G.tut) return;
+  G.asstCD -= dt; if(G.asstCD > 0) return;
+  const gap = lv >= 2 ? .25 : .55, n = slotCount();
   for(let k=0;k<n;k++){
     const cup = G.slots[(G.sel + k) % n];
-    if(!cup || cup.age < (lv >= 3 ? .3 : .6) || dripping(cup) || (G.po.holding && G.po.cup === cup)) continue;
+    if(!cup || cup.age < (lv >= 2 ? .3 : .6) || yours(cup) || dripping(cup) || (G.po.holding && G.po.cup === cup) || (G.milk.holding && cup === G.slots[G.sel])) continue;
     const prep = safePrep(cup);
     if(!prep.length && !cup.asstAsk && cup.items.length < 3 && !brewingFor(cup) && G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && fitsPart(cup, k) && !exact(cup, k)))){
       cup.asstAsk = true; slotFloat((G.sel + k) % n, t('f_asstAsk')); G.asstCD = gap; return;
     }
     for(const it of prep){
       if(cup.items.length >= 3) break;
-      if(it === 'espresso'){
-        if(brewingFor(cup) || !machineFree()) continue;
+      if(it === 'espresso' || it === 'double'){
+        if(brewingFor(cup) || !machineFree() || (it === 'double' && !cup.items.includes('espresso'))) continue;
         startMachine(cup);
       } else { cup.items.push(it); renderSlots(); }
       slotFloat((G.sel + k) % n, t('f_prep',{x:iname(it)})); tone(640,.06,'triangle',.06); G.asstCD = gap; return;
@@ -1444,7 +1474,7 @@ function takeCup(type){
   if(!G.slots[G.sel]) idx = G.sel;
   else for(let i=0;i<slotCount();i++) if(!G.slots[i]){ idx = i; break; }
   if(idx < 0){ toast(t('t_slotsFull')); sfx.bad(); return; }
-  G.slots[idx] = { type, items:[], art:false, perfect:false, age:0 };
+  G.slots[idx] = { type, items:[], art:false, perfect:false, age:0, touch:G.t };
   G.sel = idx; sfx.tap();
   if(G.milk.waiting) pourMilk(G.slots[idx]);
   renderSlots();
@@ -1453,6 +1483,7 @@ function onStation(id){
   if(!G || !G.running || G.paused) return;
   if(isLocked(id)){ toast(t('locked',{n:UNLOCK[id]})); return; }
   if(id !== 'bread' && id !== 'oven') closePick();
+  touchSel();
   switch(id){
     case 'bread': openPick('bread'); break;
     case 'oven': {
@@ -1522,11 +1553,11 @@ function renderHand(){
 }
 function steamDown(){
   if(!G || !G.running || G.paused) return;
-  G.milk.holding = true; pose('latte-art', 0);
+  G.milk.holding = true; touchSel(); pose('latte-art', 0);
 }
 function steamUp(){
   if(!G || !G.milk.holding) return;
-  G.milk.holding = false; kiu.src = kiuImg('hold-cup');
+  G.milk.holding = false; touchSel(); kiu.src = kiuImg('hold-cup');
   const L = G.milk.level;
   if(L < 40){ if(L>3) toast(t('t_milkCold')); return; }
   const cup = G.slots[G.sel];
@@ -1555,7 +1586,7 @@ function pourDown(){
   if(!cup){ toast(t('t_poCup')); sfx.bad(); return; }
   if(G.drip){ toast(t('t_dripBusy')); return; }
   if(cup.items.length){ toast(t('t_poEmpty')); sfx.bad(); return; }
-  G.po.holding = true; G.po.cup = cup; pose('pourover-table', 0);
+  G.po.holding = true; G.po.cup = cup; touchSel(); pose('pourover-table', 0);
 }
 function pourUp(){
   if(!G || !G.po.holding) return;
@@ -1577,7 +1608,7 @@ function wireStations(){
   for(let i=0;i<3;i++){
     $('#slot'+i).addEventListener('pointerdown', () => {
       if(!G || !G.running || G.paused) return;
-      G.sel = i; sfx.tap();
+      G.sel = i; sfx.tap(); touchSel();
       if(G.milk.waiting && G.slots[i]) pourMilk(G.slots[i]);
       renderSlots();
     });
@@ -1623,7 +1654,7 @@ function step(dt){
     }
   }
   for(const cup of G.slots) if(cup) cup.age = (cup.age || 0) + dt;
-  assistant(dt);
+  assistant(dt); brewer(dt); waiter(dt);
   for(const b of [...G.brews]){
     b.t += dt;
     if(b.t >= b.dur){
@@ -1707,7 +1738,7 @@ function openPause(){ if(!G?.running) return; G.paused = true;
 $('#bPause').onclick = openPause;
 $('#festSt').addEventListener('pointerdown', () => {
   if(!G || !G.running || G.paused || liveSpecial()?.kind !== 'fest') return;
-  closePick(); const cup = needCup(); if(cup && addItem('fest')){ tone(1100,.08,'triangle',.07); }
+  closePick(); touchSel(); const cup = needCup(); if(cup && addItem('fest')){ tone(1100,.08,'triangle',.07); }
 });
 function restartDay(){
   if(ART){ clearInterval(ART.timer); ART = null; $('#artOv').classList.remove('show'); }
@@ -1730,6 +1761,7 @@ function openArt(pattern, cup, done){
   $('#artTitle').textContent = t('artTitle',{p:t('art_'+pattern)});
   $('#artHint').textContent = t('artHint');
   $('#artDone').textContent = t('artDone'); $('#artClear').textContent = t('artClear');
+  $('#artAuto').textContent = t('artAuto'); $('#artAuto').style.display = save.up.artist && !G.tut ? '' : 'none';
   artGuide.setAttribute('d', ART_PATHS[pattern]);
   artInk.innerHTML = '';
   $('#artOv .arttime i').style.width = '100%';
@@ -1763,6 +1795,14 @@ const artUp = () => { if(ART) ART.cur = null; };
 artSvg.addEventListener('pointerup', artUp); artSvg.addEventListener('pointercancel', artUp);
 $('#artClear').onclick = () => { if(!ART) return; ART.strokes = []; ART.cur = null; artInk.innerHTML = ''; };
 $('#artDone').onclick = () => finishArt();
+// the latte artist traces the pattern for you: a steady 75-85
+$('#artAuto').onclick = () => {
+  if(!ART || ART.auto) return;
+  ART.auto = 75 + Math.floor(Math.random()*11); clearInterval(ART.timer);
+  artInk.innerHTML = ''; const el = document.createElementNS('http://www.w3.org/2000/svg','path'); el.setAttribute('d', artGuide.getAttribute('d')); artInk.appendChild(el);
+  tone(520,.08,'triangle',.06);
+  setTimeout(() => finishArt(), 700);
+};
 function scoreArt(){
   const len = artGuide.getTotalLength(), N = 90, R = 26;
   const guide = []; for(let i=0;i<=N;i++){ const p = artGuide.getPointAtLength(len*i/N); guide.push([p.x,p.y]); }
@@ -1777,7 +1817,7 @@ function scoreArt(){
 function finishArt(){
   if(!ART) return;
   clearInterval(ART.timer);
-  const score = scoreArt(), done = ART.done;
+  const score = ART.auto || scoreArt(), done = ART.done;
   ART = null;
   $('#artOv').classList.remove('show');
   kiu.src = kiuImg('hold-cup');
@@ -1821,11 +1861,11 @@ function pointAt(el){
   finger.style.display = 'block';
   finger.style.left = (x - 32) + 'px'; finger.style.top = y + 'px';
 }
-function runTut(key, done){
+function runTut(key, done, fest){
   for(const c of document.querySelectorAll('.cust')) c.remove();
-  G = freshState(); G.running = true; G.tut = true;
-  layoutSeats(); buildStations(); renderSpecial(null);
-  TUT = { steps:TUTS[key], i:-1, done, cust:null, making:false, lastHint:'' };
+  G = freshState(); G.running = true; G.tut = true; G.tutFest = !!fest;
+  layoutSeats(); buildStations(); renderSpecial(fest ? special() : null);
+  TUT = { steps:Array.isArray(key) ? key : TUTS[key], i:-1, done, cust:null, making:false, lastHint:'' };
   $('#bSkip').style.display = 'inline-block';
   renderLocks(); renderSlots(); updateHUD();
   kiu.src = kiuImg('hold-cup');
@@ -1840,7 +1880,7 @@ function tutNext(){
   if(st.talk){
     clearHL(); TUT.making = false;
     const idx = TUT.i;
-    coachSay(t(st.talk), t(st.btn || 'ok'), () => { if(TUT && TUT.i === idx) tutNext(); });
+    coachSay(st.text || t(st.talk), t(st.btn || 'ok'), () => { if(TUT && TUT.i === idx) tutNext(); });
     return;
   }
   if(st.make){ TUT.making = true; TUT.lastHint = ''; tutTick(); }
@@ -1878,6 +1918,7 @@ function tutHint(){
   if(it === 'water') return { t:t('hWater'), el:$('#st-water') };
   if(it === 'ice') return { t:t('hIce'), el:$('#st-ice') };
   if(it === 'choc') return { t:t('hChoc'), el:$('#st-choc') };
+  if(it === 'fest') return { t:t('hFest',{x:iname('fest')}), el:$('#festSt') };
   if(it === 'milk') return { t: G.milk.holding ? (G.milk.level < (banded() ? bands().milk : milkOK())[0] ? t('hMilkHold') : t('hRelease')) : t('hMilk'), el:$('#st-steam') };
   if(it === 'pourover') return { t: G.po.holding ? (G.po.level < poOK()[0] ? t('hPoHold') : t('hRelease')) : t('hPo'), el:$('#st-pour') };
 }
@@ -1891,11 +1932,16 @@ function tutTick(){
 
 /* ================= day flow ================= */
 const infoBox = (h, p) => `<div class="rec" style="justify-content:center;margin:10px auto;flex-direction:column;gap:4px"><div class="nm" style="font-size:26px">${h}</div><div style="font-size:20px">${p}</div></div>`;
+function festSteps(sp){
+  const k = 'fx_'+sp.fest, dr = DRINKS[k], plus = lang === 'en' ? ' + ' : '＋';
+  const r = [cname(dr.cup), ...dr.items.map(iname)].join(plus);
+  return [ {spawn:k}, {talk:'fxa', text:t('fxa',{d:dname(k), r, x:iname('fest')})}, {make:true}, {talk:'fxb', btn:'open'} ];
+}
 function dayIntro(){
   const d = save.day, sp = special(d);
   renderSpecial(sp);
   const newDrink = Object.keys(DRINKS).find(k => DRINKS[k].day === d && d > 1);
-  const tried = save.tutDays?.[d];
+  const tried = save.tutDays?.[d], fest = sp?.kind === 'fest', hasTut = !!TUTS[d] || fest;
   showCard(`<h2>${save.replayFrom ? t('rpTag') + ' · ' : ''}${t('day',{n:d})}</h2>
     <p>${t('goal')} <b style="color:var(--teal-d);font-size:30px">$${targetFor(d)}</b></p>
     ${newDrink ? `<div class="rec" style="justify-content:center;margin:10px auto">${drinkIcon(newDrink)}<div class="nm">${t('newDrink')} ${dname(newDrink)}</div><div class="chips">${recipeChips(newDrink)}</div></div>` : ''}
@@ -1908,10 +1954,14 @@ function dayIntro(){
     ${d === VIP_DAY ? infoBox(t('vipTitle'), t('vipDesc')) : ''}
     ${d === TWO_DAY ? infoBox(t('twoTitle'), t('twoDesc')) : ''}
     ${d >= 6 ? `<p>${t('busier')}</p>` : ''}
-    ${TUTS[d] ? `<button class="btn" id="cTry">${tried ? t('tryAgain') : t('tryFirst')}</button>` : ''}
-    <button class="btn ${TUTS[d] && !tried ? 'sec' : ''}" id="cGo">${TUTS[d] && !tried ? t('skipOpen') : t('open')}</button>`);
-  $('#cGo').onclick = () => { hideCard(); if(TUTS[d]) markTut(d); if(breadMode()) markTut('br_'+branch().id); startDay(); };
-  if(TUTS[d]) $('#cTry').onclick = () => { hideCard(); if(breadMode()) markTut('br_'+branch().id); runTut(d, () => { markTut(d); startDay(); }); };
+    ${hasTut ? `<button class="btn" id="cTry">${tried ? t('tryAgain') : t('tryFirst')}</button>` : ''}
+    <button class="btn ${hasTut && !tried ? 'sec' : ''}" id="cGo">${hasTut && !tried ? t('skipOpen') : t('open')}</button>`);
+  $('#cGo').onclick = () => { hideCard(); if(hasTut) markTut(d); if(breadMode()) markTut('br_'+branch().id); startDay(); };
+  if(hasTut) $('#cTry').onclick = () => {
+    hideCard(); if(breadMode()) markTut('br_'+branch().id);
+    const steps = fest ? (TUTS[d] ? TUTS[d].slice(0, -1) : []).concat(festSteps(sp)) : TUTS[d];
+    runTut(steps, () => { markTut(d); startDay(); }, fest);
+  };
 }
 function markTut(d){ save.tutDays = save.tutDays || {}; save.tutDays[d] = true; persist(); }
 function startDay(){
@@ -2026,7 +2076,7 @@ function shop(back){
     return !save.up[k] && !(REQ[k] && !save.up[REQ[k]]) && !(UP_DAY[k] && save.day < UP_DAY[k]) && save.wallet >= UPGRADES[k]; };
   const tabs = groups.map(([g, ks]) => `<button data-tab="${g}" class="${g === shopTab ? 'on' : ''}">${t('g_'+g)}${ks.some(canBuy) ? '<i></i>' : ''}</button>`).join('');
   const items = groups.find(([g]) => g === shopTab)[1].map(itemHTML).join('');
-  showCard(`<h2>${t('shopTitle')}</h2><p>${t('wallet')}${lang==='en'?': ':'：'}<b>$${save.wallet}</b></p><div class="shopTabs">${tabs}</div><div class="shopgrid">${items}</div><button class="btn" id="cBack">${t('shopDone')}</button>`, true);
+  showCard(`<h2>${t('shopTitle')}</h2><p>${t('wallet')}${lang==='en'?': ':'：'}<b>$${save.wallet}</b></p><div class="shopTabs">${tabs}</div>${shopTab === 'staff' ? `<p style="margin:10px 0 0;font-size:19px">${t('staffNote')}</p>` : ''}<div class="shopgrid">${items}</div><button class="btn" id="cBack">${t('shopDone')}</button>`, true);
   card.querySelectorAll('.shopTabs button').forEach(b => b.onclick = () => { if(b.dataset.tab !== shopTab){ shopTab = b.dataset.tab; sfx.tap(); shop(back); } });
   card.querySelectorAll('.item button[data-k]').forEach(b => b.onclick = () => {
     const k = b.dataset.k;
