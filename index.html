@@ -425,7 +425,7 @@ const I18N = {
     up_barista:'咖啡師助手', upd_barista1:'Lv1 能做：加濃縮（包括雙份）、熱水、冰塊、朱古力醬、茶、檸檬、節日配料，只加一定用得着的材料。不會：打奶、手沖、送餐。', upd_barista2:'Lv2 能做：Lv1 的全部，手腳更快。', upd_barista3:'Lv3 能做：Lv2 的全部，再多一個沖濃縮的位置。', maxLv:'已滿級',
     dripping:'滴濾中…', brewing:'沖煮中…', t_dripBusy:'手沖滴濾中，請稍候…', hDrip:'手沖正在滴濾，等一等，或者先做另一杯。', f_auto:'樓面出餐',
     up_slot3:'第三個工作位', upd_slot3:'可以同時做三杯', up_slot4:'第四個工作位', upd_slot4:'可以同時做四杯',
-    up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%', up_artist:'拉花師', upd_artist:'能做：拉花時按「交給拉花師」代畫（約 75–85 分），想拿高分也可以自己畫。不會：做飲品、送餐。', up_brewer:'手沖師', upd_brewer:'能做：有客人點手沖時，自己拿杯沖好。不會：加其他材料、送餐（由樓面送）。', up_waiter:'樓面', upd_waiter:'能做：把做好的飲品送給客人，先到先得。不會：做飲品、送拉花客人、遞麵包。', staffNote:'每位員工只做自己的工作；你剛碰過的杯，員工會讓開 3 秒。', artAuto:'🎨 交給拉花師', f_brewer:'☕ 手沖師開始沖',
+    up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%', up_artist:'拉花師', upd_artist:'能做：拉花時按「交給拉花師」代畫（約 75–85 分），想拿高分也可以自己畫。不會：做飲品、送餐。', up_brewer:'手沖師', upd_brewer:'能做：有客人點手沖時，自己拿杯沖好。不會：加其他材料、送餐（由樓面送）。', up_waiter:'樓面', upd_waiter:'能做：把做好的飲品送給客人，先到先得。不會：做飲品、送拉花客人、遞麵包。', staffNote:'每位員工只做自己的工作，互不重複。', artAuto:'🎨 交給拉花師', f_brewer:'☕ 手沖師開始沖',
     needs:'需要先買：{x}', staffTag:'員工',
     g_bar:'☕ 吧枱設備', g_staff:'🧑‍🍳 店員', g_food:'🥐 食品', g_front:'🪑 店面',
     up_croissant:'牛角包', upd_croissant:'部分客人會加購牛角包，每個 ${p}', up_bagel:'藍莓貝果', upd_bagel:'部分客人會加購藍莓貝果，每個 ${p}',
@@ -530,7 +530,7 @@ const I18N = {
     up_barista:'Assistant', upd_barista1:'Lv1 does: espresso (double shots too), water, ice, chocolate, tea, lemon and festive toppings, only what the order surely needs. Won\'t: steam milk, pour-over or serve.', upd_barista2:'Lv2 does: everything in Lv1, faster.', upd_barista3:'Lv3 does: everything in Lv2, plus one more espresso brew at a time.', maxLv:'Max level',
     dripping:'Dripping…', brewing:'Brewing…', t_dripBusy:'Pour-over still dripping…', hDrip:'The pour-over is dripping. Wait, or start another drink.', f_auto:'Server served',
     up_slot3:'Third slot', upd_slot3:'Make three drinks at once', up_slot4:'Fourth slot', upd_slot4:'Make four drinks at once',
-    up_sign:'New sign & decor', upd_sign:'All drink prices +15%', up_artist:'Latte artist', upd_artist:'Does: draws latte art when you tap "Let the artist do it" (about 75–85 points); draw it yourself for more. Won\'t: make or serve drinks.', up_brewer:'Pour-over brewer', upd_brewer:'Does: grabs a cup and brews a pour-over when someone orders one. Won\'t: add other ingredients or serve (the server does).', up_waiter:'Server', upd_waiter:'Does: serves finished drinks, first come first served. Won\'t: make drinks, serve latte-art orders or hand over bread.', staffNote:'Each staff member sticks to one job, and they leave any cup you just touched alone for 3 seconds.', artAuto:'🎨 Let the artist do it', f_brewer:'☕ Brewer: pour-over',
+    up_sign:'New sign & decor', upd_sign:'All drink prices +15%', up_artist:'Latte artist', upd_artist:'Does: draws latte art when you tap "Let the artist do it" (about 75–85 points); draw it yourself for more. Won\'t: make or serve drinks.', up_brewer:'Pour-over brewer', upd_brewer:'Does: grabs a cup and brews a pour-over when someone orders one. Won\'t: add other ingredients or serve (the server does).', up_waiter:'Server', upd_waiter:'Does: serves finished drinks, first come first served. Won\'t: make drinks, serve latte-art orders or hand over bread.', staffNote:'Each staff member sticks to one job; nobody doubles up.', artAuto:'🎨 Let the artist do it', f_brewer:'☕ Brewer: pour-over',
     needs:'Requires: {x}', staffTag:'Staff',
     g_bar:'☕ Bar equipment', g_staff:'🧑‍🍳 Staff', g_food:'🥐 Food', g_front:'🪑 Shop front',
     up_croissant:'Croissants', upd_croissant:'Some customers add a croissant: ${p} each', up_bagel:'Blueberry bagels', upd_bagel:'Some customers add a blueberry bagel: ${p} each',
@@ -1334,9 +1334,6 @@ function payOut(c, cup, artScore){
 }
 
 /* ================= stations logic ================= */
-const YIELD = 3;   // staff keep off a cup for this long after you touch it
-const touchSel = () => { const c = G && G.slots[G.sel]; if(c) c.touch = G.t; };
-const yours = cup => cup.touch !== undefined && G.t - cup.touch < YIELD;
 function needCup(){
   const cup = G.slots[G.sel];
   if(!cup){ toast(t('t_needCup')); sfx.bad(); return null; }
@@ -1431,7 +1428,7 @@ function waiter(dt){
   G.waitCD -= dt; if(G.waitCD > 0) return;
   const n = slotCount();
   for(let i=0;i<n;i++){
-      const cup = G.slots[i]; if(!cup || brewingFor(cup) || dripping(cup) || yours(cup)) continue;
+      const cup = G.slots[i]; if(!cup || brewingFor(cup) || dripping(cup)) continue;
       // a latte / americano / iced coffee may be a festival drink still waiting for its topping: leave it to the player
       // or a hot chocolate that may become a mocha: if the cup could still turn into another waiting order, leave it to the player
       if(G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && fitsPart(cup, k) && !exact(cup, k)))) continue;
@@ -1451,7 +1448,7 @@ function assistant(dt){
   const gap = lv >= 2 ? .25 : .55, n = slotCount();
   for(let k=0;k<n;k++){
     const cup = G.slots[(G.sel + k) % n];
-    if(!cup || cup.age < (lv >= 2 ? .3 : .6) || yours(cup) || dripping(cup) || (G.po.holding && G.po.cup === cup) || (G.milk.holding && cup === G.slots[G.sel])) continue;
+    if(!cup || cup.age < (lv >= 2 ? .3 : .6) || dripping(cup) || (G.po.holding && G.po.cup === cup) || (G.milk.holding && cup === G.slots[G.sel])) continue;
     const prep = safePrep(cup);
     if(!prep.length && !cup.asstAsk && cup.items.length < 3 && !brewingFor(cup) && G.custs.some(c => (c.state === 'wait' || c.state === 'arrive') && c.drinks.some((k,j) => !c.done[j] && fitsPart(cup, k) && !exact(cup, k)))){
       cup.asstAsk = true; slotFloat((G.sel + k) % n, t('f_asstAsk')); G.asstCD = gap; return;
@@ -1475,7 +1472,7 @@ function takeCup(type){
   if(!G.slots[G.sel]) idx = G.sel;
   else for(let i=0;i<slotCount();i++) if(!G.slots[i]){ idx = i; break; }
   if(idx < 0){ toast(t('t_slotsFull')); sfx.bad(); return; }
-  G.slots[idx] = { type, items:[], art:false, perfect:false, age:0, touch:G.t };
+  G.slots[idx] = { type, items:[], art:false, perfect:false, age:0 };
   G.sel = idx; sfx.tap();
   if(G.milk.waiting) pourMilk(G.slots[idx]);
   renderSlots();
@@ -1484,7 +1481,6 @@ function onStation(id){
   if(!G || !G.running || G.paused) return;
   if(isLocked(id)){ toast(t('locked',{n:UNLOCK[id]})); return; }
   if(id !== 'bread' && id !== 'oven') closePick();
-  touchSel();
   switch(id){
     case 'bread': openPick('bread'); break;
     case 'oven': {
@@ -1554,11 +1550,11 @@ function renderHand(){
 }
 function steamDown(){
   if(!G || !G.running || G.paused) return;
-  G.milk.holding = true; touchSel(); pose('latte-art', 0);
+  G.milk.holding = true; pose('latte-art', 0);
 }
 function steamUp(){
   if(!G || !G.milk.holding) return;
-  G.milk.holding = false; touchSel(); kiu.src = kiuImg('hold-cup');
+  G.milk.holding = false; kiu.src = kiuImg('hold-cup');
   const L = G.milk.level;
   if(L < 40){ if(L>3) toast(t('t_milkCold')); return; }
   const cup = G.slots[G.sel];
@@ -1587,7 +1583,7 @@ function pourDown(){
   if(!cup){ toast(t('t_poCup')); sfx.bad(); return; }
   if(G.drip){ toast(t('t_dripBusy')); return; }
   if(cup.items.length){ toast(t('t_poEmpty')); sfx.bad(); return; }
-  G.po.holding = true; G.po.cup = cup; touchSel(); pose('pourover-table', 0);
+  G.po.holding = true; G.po.cup = cup; pose('pourover-table', 0);
 }
 function pourUp(){
   if(!G || !G.po.holding) return;
@@ -1609,7 +1605,7 @@ function wireStations(){
   for(let i=0;i<4;i++){
     $('#slot'+i).addEventListener('pointerdown', () => {
       if(!G || !G.running || G.paused) return;
-      G.sel = i; sfx.tap(); touchSel();
+      G.sel = i; sfx.tap();
       if(G.milk.waiting && G.slots[i]) pourMilk(G.slots[i]);
       renderSlots();
     });
@@ -1739,7 +1735,7 @@ function openPause(){ if(!G?.running) return; G.paused = true;
 $('#bPause').onclick = openPause;
 $('#festSt').addEventListener('pointerdown', () => {
   if(!G || !G.running || G.paused || liveSpecial()?.kind !== 'fest') return;
-  closePick(); touchSel(); const cup = needCup(); if(cup && addItem('fest')){ tone(1100,.08,'triangle',.07); }
+  closePick(); const cup = needCup(); if(cup && addItem('fest')){ tone(1100,.08,'triangle',.07); }
 });
 function restartDay(){
   if(ART){ clearInterval(ART.timer); ART = null; $('#artOv').classList.remove('show'); }
