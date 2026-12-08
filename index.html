@@ -447,7 +447,7 @@ const I18N = {
     dr_fx_xmas:'薑餅拿鐵', dr_fx_ny:'金箔美式', dr_fx_cny:'柑桔冰美式', dr_fx_val:'玫瑰拿鐵', dr_fx_hall:'南瓜拿鐵', dr_fx_moon:'桂花冰咖啡',
     top_xmas:'薑餅碎', top_ny:'金箔', top_cny:'柑桔', top_val:'玫瑰糖漿', top_hall:'南瓜醬', top_moon:'桂花蜜',
     rpBtn:'📅 選日重玩', rpTitle:'📅 選日重玩', rpDesc:'選一天，用現在的設備重新營業一次。收入會加入錢包，星星只會更新為較好的成績，不會推進天數。',
-    rpTag:'🔁 重玩', rpDone:'重玩完成！', rpAgain:'🔄 再玩一次', rpOther:'📅 選其他日子', rpNone:'先完成第 1 天，就可以選日重玩。',
+    rpTag:'🔁 重玩', rpDone:'重玩完成！', rpGo:'▶ 繼續第 {n} 天', rpAgain:'🔄 再玩一次', rpOther:'📅 選其他日子', rpNone:'先完成第 1 天，就可以選日重玩。',
     tstBtn:'🧪 測試設定', tstNote:'測試模式使用獨立存檔，不會影響正式進度。', tstBranch:'分店', tstDay:'日子', tstWallet:'錢包', tstBarista:'助手等級', tstUps:'升級',
     tstAll:'全部升級', tstNone:'清除升級', tstGo:'套用並開始 ▶', tstEnd:'⏭ 即刻打烊', tstCash:'💰 今日收入 +$500', tstTag:'🧪 測試',
     brHere:'✓ 營業中', brGo:'前往', brBuy:'${n} 開分店', brDay:'第 {n} 天', brBack:'返回',
@@ -552,7 +552,7 @@ const I18N = {
     dr_fx_xmas:'Gingerbread Latte', dr_fx_ny:'Golden Americano', dr_fx_cny:'Kumquat Iced Americano', dr_fx_val:'Rose Latte', dr_fx_hall:'Pumpkin Latte', dr_fx_moon:'Osmanthus Iced Coffee',
     top_xmas:'Gingerbread crumbs', top_ny:'Gold flakes', top_cny:'Kumquat', top_val:'Rose syrup', top_hall:'Pumpkin sauce', top_moon:'Osmanthus honey',
     rpBtn:'📅 Replay a day', rpTitle:'📅 Replay a day', rpDesc:'Pick a day and play it again with your current equipment. Earnings go to your wallet and stars only go up; the day counter does not move.',
-    rpTag:'🔁 Replay', rpDone:'Replay done!', rpAgain:'🔄 Play again', rpOther:'📅 Pick another day', rpNone:'Finish Day 1 first to replay days.',
+    rpTag:'🔁 Replay', rpDone:'Replay done!', rpGo:'▶ Continue to Day {n}', rpAgain:'🔄 Play again', rpOther:'📅 Pick another day', rpNone:'Finish Day 1 first to replay days.',
     tstBtn:'🧪 Test settings', tstNote:'Test mode uses its own save and does not touch your real progress.', tstBranch:'Branch', tstDay:'Day', tstWallet:'Wallet', tstBarista:'Assistant level', tstUps:'Upgrades',
     tstAll:'All upgrades', tstNone:'No upgrades', tstGo:'Apply and start ▶', tstEnd:'⏭ Close the shop now', tstCash:'💰 Today +$500', tstTag:'🧪 Test',
     brHere:'✓ Open now', brGo:'Go', brBuy:'Open for ${n}', brDay:'Day {n}', brBack:'Back',
@@ -2017,12 +2017,15 @@ function endDay(){
     <div class="stats"><div>${t('revenue')} <b>$${r}</b></div><div>${t('target')} <b>$${tg}</b></div><div>${t('served')} <b>${G.served}</b></div><div>${t('angry')} <b>${G.angry}</b></div><div>${t('perfect')} <b>${G.perfect}</b></div><div>${t('complaints')} <b>${G.complaints}</b></div><div>${t('wallet')} <b>$${save.wallet}</b></div></div>
     <div class="talk"><img data-face src="${kiuImg('face')}" alt=""><p style="margin:0">${pass ? (stars===3 ? t('msg3') : t('msgPass')) : t('msgFail')}</p></div>
     ${replay ? `<p style="font-weight:900;color:var(--teal-d)">${t('rpDone')}</p>
-    <button class="btn" id="rAgain">${t('rpAgain')}</button><button class="btn sec" id="rOther">${t('rpOther')}</button>` : `<button class="btn" id="cNext">${pass ? t('next',{n:save.day}) : t('retry')}</button>
+    <button class="btn" id="rGo">${t('rpGo',{n:save.day})}</button><button class="btn sec" id="rAgain">${t('rpAgain')}</button><button class="btn sec" id="rOther">${t('rpOther')}</button>
+    <button class="btn sec" id="cShop">${t('shopBtn')}</button>` : `<button class="btn" id="cNext">${pass ? t('next',{n:save.day}) : t('retry')}</button>
     ${pass ? `<button class="btn sec" id="cAgain">🔄 ${t('restartDay')}</button>` : ''}
     <button class="btn sec" id="cShop">${t('shopBtn')}</button>`}
     <button class="btn sec" id="cHome">${t('homeBtn')}</button>`);
   $('#cHome').onclick = () => { hideCard(); quitToTitle(); };
   if(replay){
+    $('#rGo').onclick = () => { sfx.tap(); dayIntro(); };   // back to the real day
+    $('#cShop').onclick = () => shop(dayIntro);
     $('#rAgain').onclick = () => { hideCard(); startReplay(dayDone); };
     $('#rOther').onclick = () => { hideCard(); quitToTitle(); replayCard(); };
     return;
