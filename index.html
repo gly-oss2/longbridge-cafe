@@ -192,6 +192,7 @@ button{font-family:inherit;cursor:pointer}
 .arttime i{display:block;height:100%;width:100%;background:var(--teal)}
 .slot.s3{width:160px}.slot.s3 .mat{left:22px;right:22px}.slot.s3 .slbl{font-size:14px}
 .slot.s3 .chips{max-width:158px;flex-wrap:wrap;justify-content:center;gap:2px}.slot.s3 .chip{font-size:13px;padding:0 5px}
+.slot.s4{width:122px}.slot.s4 .mat{left:14px;right:14px}.slot.s4 .cupv svg{width:74px;height:92px}.slot.s4 .slbl{font-size:12px}.slot.s4 .chips{max-width:122px}.slot.s4 .chip{font-size:12px;padding:0 4px}
 .bubble.vip{border-color:#c98a00;box-shadow:0 0 0 4px #ffd34d,0 4px 0 rgba(0,0,0,.12)}
 .cmpTag{display:inline-block;background:#e94b3c;color:#fff;font-weight:900;font-size:15px;border-radius:8px;padding:0 8px;margin-bottom:2px}
 .bubble.cmp{border-color:#e94b3c}
@@ -423,7 +424,7 @@ const I18N = {
     up_deco:'音樂及綠化', upd_deco:'客人耐性消耗慢 20%，做錯扣分減半',
     up_barista:'咖啡師助手', upd_barista1:'Lv1 能做：加濃縮（包括雙份）、熱水、冰塊、朱古力醬、茶、檸檬、節日配料，只加一定用得着的材料。不會：打奶、手沖、送餐。', upd_barista2:'Lv2 能做：Lv1 的全部，手腳更快。', upd_barista3:'Lv3 能做：Lv2 的全部，再多一個沖濃縮的位置。', maxLv:'已滿級',
     dripping:'滴濾中…', brewing:'沖煮中…', t_dripBusy:'手沖滴濾中，請稍候…', hDrip:'手沖正在滴濾，等一等，或者先做另一杯。', f_auto:'樓面出餐',
-    up_slot3:'第三個工作位', upd_slot3:'可以同時做三杯',
+    up_slot3:'第三個工作位', upd_slot3:'可以同時做三杯', up_slot4:'第四個工作位', upd_slot4:'可以同時做四杯',
     up_sign:'新招牌及裝修', upd_sign:'所有飲品售價 +15%', up_artist:'拉花師', upd_artist:'能做：拉花時按「交給拉花師」代畫（約 75–85 分），想拿高分也可以自己畫。不會：做飲品、送餐。', up_brewer:'手沖師', upd_brewer:'能做：有客人點手沖時，自己拿杯沖好。不會：加其他材料、送餐（由樓面送）。', up_waiter:'樓面', upd_waiter:'能做：把做好的飲品送給客人，先到先得。不會：做飲品、送拉花客人、遞麵包。', staffNote:'每位員工只做自己的工作；你剛碰過的杯，員工會讓開 3 秒。', artAuto:'🎨 交給拉花師', f_brewer:'☕ 手沖師開始沖',
     needs:'需要先買：{x}', staffTag:'員工',
     g_bar:'☕ 吧枱設備', g_staff:'🧑‍🍳 店員', g_food:'🥐 食品', g_front:'🪑 店面',
@@ -528,7 +529,7 @@ const I18N = {
     up_deco:'Music & plants', upd_deco:'Patience drains 20% slower, mistakes cost half',
     up_barista:'Assistant', upd_barista1:'Lv1 does: espresso (double shots too), water, ice, chocolate, tea, lemon and festive toppings, only what the order surely needs. Won\'t: steam milk, pour-over or serve.', upd_barista2:'Lv2 does: everything in Lv1, faster.', upd_barista3:'Lv3 does: everything in Lv2, plus one more espresso brew at a time.', maxLv:'Max level',
     dripping:'Dripping…', brewing:'Brewing…', t_dripBusy:'Pour-over still dripping…', hDrip:'The pour-over is dripping. Wait, or start another drink.', f_auto:'Server served',
-    up_slot3:'Third slot', upd_slot3:'Make three drinks at once',
+    up_slot3:'Third slot', upd_slot3:'Make three drinks at once', up_slot4:'Fourth slot', upd_slot4:'Make four drinks at once',
     up_sign:'New sign & decor', upd_sign:'All drink prices +15%', up_artist:'Latte artist', upd_artist:'Does: draws latte art when you tap "Let the artist do it" (about 75–85 points); draw it yourself for more. Won\'t: make or serve drinks.', up_brewer:'Pour-over brewer', upd_brewer:'Does: grabs a cup and brews a pour-over when someone orders one. Won\'t: add other ingredients or serve (the server does).', up_waiter:'Server', upd_waiter:'Does: serves finished drinks, first come first served. Won\'t: make drinks, serve latte-art orders or hand over bread.', staffNote:'Each staff member sticks to one job, and they leave any cup you just touched alone for 3 seconds.', artAuto:'🎨 Let the artist do it', f_brewer:'☕ Brewer: pour-over',
     needs:'Requires: {x}', staffTag:'Staff',
     g_bar:'☕ Bar equipment', g_staff:'🧑‍🍳 Staff', g_food:'🥐 Food', g_front:'🪑 Shop front',
@@ -714,8 +715,8 @@ const milkKind = L => !banded() ? 'milk' : L < 59 ? 'flat' : L < 85 ? 'milk' : '
 const fitsPart = (cup, k) => { const d = DRINKS[k]; return cup.type === d.cup && cup.items.every(i => d.items.includes(i) || (i === 'espresso' && d.items.includes('double'))); };
 const ART_DAY = 3;
 const ART_BY_DAY = d => d >= 5 ? ['heart','tulip','leaf'] : d >= 4 ? ['heart','tulip'] : ['heart'];
-const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, dripper:250, deco:520, barista:900, slot3:700, sign:950, thermo:600, twin:700, croissant:600, bagel:800, seat4:1000, artist:1200, brewer:1200, waiter:1200 };
-const SHOP_GROUPS = [['bar',['slot2','slot3','machine','twin','steamer','thermo','dripper']], ['staff',['barista','waiter','artist','brewer']], ['food',['cookie','croissant','bagel']], ['front',['sofa','deco','sign','seat4']]];
+const UPGRADES = { slot2:550, machine:400, sofa:480, cookie:650, steamer:500, dripper:250, deco:520, barista:900, slot3:700, slot4:900, sign:950, thermo:600, twin:700, croissant:600, bagel:800, seat4:1000, artist:1200, brewer:1200, waiter:1200 };
+const SHOP_GROUPS = [['bar',['slot2','slot3','slot4','machine','twin','steamer','thermo','dripper']], ['staff',['barista','waiter','artist','brewer']], ['food',['cookie','croissant','bagel']], ['front',['sofa','deco','sign','seat4']]];
 const FOODS = { croissant:24, bagel:28, kaya:22, sour:32 };
 const OVEN_TIME = 4.5, OVEN_FRESH = 2.5, OVEN_OK = 5;   // bake, then golden window, then burnt
 const BRANCHES = [ { id:'tst', cost:0, mult:1, pat:1 }, { id:'tw', cost:4000, mult:1.2, tmult:1.1, pat:.95, bread:{ mode:'case', list:['croissant','bagel'] } },
@@ -725,7 +726,7 @@ const breadMode = () => branch().bread ? branch().bread.mode : null;   // branch
 const breadList = () => branch().bread ? branch().bread.list : [];
 const foodPrice = k => Math.round(FOODS[k] * branch().mult * (save.up.sign ? 1.15 : 1));
 const UP_DAY = { thermo:14, twin:12 };   // sold from this day (they go with the new drinks)
-const REQ = { slot3:'slot2', artist:'barista', brewer:'barista' };
+const REQ = { slot3:'slot2', slot4:'slot3', artist:'barista', brewer:'barista' };
 const STAFF = { barista:true, waiter:true, artist:true, brewer:true };
 const BARISTA_COST = [900, 1200, 1500];
 const asstLv = () => +save.up.barista || 0;
@@ -736,7 +737,7 @@ const milkOK = () => save.up.steamer ? [58, 86] : [62, 82];
 const poOK = () => save.up.steamer ? [66, 90] : [70, 86];
 const DAY_LEN = 84;   // 84 real seconds = 08:00 → 18:00 on the shop clock
 let SPOTS = [124, 360, 596];
-const SLOT_X = { port:{1:[380], 2:[262,492], 3:[236,398,560]}, land:{1:[540], 2:[400,680], 3:[320,540,760]} };
+const SLOT_X = { port:{1:[380], 2:[262,492], 3:[236,398,560], 4:[224,348,472,596]}, land:{1:[540], 2:[400,680], 3:[320,540,760], 4:[250,430,610,790]} };
 
 // tester version: add ?test to the local address: own save, pick any branch / day / money / upgrades
 // only on this computer's preview server: the public site never shows it
@@ -973,7 +974,7 @@ function buildStations(){
   let h = '<div id="breadPick"></div>', sl = '';
   for(const s0 of ST){ const s = stPos(s0);
     h += `<div class="st ${s.cls||''}" id="st-${s.id}" style="left:${s.x}px;top:${s.y}px;width:${s.w}px">${s.id==='machine'?'<div class="staff">🧑‍🍳</div>':''}${s.id==='bread'||s.id==='oven'?'<div class="held"></div>':''}<div class="vis">${SVG[s.id]}${s.gauge?gaugeHTML(...s.gauge):''}<div class="prog"><i></i></div></div><div class="lbl">${t('st_'+s.id)}</div><div class="hint">${t(stHint(s))}</div></div>`; }
-  for(let i=0;i<3;i++) sl += `<div class="slot" id="slot${i}"><div class="mat"></div><div class="cupv"></div><div class="slbl"></div><div class="chips"></div></div>`;
+  for(let i=0;i<4;i++) sl += `<div class="slot" id="slot${i}"><div class="mat"></div><div class="cupv"></div><div class="slbl"></div><div class="chips"></div></div>`;
   $('#panel').innerHTML = h; $('#slots').innerHTML = sl;
   wireStations(); renderHand();
 }
@@ -985,13 +986,13 @@ function freshState(){
     running:false, paused:false, t:0, ended:false,
     revenue:0, served:0, angry:0, perfect:0, complaints:0,
     custs:[], nextSpawn:0.6, cid:0,
-    slots:[null,null,null], sel:0,
+    slots:[null,null,null,null], sel:0,
     brews:[], drip:null, asstCD:0, brewCD:0, waitCD:0, hand:null, oven:null,
     milk:{ level:0, holding:false },
     po:{ level:0, holding:false },
   };
 }
-const slotCount = () => save.up.slot2 ? (save.up.slot3 ? 3 : 2) : 1;
+const slotCount = () => save.up.slot2 ? (save.up.slot3 ? (save.up.slot4 ? 4 : 3) : 2) : 1;
 const isLocked = id => UNLOCK[id] && save.day < UNLOCK[id];
 
 /* ================= barista ================= */
@@ -1114,11 +1115,11 @@ function updateHUD(){
 function renderSlots(){
   if(!G) return;
   const n = slotCount();
-  for(let i=0;i<3;i++){
+  for(let i=0;i<4;i++){
     const el = $('#slot'+i); const cup = G.slots[i];
     el.style.display = i < n ? 'flex' : 'none';
     el.style.left = (SLOT_X[LAND ? 'land' : 'port'][n][i] ?? 380) + 'px';
-    el.classList.toggle('s3', n === 3);
+    el.classList.toggle('s3', n >= 3); el.classList.toggle('s4', n === 4);
     el.classList.toggle('sel', G.sel === i);
     el.classList.toggle('empty', !cup);
     el.querySelector('.cupv').dataset.empty = t('empty');
@@ -1605,7 +1606,7 @@ function pourUp(){
   G.po.level = 0;
 }
 function wireStations(){
-  for(let i=0;i<3;i++){
+  for(let i=0;i<4;i++){
     $('#slot'+i).addEventListener('pointerdown', () => {
       if(!G || !G.running || G.paused) return;
       G.sel = i; sfx.tap(); touchSel();
