@@ -436,7 +436,7 @@ const I18N = {
     brdTitle_case:'🥐 麵包櫃', brdDesc_case:'有些客人會加購麵包：點一下麵包櫃選擇正確的麵包，再點客人送出。拿錯會減少客人耐性。',
     brdTitle_oven:'🔥 焗爐現焗', brdDesc_oven:'有些客人會加購新鮮麵包：點一下焗爐選擇麵包，焗好後在變焦之前拿出來，再點客人送出。剛出爐時拿出會有額外小費。',
     br_tst:'尖沙咀店', br_tw:'荃灣店', br_sg:'丹戎巴葛店', brBtn:'🏪 分店', brTitle:'🏪 分店',
-    brDesc:'用錢包的錢開新分店，由第 1 天重新開始。每間分店有自己的進度和升級，錢包、星星和衣櫃共用。',
+    brDesc:'用這間店錢包的錢開新分店。新分店由第 1 天、$0 重新開始；每間分店有自己的錢包、進度和升級，星星和衣櫃共用。',
     brNote_tst:'第一間店', brNote_tw:'售價 ×1.2，目標 ×1.1，客人耐性 −5%', brNote_sg:'售價 ×1.4，目標 ×1.25，客人耐性 −10%',
     sp_rain:'🌧 下雨天', spd_rain:'客人較少，但更有耐性，多數會點熱飲。今日目標較低。',
     sp_hot:'☀️ 炎熱天', spd_hot:'客人多數會點冷飲，耐性較差，但小費較多。',
@@ -541,7 +541,7 @@ const I18N = {
     brdTitle_case:'🥐 Bread case', brdDesc_case:'Some customers add bread: tap the bread case, pick the right bread, then tap the customer. The wrong bread costs patience.',
     brdTitle_oven:'🔥 Fresh from the oven', brdDesc_oven:'Some customers add fresh bread: tap the oven, pick a bread, take it out before it burns, then tap the customer. Taking it out right when it is ready earns an extra tip.',
     br_tst:'Tsim Sha Tsui', br_tw:'Tsuen Wan', br_sg:'Tanjong Pagar', brBtn:'🏪 Branches', brTitle:'🏪 Branches',
-    brDesc:'Open a new branch with money from your wallet and start again from Day 1. Each branch keeps its own progress and upgrades; wallet, stars and wardrobe are shared.',
+    brDesc:'Open a new branch with this shop\'s money. A new branch starts again from Day 1 with $0; each branch keeps its own wallet, progress and upgrades, while stars and wardrobe are shared.',
     brNote_tst:'The first shop', brNote_tw:'Prices ×1.2, goals ×1.1, customer patience −5%', brNote_sg:'Prices ×1.4, goals ×1.25, customer patience −10%',
     sp_rain:'🌧 Rainy day', spd_rain:'Fewer customers, but more patient, and most order hot drinks. Lower goal today.',
     sp_hot:'☀️ Hot day', spd_hot:'Most customers want iced drinks. Less patience, but bigger tips.',
@@ -744,8 +744,8 @@ const TEST = new URLSearchParams(location.search).has('test') && /^(localhost|12
 const SAVE_KEY = TEST ? 'lbcafe-save-test' : 'lbcafe-save-v1';
 let save = load();
 function load(){
-  try{ const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if(s && s.replayFrom){ s.day = s.replayFrom; delete s.replayFrom; } if(s && s.day){ if(s.up && s.up.barista === true) s.up.barista = 1; if(!s.roles){ [s.up, ...Object.values(s.br || {}).map(b => b.up)].forEach(u => { if(u && +u.barista >= 2) u.waiter = true; }); s.roles = 1; } return s; } }catch(e){}
-  return TEST ? { day:1, wallet:20000, up:{}, stars:{}, tutorial:true, tutDays:{}, best:0, ownBr:['tst','tw','sg'], roles:1 } : { day:1, wallet:0, up:{}, stars:{}, tutorial:false, tutDays:{}, best:0, roles:1 };
+  try{ const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if(s && s.replayFrom){ s.day = s.replayFrom; delete s.replayFrom; } if(s && s.day){ if(s.up && s.up.barista === true) s.up.barista = 1; if(!s.roles){ [s.up, ...Object.values(s.br || {}).map(b => b.up)].forEach(u => { if(u && +u.barista >= 2) u.waiter = true; }); s.roles = 1; } if(!s.walletSplit){ s.br = s.br || {}; if(s.branch && s.branch !== 'tst'){ if(s.br.tst) s.br.tst.wallet = s.wallet; s.wallet = 0; } Object.values(s.br).forEach(b => { if(b.wallet === undefined) b.wallet = 0; }); s.walletSplit = 1; } return s; } }catch(e){}
+  return TEST ? { day:1, wallet:20000, up:{}, stars:{}, tutorial:true, tutDays:{}, best:0, ownBr:['tst','tw','sg'], roles:1, walletSplit:1 } : { day:1, wallet:0, up:{}, stars:{}, tutorial:false, tutDays:{}, best:0, roles:1, walletSplit:1 };
 }
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
 const targetBase = d => Math.round((240 + 110*(d-1) + 30*Math.max(0, d-6)) * .7 / 10) * 10;
@@ -1772,6 +1772,7 @@ function openPause(){ if(!G?.running) return; G.paused = true;
   $('#cHome').onclick = () => { hideCard(); quitToTitle(); };
 }
 $('#bPause').onclick = openPause;
+document.addEventListener('visibilitychange', () => { if(document.hidden && G && G.running && !G.paused && !G.ended) openPause(); });
 $('#festSt').addEventListener('pointerdown', () => {
   if(!G || !G.running || G.paused || liveSpecial()?.kind !== 'fest') return;
   closePick(); const cup = needCup(); if(cup && addItem('fest')){ tone(1100,.08,'triangle',.07); }
@@ -2123,14 +2124,14 @@ function shop(back){
 
 /* ================= branches ================= */
 // the active branch lives in the top-level save fields; the others wait in save.br
-const BR_KEYS = ['day', 'up', 'stars', 'best'];
+const BR_KEYS = ['day', 'up', 'stars', 'best', 'wallet'];
 const ownedBranches = () => save.ownBr || ['tst'];
 const multiBranch = () => ownedBranches().length > 1;
 function switchBranch(id){
   save.br = save.br || {};
   const cur = save.branch || 'tst'; if(cur === id) return;
   save.br[cur] = Object.fromEntries(BR_KEYS.map(k => [k, save[k]]));
-  Object.assign(save, save.br[id] || { day:1, up:{}, stars:{}, best:0 });
+  Object.assign(save, { wallet:0 }, save.br[id] || { day:1, up:{}, stars:{}, best:0 });   // a new branch starts with $0
   delete save.br[id]; save.branch = id; persist();
   layoutSeats(); buildStations(); renderLocks(); renderSlots(); updateHUD();
 }
@@ -2138,9 +2139,9 @@ function branchCard(back){
   const own = ownedBranches(), cur = branch().id;
   const rows = BRANCHES.map(b => {
     const has = own.includes(b.id), here = b.id === cur;
-    const day = here ? save.day : save.br?.[b.id]?.day || 1;
+    const day = here ? save.day : save.br?.[b.id]?.day || 1, money = here ? save.wallet : save.br?.[b.id]?.wallet || 0;
     const btn = here ? `<button disabled>${t('brHere')}</button>` : has ? `<button data-go="${b.id}">${t('brGo')}</button>` : `<button data-buy="${b.id}" ${save.wallet < b.cost ? 'disabled' : ''}>${t('brBuy',{n:b.cost})}</button>`;
-    return `<div class="item ${here ? 'owned' : ''}"><div><h4>${t('br_'+b.id)}${has ? ` <span class="tag">${t('brDay',{n:day})}</span>` : ''}</h4><span>${t('brNote_'+b.id)}</span></div>${btn}</div>`;
+    return `<div class="item ${here ? 'owned' : ''}"><div><h4>${t('br_'+b.id)}${has ? ` <span class="tag">${t('brDay',{n:day})} · $${money}</span>` : ''}</h4><span>${t('brNote_'+b.id)}</span></div>${btn}</div>`;
   }).join('');
   showCard(`<h2>${t('brTitle')}</h2><p>${t('brDesc')}</p><p>${t('wallet')}${lang==='en'?': ':'：'}<b>$${save.wallet}</b></p><div class="brs">${rows}</div><button class="btn" id="cBack">${t('brBack')}</button>`);
   card.querySelectorAll('button[data-go]').forEach(el => el.onclick = () => { sfx.tap(); switchBranch(el.dataset.go); branchCard(back); });
