@@ -233,7 +233,9 @@ button{font-family:inherit;cursor:pointer}
 .shopTabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .shopTabs button i{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#e2574c;border:2px solid #fff}
 .shopgrid h3{grid-column:1/-1;margin:10px 0 -2px;font-size:24px;color:var(--navy);border-bottom:2px dashed #d8c8ac;padding-bottom:4px}
-.bubble .food{font-size:19px;font-weight:900;color:#8a5a00;background:#fff1c9;border-radius:10px;padding:1px 8px;margin:3px auto 0;display:inline-block}
+.bubble .food{background:#fff1c9;border-radius:10px;padding:2px 8px;margin:4px auto 0;display:block}
+.bubble .ficon{font-size:36px;line-height:46px;width:38px;text-align:center;flex:none}
+.bubble.two .ficon{font-size:26px;line-height:34px;width:28px}
 #stage.four .cin{transform:scale(.78);transform-origin:50% 100%}
 #stage.land.four .cin{transform:scale(.8)}
 #stage.br-tw{background:linear-gradient(#e4eedc,#d3e2c6)}
@@ -1162,7 +1164,7 @@ function bubbleHTML(c){
      <div class="chips" data-k="${k}">${cupChip(d.cup,'data-i="cup"')}${d.items.map(i=>`<span class="chip" data-i="${i}">${iname(i)}</span>`).join('')}</div></div>`; }).join('');
   return `${c.complained && c.done.some(x=>!x) ? `<div class="cmpTag">${t('cmpTag')}</div><br>` : ''}${c.vip ? `<div class="vipTag">${t('vipTag')}</div>` : ''}${two ? `<div class="pr">${t('twoCups',{n:'$'+c.drinks.reduce((a,k)=>a+priceOf(k),0)})}</div>` : ''}${rows}
      ${c.art ? `<div class="chips"><span class="chip art">${t('artChip',{p:t('art_'+c.art)})}</span></div>` : ''}
-     ${c.food ? `<div class="food ${c.foodDone ? 'done' : ''}">+ ${t('fd_'+c.food)} $${foodPrice(c.food)}${c.foodDone ? ' ✓' : ''}</div>` : ''}
+     ${c.food ? (([pic, ...nm]) => `<div class="food ${c.foodDone ? 'done' : ''}"><div class="row"><span class="ficon">${pic}</span><div><div class="dn">${nm.join(' ')}</div><div class="pr">$${foodPrice(c.food)}${c.foodDone ? ' ✓' : ''}</div></div></div></div>`)(t('fd_'+c.food).split(' ')) : ''}
      <div class="pat"><i></i></div>`;
 }
 function spawnCustomer(forced, forcedSpot, forcedArt){
